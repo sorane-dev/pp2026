@@ -23,7 +23,7 @@ python3 tools/verify.py
 | --- | --- |
 | Web | 本文は章単位、施策は施策ID単位、整備改善計画は主題単位で閲覧 |
 | Word | soraneDocsのWasm版で全文Markdownを直接開く。文書の指定は `design_system: dads` と `doc_template: report` |
-| PowerPoint | `manuscript/overview.md` の `slides` 版をsoraneDocsのWasm版で直接開く。`theme: dads` を指定した概要9枚。図表はMarkで描画し、日本語ラベルをアウトライン化したSVGをMarkdownに埋め込む |
+| PowerPoint | `manuscript/overview.md` の `slides` 版をsoraneDocsのWasm版で直接開く。`theme: dads` を指定した概要9枚。カード・工程・関係図・グラフをsoraneDocsで編集可能な部品に展開 |
 | データ | `media/data/{policies,plan,registry}.json` として配布 |
 | AI検索 | Markが生成する段落をSitesの `find_passages` に配線し、`list_policies` と `read_policy` で施策レコードを取得 |
 

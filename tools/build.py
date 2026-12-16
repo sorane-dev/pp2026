@@ -44,8 +44,8 @@ def mark(args, *, data=None):
     ).stdout
 
 
-def resolve_page(target, path, keep=False):
-    return mark(["--target", target, "--resolved-markdown", *(["--keep-front-matter"] if keep else []), str(path)])
+def resolve_page(target, path):
+    return mark(["--target", target, "--resolved-markdown", str(path)])
 
 
 def heading_slug(heading):
@@ -166,9 +166,6 @@ def write_policies(policies):
         "重点政策一覧", intro + "\n".join(parts), source_for("policies")))
 
 
-VISUAL_FENCE = re.compile(r"^```(?:chart|jsoncanvas) [^\n]+\n.*?^```[ \t]*$", re.M | re.S)
-
-
 def render_visual(source):
     rendered = mark(["--theme", "light", "-"], data=source)
     images = re.findall(
@@ -234,11 +231,8 @@ def write_office_markdown(plan, policies, registry, plan_structure, schedule):
         body = re.sub(r"\]\(media/figures/([a-z0-9-]+\.png)\)", embed_figure, section["markdown"])
         doc.extend(["## " + section["title"], body])
     (viewer_assets / "pp2026-document.md").write_text("\n\n".join(doc) + "\n")
-    slides = mark(["--target", "slides", "--include-dir", str(MANUSCRIPT),
-                   "--resolved-markdown", "--keep-front-matter", str(MANUSCRIPT / "overview.md")])
-    # The 16:9 slide uses a 1,280px canvas. Leave room for text and margins.
-    slides = VISUAL_FENCE.sub(lambda match: embed_office_visual(render_visual(match[0]), 1120, 360), slides)
-    (viewer_assets / "pp2026-slides.md").write_text(slides)
+    # Preserve the Marp comments that select native slide layouts and charts.
+    shutil.copyfile(MANUSCRIPT / "overview.md", viewer_assets / "pp2026-slides.md")
 
     for ext in ("docx", "pptx"):
         (MEDIA / "downloads" / f"pp2026.{ext}").unlink(missing_ok=True)

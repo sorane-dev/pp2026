@@ -125,7 +125,10 @@ def main():
     assert "marp: true" in slide_front and "theme: dads" in slide_front
     slides = re.split(r"(?m)^---$", slide_body)
     assert len(slides) == 9
-    assert all(len(list(outlined_visuals(slide))) == 1 for slide in slides)
+    assert not re.search(r"!\[|<img\b|data:image/", slide_body, re.I)
+    assert sum(slide.count("<!-- _chart: column ") for slide in slides) == 2
+    assert "<!-- _layout: timeline -->" in slide_body
+    assert "<!-- _layout: compare -->" in slide_body
     print(f"{len(policies)} structured policies, {count} passages, and 9 overview slides")
 
 

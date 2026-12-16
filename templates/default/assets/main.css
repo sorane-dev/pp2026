@@ -89,6 +89,15 @@ code, pre { font-family: var(--font-family-mono); }
 .pp-table { display: block; overflow-x: auto; margin-block: 1rem; }
 .pp-table table { width: 100%; }
 .pp-table table :is(th, td) { min-width: 5.5rem; }
+.pp-reader-diagram {
+  margin: 1.5rem 0;
+  padding: clamp(.5rem, 2vw, 1rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.pp-reader-diagram img { margin: 0 auto .75rem; }
+.pp-reader-diagram figcaption { text-align: center; font-size: .875rem; }
+.pp-reader-diagram figcaption a { display: block; }
 
 .docs-layout {
   max-width: var(--shell);
@@ -200,7 +209,7 @@ h2[id^="原典位置-"] + details .dads-disclosure__content { margin-top: .5rem;
 .reading-toolbar label { display: flex; align-items: center; gap: .5rem; min-width: 0; white-space: nowrap; }
 .reading-toolbar .dads-select { min-width: 0; }
 .reading-toolbar a { flex: none; }
-.reading-plan :is(h2, h3, h4) { scroll-margin-top: 5.5rem; }
+.reading-plan :is(h2, h3, h4, .pp-reader-diagram, #mcp-schedule-text) { scroll-margin-top: 5.5rem; }
 
 @media (max-width: 49rem) {
   .docs-layout { display: block; }

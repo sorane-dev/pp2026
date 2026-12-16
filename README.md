@@ -6,6 +6,7 @@
 
 - `manuscript/pages/` に原典順の原稿があります。1ファイルが1 PDFページに対応します。元のページ番号と出典はフロントマターに保持します。
 - `manuscript/figures/` に整備改善計画から抽出した5点の図を置きます。
+- `manuscript/diagrams/` に本文閲覧用の図解を置きます。Markの `chart` と `mermaid` からSVGを生成し、本文の該当段落に図と根拠へのリンクを添えます。
 - `tools/import_plan.py` で原典から原稿を再生成できます。2026年7月21日版の3つのPDFを SHA-256 で確認します。このコマンドは原稿を上書きします。通常の公開ビルドではチェックインした原稿を読みます。
 
 Node.js 26、Rust 1.96.0、Python 3.9 以降、Pandoc 3.14 以降が必要です。原典の再取得・抽出には Poppler の `pdftotext` と `pdfimages` も使用します。

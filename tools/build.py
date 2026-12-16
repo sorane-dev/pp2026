@@ -289,6 +289,49 @@ def publication_routing():
     path.write_text(headers)
 
 
+def publish_reader_diagrams(dist):
+    """Add editorial figures to the reading view after Sites builds retrieval data."""
+    diagrams = (
+        ("mcp-schedule", "plan.html",
+         "○AI エージェントがセキュリティの確保を前提としつつ",
+         "行政システムのMCP等対応の工程",
+         "policies-011.html#" + heading_slug(
+             "1-14 AI エージェントによる政府・デジタル庁システムへのアクセス環境（MCP 等）の整備"
+         ), "根拠となる施策 1-14 の目標と取組期限", (430, 140)),
+        ("registry-prefill", "registry-005.html", "(b) 申請項目の入力の省略",
+         "電子申請で登記情報を使う流れ", "#registry-prefill-text",
+         "根拠となる「申請項目の入力の省略」", (208, 362)),
+    )
+    assets = dist / "media/diagrams"
+    assets.mkdir(parents=True, exist_ok=True)
+    for name, page, start, caption, href, link, (width, height) in diagrams:
+        rendered = mark(["--theme", "light", str(MANUSCRIPT / "diagrams" / f"{name}.md")])
+        images = re.findall(
+            r'<img src="data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)" alt="([^"]+)"',
+            rendered,
+        )
+        if len(images) != 1:
+            raise ValueError(f"{name}: expected one SVG with alternative text")
+        svg, alt = images[0]
+        (assets / f"{name}.svg").write_bytes(base64.b64decode(svg, validate=True))
+        path = dist / page
+        figure = (
+            f'<figure class="pp-reader-diagram" id="{name}">\n'
+            f'<img src="media/diagrams/{name}.svg" width="{width}" height="{height}" '
+            f'alt="{alt}" loading="lazy" decoding="async">\n'
+            f'<figcaption><strong>{caption}</strong> <a href="{href}">{link}</a></figcaption>\n'
+            '</figure>'
+        )
+        html, count = re.subn(
+            r'<p>(' + re.escape(start) + r'[^\n]*?)</p>',
+            lambda match: f'<p id="{name}-text">{match[1]}</p>\n{figure}',
+            path.read_text(),
+        )
+        if count != 1:
+            raise ValueError(f"{page}: expected exactly one source paragraph for {name}, found {count}")
+        path.write_text(html)
+
+
 def main():
     for directory in ["content", "passages"]:
         shutil.rmtree(WORK / directory, ignore_errors=True)
@@ -308,6 +351,7 @@ def main():
     command = ["node", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
     publication_routing()
+    publish_reader_diagrams(ROOT / "dist")
 
 
 if __name__ == "__main__":

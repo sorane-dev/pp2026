@@ -181,24 +181,27 @@ def render_visual(source):
     return svg, unescape_html(alt), width, height
 
 
-def embed_office_visual(visual, max_width, max_height):
-    svg, alt, width, height = visual
-    scale = min(max_width / width, max_height / height)
-    display_width, display_height = round(width * scale), round(height * scale)
-    # Keep the diagram vector-based while making its glyphs independent of
-    # the SVG renderer's installed fonts. The original Web graphic keeps its text.
-    outlined_svg = subprocess.run(
-        ["rsvg-convert", "--format=svg"], input=svg,
-        stdout=subprocess.PIPE, check=True,
-    ).stdout
-    if outlined_svg.startswith(b"<?xml"):
-        outlined_svg = outlined_svg.partition(b"?>")[2].lstrip()
-    encoded = base64.b64encode(outlined_svg).decode("ascii")
-    return (f"![{escape(alt)}](data:image/svg+xml;base64,{encoded})"
-            f"{{width={display_width}px height={display_height}px}}")
+def structure_groups(nodes):
+    return [
+        (group, [node for node in nodes if node["type"] == "text"
+                 and group["x"] <= node["x"] < group["x"] + group["width"]
+                 and group["y"] <= node["y"] < group["y"] + group["height"]])
+        for group in nodes if group["type"] == "group"
+    ]
 
 
-def write_office_markdown(plan, policies, registry, plan_structure, schedule):
+def plan_mermaid(groups):
+    lines = ["```mermaid", "flowchart RL"]
+    for group, nodes in groups:
+        lines.append(f'  subgraph {group["id"]}["{escape_html(group["label"])}"]')
+        lines.extend(f'    {node["id"]}["{escape_html(node["text"])}"]' for node in nodes)
+        lines.append("  end")
+    # The second group comprises the shared measures supporting the four pillars.
+    lines.extend(['  foundations --> pillars', "```"])
+    return "\n".join(lines)
+
+
+def write_office_markdown(plan, policies, registry, structure, schedule):
     """Publish the two Markdown editions that soraneDocs opens directly."""
     viewer_assets = MEDIA / "office"
     viewer_assets.mkdir(parents=True, exist_ok=True)
@@ -210,13 +213,13 @@ def write_office_markdown(plan, policies, registry, plan_structure, schedule):
         r"\(policy-([1-8]-\d+)\.md\)", r"(https://pp2026.sorane.dev/policy-\1.html)", plan)
     word_plan, count = re.subn(
         rf"(?m)^({re.escape(MCP_PARAGRAPH)}.+)$",
-        lambda match: match[0] + "\n\n" + embed_office_visual(schedule, 525, 220),
+        lambda match: match[0] + "\n\n**行政システムのMCP等対応の工程**\n\n" + schedule,
         word_plan,
     )
     if count != 1:
         raise ValueError(f"Expected one matching paragraph for the MCP timeline, found {count}")
     doc = [front, "# 本文", "## 計画の全体像",
-           embed_office_visual(plan_structure, 525, 240), ATTRIBUTION, word_plan]
+           structure, ATTRIBUTION, word_plan]
     doc.extend(["# 重点政策一覧", *(
         f'## {item["id"]} {item["title"]}\n\n'
         + re.sub(r"(?m)^## ", "### ", policy_body(item)) for item in policies)])
@@ -282,10 +285,25 @@ def publication_routing():
     path.write_text(headers)
 
 
-def schedule_diagram(policy):
+def schedule_actions(policy):
     actions = [goal["scheduled_action"] for goal in policy["goals"] if "scheduled_action" in goal]
     if not actions:
         raise ValueError(f'No explicit schedule for {policy["id"]}')
+    return actions
+
+
+def schedule_mermaid(actions):
+    lines = ["```mermaid", "flowchart LR"]
+    for index, item in enumerate(actions, start=1):
+        action = item["action"].removeprefix("AI エージェント活用の")
+        label = f'{item["period"]["label"]}：{action}'
+        lines.append(f'  step{index}["{escape_html(label)}"]')
+    if len(actions) > 1:
+        lines.append("  " + " --> ".join(f"step{index}" for index in range(1, len(actions) + 1)))
+    return "\n".join([*lines, "```"])
+
+
+def schedule_diagram(actions):
     alt = "。".join(f'{item["period"]["label"]} {item["action"]}' for item in actions)
     lines = [f'```chart alt={json.dumps(alt, ensure_ascii=False)}', "type: timeline", "width: 430", "periods:"]
     for item in actions:
@@ -298,7 +316,7 @@ def schedule_diagram(policy):
     return "\n".join([*lines, "```", ""])
 
 
-def publish_reader_diagrams(dist, plan_structure, structure_nodes, schedule):
+def publish_reader_diagrams(dist, plan_structure, groups, schedule):
     """Add editorial figures to the reading view after Sites builds retrieval data."""
     diagrams = (
         ("mcp-schedule", "plan.html",
@@ -315,13 +333,10 @@ def publish_reader_diagrams(dist, plan_structure, structure_nodes, schedule):
     svg, alt, width, height = plan_structure
     (assets / "plan-structure.svg").write_bytes(svg)
     mobile_groups = []
-    for group in (node for node in structure_nodes if node["type"] == "group"):
-        items = [node["text"] for node in structure_nodes if node["type"] == "text"
-                 and group["x"] <= node["x"] < group["x"] + group["width"]
-                 and group["y"] <= node["y"] < group["y"] + group["height"]]
+    for group, nodes in groups:
         mobile_groups.append(
             f'<div class="pp-structure-group"><strong>{escape_html(group["label"])}</strong><ul>'
-            + "".join(f"<li>{escape_html(item)}</li>" for item in items)
+            + "".join(f'<li>{escape_html(node["text"])}</li>' for node in nodes)
             + "</ul></div>"
         )
     structure = (
@@ -396,14 +411,15 @@ def main():
                                       "address_pilot": {"selection_date": "2026-03-30", "participants": participants}})
     structure_fence = (MANUSCRIPT / "diagrams/plan-structure.md").read_text()
     plan_structure = render_visual(structure_fence)
-    structure_nodes = json.loads("\n".join(structure_fence.splitlines()[1:-1]))["nodes"]
-    schedule = render_visual(schedule_diagram(next(policy for policy in policies if policy["id"] == "1-14")))
-    write_office_markdown(plan, policies, registry, plan_structure, schedule)
+    groups = structure_groups(json.loads("\n".join(structure_fence.splitlines()[1:-1]))["nodes"])
+    actions = schedule_actions(next(policy for policy in policies if policy["id"] == "1-14"))
+    schedule = render_visual(schedule_diagram(actions))
+    write_office_markdown(plan, policies, registry, plan_mermaid(groups), schedule_mermaid(actions))
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
     command = ["node", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
     publication_routing()
-    publish_reader_diagrams(ROOT / "dist", plan_structure, structure_nodes, schedule)
+    publish_reader_diagrams(ROOT / "dist", plan_structure, groups, schedule)
 
 
 if __name__ == "__main__":

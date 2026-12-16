@@ -5,10 +5,10 @@
 ## 原稿と生成
 
 - `manuscript/policies.json` は施策IDで管理する全381施策の構造化原稿です。各施策に主担当と関係府省庁、概要、目標と取組期限、備考を持ちます。WebとWord、配布JSON、WebMCPはここから生成されます。
-- `manuscript/pages/` の本文・整備改善計画を、公開時に章と主題で編成します。`manuscript/figures/` には整備改善計画の図版、`manuscript/diagrams/` には手順の図解があります。計画の全体像と施策1-14の工程図は、Webの本文とsoraneDocsで開く全文で共用します。工程図は施策データからMarkで生成します。
+- `manuscript/pages/` の本文・整備改善計画を、公開時に章と主題で編成します。`manuscript/figures/` には整備改善計画の図版、`manuscript/diagrams/` には手順の図解があります。計画の全体像と施策1-14の工程図は、Webの本文とsoraneDocsで開く全文でデータを共用します。全文には図をMermaidソースとして収録します。
 - 2026年版から再取り込みする場合は、`tools/import_plan.py` で固定版PDFを取得し、`tools/import_policies.py` でその重点政策一覧PDFを列ごとに抽出します。いずれも対象原稿を上書きします。通常の公開ビルドではチェックイン済みの原稿を読みます。
 
-Node.js 26、Rust 1.96.0、Python 3.9 以降、`rsvg-convert` と日本語フォント（CIでは Noto CJK）が必要です。原典の再取得・抽出には Poppler の `pdftotext` と `pdfimages` も使用します。
+Node.js 26、Rust 1.96.0、Python 3.9 以降が必要です。原典の再取得・抽出には Poppler の `pdftotext` と `pdfimages` も使用します。
 
 ```sh
 rustup toolchain install 1.96.0 --profile minimal

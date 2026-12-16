@@ -17,8 +17,6 @@ jobs:
         with:
           node-version: "26.15.0"
       - run: rustup toolchain install 1.96.0 --profile minimal
-      - name: Install diagram rasterizer and Japanese fonts
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-noto-cjk
       - run: tools/setup.sh
       - run: python3 tools/build.py
       - run: python3 tools/verify.py

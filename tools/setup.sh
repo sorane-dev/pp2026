@@ -22,3 +22,4 @@ checkout https://github.com/sorane-dev/mark.git "$MARK_REV" .work/toolchain/mark
 checkout https://github.com/sorane-dev/sites.git "$SITES_REV" .work/toolchain/sites
 cargo +1.96.0 build --release --locked --manifest-path .work/toolchain/mark/Cargo.toml --bin sorane-render
 npm --prefix .work/toolchain/sites ci
+npm ci --ignore-scripts

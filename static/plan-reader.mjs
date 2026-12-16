@@ -13,12 +13,20 @@ if (chapters.length) {
   label.textContent = "章へ移動";
   const select = document.createElement("select");
   for (const { link, heading } of chapters) select.add(new Option(link.textContent, heading.id));
-  label.append(select);
+  const field = document.createElement("span");
+  field.className = "dads-select pp-select";
+  const control = document.createElement("span");
+  control.className = "dads-select__control";
+  select.className = "dads-select__select";
+  select.dataset.size = "sm";
+  control.append(select);
+  field.append(control);
+  label.append(field);
   const contents = document.createElement("a");
   contents.href = "#章を選ぶ";
   contents.textContent = "章一覧";
   toolbar.append(label, contents);
-  document.querySelector("main").prepend(toolbar);
+  title.before(toolbar);
 
   function syncChapter() {
     let current = chapters[0];

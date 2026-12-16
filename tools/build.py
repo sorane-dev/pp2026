@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile
 
+from dads import copy_fonts, style_html
 from import_plan import OFFICIAL, ROOT, SOURCES, TITLE, escape
 
 WORK = ROOT / ".work"
@@ -273,7 +274,9 @@ def publication_routing():
     headers = headers.replace("public, max-age=31536000, immutable", "public, max-age=0, must-revalidate")
     scripts = set()
     for page in dist.glob("*.html"):
-        for script in re.findall(r'<script type="module">(if\("serviceWorker".*?)</script>', page.read_text(), re.S):
+        html = style_html(page.read_text())
+        page.write_text(html)
+        for script in re.findall(r'<script type="module">(if\("serviceWorker".*?)</script>', html, re.S):
             digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
             scripts.add(f"'sha256-{digest}'")
     if scripts:
@@ -290,6 +293,7 @@ def main():
     shutil.rmtree(MEDIA / "figures", ignore_errors=True)
     shutil.copytree(MANUSCRIPT / "figures", MEDIA / "figures")
     shutil.copytree(ROOT / "static", MEDIA, dirs_exist_ok=True)
+    copy_fonts(MEDIA)
     index = json.loads((MANUSCRIPT / "index.json").read_text())
     with ThreadPoolExecutor(max_workers=6) as pool:
         editions = list(pool.map(emit_page, index))

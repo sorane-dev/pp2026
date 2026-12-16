@@ -44,7 +44,7 @@ def main():
     count = 0
     reader = pages["plan.html"]
     reader_html = PublicHtml("plan.html")
-    assert (DIST / "plan.html").read_text().count("<summary>原典を確認</summary>") == 43
+    assert (DIST / "plan.html").read_text().count(">原典を確認</summary>") == 43
     for row in rows:
         name = row["file"] + ".html"
         page = pages[name]
@@ -71,6 +71,12 @@ def main():
             assert (DIST / path).exists(), (source, link)
             if url.fragment and path in html_pages:
                 assert unquote(url.fragment) in html_pages[path].ids, (source, link)
+    for name in html_pages:
+        page_html = (DIST / name).read_text()
+        assert 'class="dads-heading' in page_html, name
+        assert 'class="dads-button' in page_html, name
+    assert (DIST / "media/dads/LICENSE").is_file()
+    assert (DIST / "media/dads/fonts/noto-sans-jp/index.css").is_file()
     office = DIST / "media/downloads"
     with ZipFile(office / "pp2026.docx") as word:
         assert word.testzip() is None

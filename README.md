@@ -28,6 +28,10 @@ python3 tools/verify.py
 
 WebMCP 対応アシスタントは、現在のページ・見出しに基づいて段落を探し、閲覧版と原典PDFの両方を引用できます。原典の印刷用目次は本文の巻末リンクとWordに収録し、段落検索では本文を検索します。レイアウトの複雑な表は固定幅のテキストとし、PDF中の画像は図版として収録しています。PDF抽出に伴うルビ・脚注の参照位置、折り返しや表組みの差異があります。
 
+## Webのデザインシステム
+
+[デジタル庁デザインシステムβ版](https://design.digital.go.jp/dads/)を使っています。`static/dads/` に [公式HTML版のコミット `65cf9bb`](https://github.com/digital-go-jp/design-system-example-components-html/tree/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645) の対象CSSとMITライセンスを置いています。共通スタイルと配色をすべてのHTMLページで読み込み、生成時に見出し・ボタン・検索フォーム・開閉・表を公式コンポーネントの構造に接続します。Noto Sans JP と Noto Sans Mono は、バージョンを固定した Fontsource パッケージから同一オリジンで配信します。
+
 ## 公開
 
 検証済みの `dist/` を Cloudflare Workers Static Assets に配置します。

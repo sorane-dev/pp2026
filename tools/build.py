@@ -185,8 +185,13 @@ def office(index, editions):
                        input=text, text=True, cwd=ROOT, check=True)
 
 
-def publication_headers():
+def publication_routing():
     dist = ROOT / "dist"
+    # Serve the home page at / while keeping the cited .html paths stable.
+    redirects = dist / "_redirects"
+    other_rules = redirects.read_text() if redirects.exists() else ""
+    redirects.write_text("/ /index.html 200\n" + other_rules)
+
     path = dist / "_headers"
     headers = path.read_text()
     # Sites emits these assets at stable URLs. Browsers should revalidate them
@@ -218,7 +223,7 @@ def main():
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
     command = ["node", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
-    publication_headers()
+    publication_routing()
 
 
 if __name__ == "__main__":

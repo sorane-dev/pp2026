@@ -13,11 +13,6 @@ description: 次年度の重点計画を構造化データとして公開する�
 
 ## soraneDocsで閲覧
 
-soraneDocsのWasm版でMarkdown原稿を直接開き、デジタル庁デザインシステムを指定した文書とスライドの表示を確認できます。
-
-- [Word版（全文）を開く](https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-document.md) · [Word版のMarkdown原稿](https://pp2026.sorane.dev/media/office/pp2026-document.md)
-- [PowerPoint版（概要9枚）を開く](https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-slides.md) · [PowerPoint版のMarkdown原稿](https://pp2026.sorane.dev/media/office/pp2026-slides.md)
-
-soraneDocsの「分割」で原稿と表示を見比べられます。初回にフォント設定が表示された場合は、「インストールしない」でも閲覧できます。
+[Word版を開く](https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-document.md)　[PowerPoint版を開く](https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-slides.md)
 
 使用した資料は[デジタル庁「デジタル社会の実現に向けた重点計画」](https://www.digital.go.jp/policies/priority-policy-program)の2026年7月21日閣議決定版です。

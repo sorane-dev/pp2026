@@ -29,7 +29,7 @@ python3 tools/verify.py
 
 目標文に現れる時期表現は、記載された語句と西暦の年・年度の組を保持します。明示的な年度ラベルに続く工程だけを工程データとして扱います。PDFからの抽出に伴い、ルビ・脚注、折り返しや表組みに差異があります。
 
-トップページからMarkdown原稿も読めます。soraneDocsが取得する2つのMarkdown URLに、`https://docs.sorane.dev` からのCORSを許可しています。
+soraneDocsの分割ビューでMarkdown原稿と表示を見比べられます。soraneDocsが取得する2つのMarkdown URLに、`https://docs.sorane.dev` からのCORSを許可しています。
 
 ## Webのデザインシステム
 

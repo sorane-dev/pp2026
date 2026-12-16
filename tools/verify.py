@@ -95,7 +95,7 @@ def main():
         asset = f"media/office/pp2026-{edition}.md"
         assert f"https://pp2026.sorane.dev/{asset}" in viewer_urls
         assert f"/{asset}\n  Access-Control-Allow-Origin: https://docs.sorane.dev\n" in headers
-        assert f"https://pp2026.sorane.dev/{asset}" in html_pages["index.html"].resources
+        assert f"https://pp2026.sorane.dev/{asset}" not in html_pages["index.html"].resources
     assert not any((DIST / "media").rglob("pp2026.docx"))
     assert not any((DIST / "media").rglob("pp2026.pptx"))
     document = (office / "pp2026-document.md").read_text()

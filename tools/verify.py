@@ -109,13 +109,12 @@ def main():
     document = (office / "pp2026-document.md").read_text()
     assert "\ndesign_system: dads\ndoc_template: report\n" in document
     assert all(f'## {row["id"]} {row["title"]}\n' in document for row in source_rows)
-    assert document.count("](data:image/png;base64,") == 5
-    assert document.count("](data:image/svg+xml;base64,") == 2
+    assert document.count("](data:image/png;base64,") == 7
     slide_front, slide_body = (office / "pp2026-slides.md").read_text().removeprefix("---\n").split("\n---\n", 1)
     assert "marp: true" in slide_front and "theme: dads" in slide_front
     slides = re.split(r"(?m)^---$", slide_body)
     assert len(slides) == 9
-    assert all(slide.count("](data:image/svg+xml;base64,") == 1 for slide in slides)
+    assert all(slide.count("](data:image/png;base64,") == 1 for slide in slides)
     print(f"{len(policies)} structured policies, {count} passages, and 9 overview slides")
 
 

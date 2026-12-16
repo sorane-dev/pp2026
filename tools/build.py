@@ -187,9 +187,16 @@ def render_visual(source):
 def embed_office_visual(visual, max_width, max_height):
     svg, alt, width, height = visual
     scale = min(max_width / width, max_height / height)
-    encoded = base64.b64encode(svg).decode("ascii")
-    return (f"![{escape(alt)}](data:image/svg+xml;base64,{encoded})"
-            f"{{width={round(width * scale)}px height={round(height * scale)}px}}")
+    display_width, display_height = round(width * scale), round(height * scale)
+    # The web editor's SVG rasterizer cannot resolve the diagram's Japanese fonts.
+    # Rasterize at twice the display width while retaining Mark's alt text.
+    png = subprocess.run(
+        ["rsvg-convert", "--width", str(2 * display_width)], input=svg,
+        stdout=subprocess.PIPE, check=True,
+    ).stdout
+    encoded = base64.b64encode(png).decode("ascii")
+    return (f"![{escape(alt)}](data:image/png;base64,{encoded})"
+            f"{{width={display_width}px height={display_height}px}}")
 
 
 def write_office_markdown(plan, policies, registry, plan_structure, schedule):

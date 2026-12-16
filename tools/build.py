@@ -234,7 +234,8 @@ def write_office_markdown(plan, policies, registry, plan_structure, schedule):
     (viewer_assets / "pp2026-document.md").write_text("\n\n".join(doc) + "\n")
     slides = mark(["--target", "slides", "--include-dir", str(MANUSCRIPT),
                    "--resolved-markdown", "--keep-front-matter", str(MANUSCRIPT / "overview.md")])
-    slides = VISUAL_FENCE.sub(lambda match: embed_office_visual(render_visual(match[0]), 720, 235), slides)
+    # The 16:9 slide uses a 1,280px canvas. Leave room for text and margins.
+    slides = VISUAL_FENCE.sub(lambda match: embed_office_visual(render_visual(match[0]), 1120, 360), slides)
     (viewer_assets / "pp2026-slides.md").write_text(slides)
 
     for ext in ("docx", "pptx"):

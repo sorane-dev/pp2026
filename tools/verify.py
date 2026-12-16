@@ -39,6 +39,9 @@ def main():
     manifest = json.loads((DIST / "assets/webmcp-content.json").read_text())
     pages = {page["url"]: page for page in manifest["pages"]}
     assert manifest["features"]["find_passages"]
+    home = (DIST / "index.html").read_text()
+    assert 'data-webmcp-content="./assets/webmcp-content.json"' in home
+    assert 'data-webmcp-tools="read_page find_passages"' in home
     expected = {f"{kind}-{n:03}.html" for kind, _, _, _, count in SOURCES for n in range(1, count+1)}
     assert {row["file"] + ".html" for row in rows} == expected
     count = 0

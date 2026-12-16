@@ -52,6 +52,10 @@ def emit_page(entry):
     web = resolve_page("web", path, keep=True)
     web = web.replace("](figures/", "](media/figures/")
     web = re.sub(r"(?m)^### ", "## ", web)
+    if entry["toc"] or (entry["kind"] == "plan" and entry["page"] >= 5):
+        # Printed indexes and mirrored source pages remain readable. Retrieval
+        # uses the corresponding section of the continuous reader.
+        web = web.replace("---\n", "---\nwebmcp_passages: false\n", 1)
     (WORK / "content" / (file + ".md")).write_text(web)
     chunks = mark(["--target", "rag", "--chunks-json", "--max-chunk-chars", "620",
                    "--chunk-overlap", "55", "--max-heading-level", "3", "--attach-footnotes",

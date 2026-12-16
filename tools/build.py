@@ -9,12 +9,12 @@ import re
 import shutil
 import subprocess
 import unicodedata
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile
 
 from dads import copy_fonts, style_html
 from import_plan import OFFICIAL, ROOT, SOURCES, TITLE, escape
+from structured import document, dump_json, load_policies, policy_body
 
 WORK = ROOT / ".work"
 MANUSCRIPT = ROOT / "manuscript"
@@ -22,7 +22,7 @@ PAGES = MANUSCRIPT / "pages"
 MEDIA = ROOT / "media"
 MARK = os.environ.get("SORANE_MARKUP_BIN", str(WORK / "toolchain/mark/target/release/sorane-render"))
 CJK_FONT = b"BIZ UDGothic"
-ATTRIBUTION = f"2026年7月21日閣議決定。出典は[デジタル庁「{TITLE}」]({OFFICIAL})。Sorane が公開PDFを抽出・整形。"
+ATTRIBUTION = f"2026年7月21日閣議決定。出典は[デジタル庁「{TITLE}」]({OFFICIAL})。2026年版の内容を使った機械可読な公開デモ。"
 PILLARS = [
     "国の AX/DX 基盤の高度化・強靱化",
     "自治体の AX/DX 基盤の高度化・強靱化",
@@ -46,63 +46,6 @@ def resolve_page(target, path, keep=False):
     return mark(["--target", target, "--resolved-markdown", *(["--keep-front-matter"] if keep else []), str(path)])
 
 
-def emit_page(entry):
-    file = entry["file"]
-    path = PAGES / (file + ".md")
-    web = resolve_page("web", path, keep=True)
-    web = web.replace("](figures/", "](media/figures/")
-    web = re.sub(r"(?m)^### ", "## ", web)
-    if entry["toc"] or (entry["kind"] == "plan" and entry["page"] >= 5):
-        # Printed indexes and mirrored source pages remain readable. Retrieval
-        # uses the corresponding section of the continuous reader.
-        web = web.replace("---\n", "---\nwebmcp_passages: false\n", 1)
-    (WORK / "content" / (file + ".md")).write_text(web)
-    chunks = mark(["--target", "rag", "--chunks-json", "--max-chunk-chars", "620",
-                   "--chunk-overlap", "55", "--max-heading-level", "3", "--attach-footnotes",
-                   "--repeat-table-headers", "--expand-fences", str(path)])
-    passage = json.loads(chunks)
-    # Even image-only source pages have searchable alt text.
-    if not passage["chunks"] and not entry["toc"]:
-        raise ValueError(f"No RAG passages in {file}")
-    if passage["chunks"]:
-        if entry["kind"] == "policies":
-            for chunk in passage["chunks"]:
-                headings = chunk["heading_path"]
-                policy_id = re.match(r"^([1-8]-\d+)\s", headings[-1]) if headings else None
-                if policy_id:
-                    chunk.setdefault("metadata", {})["policy_ids"] = [policy_id[1]]
-        (WORK / "passages" / (file + ".chunks.json")).write_text(json.dumps(passage, ensure_ascii=False))
-    return resolve_page("doc", path)
-
-
-def write_indexes(index):
-    for kind, name, relative, _, count in SOURCES:
-        if kind == "plan":
-            continue
-        lines = [f'---\ntype: reference\ntitle: {json.dumps(name, ensure_ascii=False)}\n---',
-                 f"[原典PDF](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/{relative}) · {count}ページ"]
-        entries = [entry for entry in index if entry["kind"] == kind]
-        if kind == "policies":
-            for pillar, label in enumerate(PILLARS, 1):
-                lines += [f"## {label}", "\n".join(
-                    f'- [{escape(heading)}]({entry["file"]}.md#{heading_slug(heading)})'
-                    for entry in entries
-                    for heading in entry["headings"]
-                    if heading.startswith(f"{pillar}-")
-                )]
-        else:
-            lines += ["## データベース別",
-                      "- [法人](registry-003.md) · [不動産](registry-012.md) · [住所・所在地](registry-017.md)",
-                      "- [政策効果](registry-024.md) · [切替予定](registry-026.md) · [実証参加団体](registry-027.md)"]
-        lines.append("## 原典ページ順")
-        for entry in entries:
-            headings = entry["headings"]
-            detail = " — " + escape(" ／ ".join(headings[:2])) if headings else ""
-            remaining = f" ほか{len(headings)-2}件" if len(headings) > 2 else ""
-            lines.append(f'- [{entry["page"]}ページ]({entry["file"]}.md){detail}{remaining}')
-        (WORK / "content" / (kind + ".md")).write_text("\n\n".join(lines) + "\n")
-
-
 def heading_slug(heading):
     # Sites' default heading anchor, with a unique policy number in the title.
     base = re.sub(r"[*_`~]", "", heading.strip().lower())
@@ -111,73 +54,115 @@ def heading_slug(heading):
     return re.sub(r"-+", "-", base).strip("-")
 
 
-def write_plan_reader(index):
+def resolved_body(entry):
+    _, _, body = resolve_page("web", PAGES / (entry["file"] + ".md")).split("\n\n", 2)
+    return body.replace("](figures/", "](media/figures/").strip()
+
+
+def source_for(kind):
+    label, name = next(row[1:3] for row in SOURCES if row[0] == kind)
+    return {"title": f"デジタル庁「{label}」", "resource":
+            "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/"
+            "5ecac8cc-50f1-4168-b989-2bcaabffe870/" + name}
+
+
+def write_retrievable(stem, title, body, kind):
+    path = WORK / "content" / (stem + ".md")
+    path.write_text(document(title, body, source_for(kind)))
+    data = mark(["--target", "rag", "--chunks-json", "--max-chunk-chars", "620",
+                 "--chunk-overlap", "55", "--max-heading-level", "4", "--attach-footnotes",
+                 "--repeat-table-headers", str(path)])
+    (WORK / "passages" / (stem + ".chunks.json")).write_text(data)
+
+
+def write_plan_reader(index, policies):
     chapter_pages = dict(zip([11, 15, 18, 29, 36, 40, 42, 45], "１２３４５６７８"))
-    chapters = []
-    blocks = []
-    sources = {}
-    chunks = []
-    slugs = {}
-    policies = {
-        heading.split(" ", 1)[0]: f'{entry["file"]}.md#{heading_slug(heading)}'
-        for entry in index if entry["kind"] == "policies"
-        for heading in entry["headings"] if heading.split(" ", 1)[0] in entry["policies"]
-    }
+    chapters, blocks = [], []
+    ids = {item["id"] for item in policies}
 
     def link_policy(match):
         id_ = unicodedata.normalize("NFKC", match[2] + "-" + match[3])
-        href = policies.get(id_)
-        return f"- [{match[1]}]({href})" if href else match[0]
+        return f"- [{match[1]}](policy-{id_}.md)" if id_ in ids else match[0]
 
     for entry in index:
-        if entry["kind"] != "plan":
+        if entry["kind"] != "plan" or entry["page"] < 5:
             continue
-        number = entry["page"]
-        if number < 5:
-            continue
-        marker = f"原典位置 {number:02}"
-        source = {"title": f"デジタル庁「本文」 PDF {number}ページ", "resource": entry["reference"]}
-        sources[heading_slug(marker)] = [source]
-        blocks.append(f'## {marker}\n\n[デジタル庁 PDF {number}ページ]({source["resource"]})')
-        page_markdown = resolve_page("web", PAGES / (entry["file"] + ".md"))
-        _, _, text = page_markdown.split("\n\n", 2)
+        pillar = chapter_pages.get(entry["page"])
 
         def choose_heading(match):
             heading = match[1]
-            key = heading_slug(heading)
-            slugs[key] = slugs.get(key, 0) + 1
-            slug = key if slugs[key] == 1 else f"{key}-{slugs[key]}"
-            sources[slug] = [source]
-            major = re.match(r"^[１-４]．", heading)
-            pillar = chapter_pages.get(number)
-            major = major or (pillar and heading.startswith(f"（{pillar}）"))
+            major = re.match(r"^[１-４]．", heading) or (pillar and heading.startswith(f"（{pillar}）"))
             if major:
                 title = re.sub(r"^(?:[１-４]．|（[１-８]）)\s*", "", heading)
-                chapters.append((title, slug))
+                chapters.append((title, heading_slug(heading)))
             return ("### " if major else "#### ") + heading
 
-        text = re.sub(r"(?m)^### (.+)$", choose_heading, text)
+        text = re.sub(r"(?m)^### (.+)$", choose_heading, resolved_body(entry))
         blocks.append(re.sub(r"(?m)^[・][ \t]*(([１-８])[－-]([０-９0-9]+)[ \t]+.+)$", link_policy, text))
-        chunk_path = WORK / "passages" / (entry["file"] + ".chunks.json")
-        for chunk in json.loads(chunk_path.read_text())["chunks"]:
-            # Preserve Mark's passages. Use the reader's source marker as a
-            # fallback when a passage starts before a printed heading.
-            leaf = (chunk["heading_path"] or [None])[-1]
-            label = leaf if leaf and sources.get(heading_slug(leaf)) == [source] else marker
-            chunks.append({**chunk, "id": f'{entry["file"]}/{chunk["id"]}',
-                           "heading_id": heading_slug(label),
-                           "heading_path": [*(chunk["heading_path"][:-1]), label]})
-        chunk_path.unlink()
     if len(chapters) != 12:
         raise ValueError(f"Expected 12 reading sections, found {len(chapters)}")
     jump_list = "\n".join(f"- [{title}](#{slug})" for title, slug in chapters)
-    front = "---\ntype: reference\ntitle: 本文\ndescription: 目指す社会と重点的な取組を章ごとに読む\n"
-    front += "section_sources: " + json.dumps(sources, ensure_ascii=False) + "\n---"
-    intro = "2026年7月21日閣議決定。[重点政策一覧](policies.md) · [整備改善計画](registry.md) · [AIに質問する](assistant.md)"
-    back = "## 原典の表紙・目次\n\n"
-    back += "[表紙](plan-001.md) · [計画の法的位置付け](plan-002.md) · [目次](plan-003.md) · [目次の続き](plan-004.md)"
-    (WORK / "content/plan.md").write_text("\n\n".join([front, intro, "## 章を選ぶ", jump_list, *blocks, back]) + "\n")
-    (WORK / "passages/plan.chunks.json").write_text(json.dumps({"chunks": chunks}, ensure_ascii=False))
+    legal = next(entry for entry in index if entry["file"] == "plan-002")
+    full_text = "\n\n".join(["### 計画の法的位置付け", resolved_body(legal), *blocks])
+    write_retrievable("plan", "本文", f"## 章を選ぶ\n\n{jump_list}\n\n{full_text}", "plan")
+    return full_text
+
+
+REGISTRY_PARTS = [
+    ("principles", "計画期間・基本方針", 3, 3),
+    ("corporations", "法人ベース・レジストリ", 4, 11),
+    ("property", "不動産ベース・レジストリ", 12, 16),
+    ("addresses", "アドレス・ベース・レジストリ", 17, 19),
+    ("other", "その他のデータベース", 20, 23),
+    ("outcomes", "政策効果の目標", 24, 25),
+    ("transitions", "利用切替の予定", 26, 26),
+    ("participants", "住所・所在地情報管理システムの実証参加団体", 27, 28),
+]
+
+
+def write_registry(index):
+    pages = {entry["page"]: resolved_body(entry) for entry in index
+             if entry["kind"] == "registry" and not entry["toc"]}
+    pages[3], marker, corporation_start = pages[3].partition("### （１）法人ベース・レジストリ")
+    if not marker:
+        raise ValueError("Missing opening subsection of the corporation registry")
+    pages[4] = marker + corporation_start + "\n\n" + pages[4]
+    pages[19], marker, other_start = pages[19].partition("### （４）その他整備を行うデータベース")
+    if not marker:
+        raise ValueError("Missing opening subsection of the other registries")
+    pages[20] = marker + other_start + "\n\n" + pages[20]
+    sections, links = [], []
+    for id_, title, start, stop in REGISTRY_PARTS:
+        body = "\n\n".join(pages[number] for number in range(start, stop + 1))
+        stem = f"registry-{id_}"
+        write_retrievable(stem, title, body, "registry")
+        links.append(f"- [{title}]({stem}.md)")
+        sections.append({"id": id_, "title": title, "url": stem + ".html", "markdown": body})
+    (WORK / "content/registry.md").write_text(document(
+        "公的基礎情報データベース整備改善計画", "\n".join(links), source_for("registry")))
+    participants = [
+        {"prefecture": pref, "municipality": municipality, "activities": activities.split("、")}
+        for pref, municipality, activities in re.findall(
+            r"(?m)^\| \d+ \| ([^|]+?) \| ([^|]+?) \| ([^|]+?) \|$", sections[-1]["markdown"])
+    ]
+    if len(participants) != 32:
+        raise ValueError("Expected 32 registry demonstration participants")
+    return sections, participants
+
+
+def write_policies(policies):
+    parts = []
+    for number, label in enumerate(PILLARS, 1):
+        rows = [item for item in policies if item["pillar"] == number]
+        parts.extend([f"## {label}", "", *(
+            f'- [{item["id"]} {escape(item["title"])}](policy-{item["id"]}.md)' for item in rows), ""])
+    for item in policies:
+        id_ = item["id"]
+        write_retrievable(f"policy-{id_}", f'{id_} {item["title"]}', policy_body(item), "policies")
+    intro = ("[施策データ（JSON）](media/data/policies.json) · "
+             "[データの項目と利用方法](data.md)\n\n")
+    (WORK / "content/policies.md").write_text(document(
+        "重点政策一覧", intro + "\n".join(parts), source_for("policies")))
 
 
 def word_reference():
@@ -224,21 +209,20 @@ def slides_reference():
     return target
 
 
-def office(index, editions):
+def office(plan, policies, registry):
     downloads = MEDIA / "downloads"
     downloads.mkdir(parents=True, exist_ok=True)
-    front = f'---\ntitle: "{TITLE}"\nsubtitle: "2026年7月21日閣議決定・全文閲覧版"\nlang: ja-JP\n---\n\n'
-    contents = "\n".join(f"- [{label}](#{part})" for part, label, *_ in SOURCES)
-    doc = [front, ATTRIBUTION, "## 目次\n\n" + contents]
+    front = f'---\ntitle: "{TITLE}"\nsubtitle: "機械可読な重点計画の公開デモ"\nlang: ja-JP\n---\n\n'
+    word_plan = re.sub(
+        r"\(policy-([1-8]-\d+)\.md\)", r"(https://pp2026.sorane.dev/policy-\1.html)", plan)
+    doc = [front, ATTRIBUTION, "# 本文", word_plan]
+    doc.extend(["# 重点政策一覧", *(
+        f'## {item["id"]} {item["title"]}\n\n'
+        + re.sub(r"(?m)^## ", "### ", policy_body(item)) for item in policies)])
+    doc.append("# 公的基礎情報データベース整備改善計画")
+    for section in registry:
+        doc.extend(["## " + section["title"], section["markdown"].replace("](media/figures/", "](figures/")])
     deck = [resolve_page("slides", MANUSCRIPT / "overview.md", keep=True)]
-    kind = None
-    for entry, body in zip(index, editions):
-        if kind != entry["kind"]:
-            kind = entry["kind"]
-            label = next(label for part, label, *_ in SOURCES if part == kind)
-            doc.append(f"# {label} {{#{kind}}}")
-        title = entry["title"]
-        doc.extend([f"## {title}", body])
 
     outputs = [
         (doc, "docx", ["--reference-doc=" + str(word_reference())]),
@@ -259,17 +243,8 @@ def publication_routing():
     redirects.write_text("/ /index.html 200\n" + other_rules)
 
     plan = dist / "plan.html"
-    reader = plan.read_text().replace("</head>", '<script type="module" src="media/plan-reader.mjs"></script>\n</head>', 1)
-    # Sites sanitizes authored HTML. Wrap the already escaped provenance links
-    # in native disclosure widgets after markdown rendering.
-    reader, markers = re.subn(
-        r'(<h2 id="原典位置-\d+">[^\n]+</h2>)\n(<p>[^\n]+</p>)',
-        r'\1\n<details><summary>原典を確認</summary>\2</details>',
-        reader,
-    )
-    if markers != 43:
-        raise ValueError(f"Missing provenance links in reader: found {markers}")
-    plan.write_text(reader)
+    plan.write_text(plan.read_text().replace(
+        "</head>", '<script type="module" src="media/plan-reader.mjs"></script>\n</head>', 1))
 
     path = dist / "_headers"
     headers = path.read_text()
@@ -278,7 +253,8 @@ def publication_routing():
     headers = headers.replace("public, max-age=31536000, immutable", "public, max-age=0, must-revalidate")
     scripts = set()
     for page in dist.glob("*.html"):
-        html = style_html(page.read_text())
+        html = style_html(page.read_text()).replace(
+            "</head>", '<script type="module" src="media/policy-tools.mjs"></script>\n</head>', 1)
         page.write_text(html)
         for script in re.findall(r'<script type="module">(if\("serviceWorker".*?)</script>', html, re.S):
             digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
@@ -289,23 +265,39 @@ def publication_routing():
     path.write_text(headers)
 
 
-def publish_reader_diagrams(dist):
+def schedule_diagram(policy):
+    actions = [goal["scheduled_action"] for goal in policy["goals"] if "scheduled_action" in goal]
+    if not actions:
+        raise ValueError(f'No explicit schedule for {policy["id"]}')
+    alt = "。".join(f'{item["period"]["label"]} {item["action"]}' for item in actions)
+    lines = [f'```chart alt={json.dumps(alt, ensure_ascii=False)}', "type: timeline", "width: 430", "periods:"]
+    for item in actions:
+        action = item["action"].removeprefix("AI エージェント活用の")
+        events = re.split(r"及び\s*", action)
+        lines.extend([
+            "  - label: " + json.dumps(item["period"]["label"], ensure_ascii=False),
+            "    events: " + json.dumps(events, ensure_ascii=False),
+        ])
+    return "\n".join([*lines, "```", ""])
+
+
+def publish_reader_diagrams(dist, policies):
     """Add editorial figures to the reading view after Sites builds retrieval data."""
     diagrams = (
         ("mcp-schedule", "plan.html",
          "○AI エージェントがセキュリティの確保を前提としつつ",
          "行政システムのMCP等対応の工程",
-         "policies-011.html#" + heading_slug(
-             "1-14 AI エージェントによる政府・デジタル庁システムへのアクセス環境（MCP 等）の整備"
-         ), "根拠となる施策 1-14 の目標と取組期限", (430, 140)),
-        ("registry-prefill", "registry-005.html", "(b) 申請項目の入力の省略",
+         "policy-1-14.html#目標と取組期限", "根拠となる施策 1-14 の目標と取組期限", (430, 140)),
+        ("registry-prefill", "registry-corporations.html", "(b) 申請項目の入力の省略",
          "電子申請で登記情報を使う流れ", "#registry-prefill-text",
          "根拠となる「申請項目の入力の省略」", (208, 362)),
     )
     assets = dist / "media/diagrams"
     assets.mkdir(parents=True, exist_ok=True)
+    schedule = schedule_diagram(next(policy for policy in policies if policy["id"] == "1-14"))
     for name, page, start, caption, href, link, (width, height) in diagrams:
-        rendered = mark(["--theme", "light", str(MANUSCRIPT / "diagrams" / f"{name}.md")])
+        markup = schedule if name == "mcp-schedule" else (MANUSCRIPT / "diagrams" / f"{name}.md").read_text()
+        rendered = mark(["--theme", "light", "-"], data=markup)
         images = re.findall(
             r'<img src="data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)" alt="([^"]+)"',
             rendered,
@@ -342,16 +334,31 @@ def main():
     shutil.copytree(ROOT / "static", MEDIA, dirs_exist_ok=True)
     copy_fonts(MEDIA)
     index = json.loads((MANUSCRIPT / "index.json").read_text())
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        editions = list(pool.map(emit_page, index))
-    write_indexes(index)
-    write_plan_reader(index)
-    office(index, editions)
+    policies = load_policies()
+    write_policies(policies)
+    plan = write_plan_reader(index, policies)
+    registry, participants = write_registry(index)
+    data = MEDIA / "data"
+    dump_json(data / "policies.json", {"schema_version": 1, "edition": "2026-07-21",
+                                     "source": source_for("policies"), "policies": policies})
+    headings = list(re.finditer(r"(?m)^(#{3,4}) (.+)$", plan))
+    sections = [{
+        "title": heading[2], "level": len(heading[1]),
+        "markdown": plan[heading.end():headings[i + 1].start() if i + 1 < len(headings) else len(plan)].strip(),
+    } for i, heading in enumerate(headings)]
+    for section in sections:
+        section["policy_ids"] = list(dict.fromkeys(re.findall(r"\(policy-([1-8]-\d+)\.md\)", section["markdown"])))
+    dump_json(data / "plan.json", {"schema_version": 1, "edition": "2026-07-21", "source": source_for("plan"),
+                                  "opening_markdown": plan[:headings[0].start()].strip(), "sections": sections})
+    dump_json(data / "registry.json", {"schema_version": 1, "edition": "2026-07-21",
+                                      "source": source_for("registry"), "sections": registry,
+                                      "address_pilot": {"selection_date": "2026-03-30", "participants": participants}})
+    office(plan, policies, registry)
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
     command = ["node", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
     publication_routing()
-    publish_reader_diagrams(ROOT / "dist")
+    publish_reader_diagrams(ROOT / "dist", policies)
 
 
 if __name__ == "__main__":

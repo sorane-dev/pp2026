@@ -3,7 +3,7 @@ type: reference
 title: AIに質問する
 description: ChromeでWebMCPを有効にし、重点計画をAIに質問する方法
 ---
-[トップページ](index.md)を開くだけで、WebMCP対応のAIアシスタントから、本文、重点政策一覧、整備改善計画を横断して調べられます。回答の根拠になった段落はサイト上で読み、原典へのリンクもたどれます。
+[トップページ](index.md)を開くだけで、WebMCP対応のAIアシスタントから、本文、重点政策一覧、整備改善計画を横断して調べられます。回答の根拠になった段落はサイト上で読み、資料へのリンクもたどれます。施策IDが分かる場合は、構造化した目標や担当府省庁を直接取得できます。
 
 ## Chromeで使う
 
@@ -16,6 +16,8 @@ description: ChromeでWebMCPを有効にし、重点計画をAIに質問する�
 
 ## 質問の例
 
+- 「施策1-14の主担当府省庁と、令和8年度と令和9年度以降の取組を教えて」
+
 - 「ガバメントクラウド移行後の運用最適化について、担当府省庁と期限を教えて」
 - 「アドレス・ベース・レジストリの実施時期はどこに書いてある？」
 - 「いま開いているページの論点を、原典へのリンク付きで整理して」
@@ -24,7 +26,7 @@ description: ChromeでWebMCPを有効にし、重点計画をAIに質問する�
 
 ## AIアシスタントなしでツールを試す
 
-WebMCPを有効にしてトップページを開き、Chromeのデベロッパー ツールで「Application」→「WebMCP」を選びます。「Available Tools」から `find_passages` を選び、`query` に「ガバメントクラウド移行後の運用最適化」、`limit` に `3` を入力して「Run tool」を押します。実行結果の `passages` に段落とリンクが表示されます。手動実行にはAIのアカウントやAPIキーは不要です。[Chrome DevToolsの操作ガイド](https://developer.chrome.com/docs/devtools/application/webmcp)
+WebMCPを有効にしてトップページを開き、Chromeのデベロッパー ツールで「Application」→「WebMCP」を選びます。「Available Tools」から `find_passages` を選び、`query` に「ガバメントクラウド移行後の運用最適化」、`limit` に `3` を入力して「Run tool」を押します。実行結果の `passages` に段落とリンクが表示されます。`read_policy` を選び、`id` に「1-14」を入力すると施策の構造化レコードを確認できます。手動実行にはAIのアカウントやAPIキーは不要です。[Chrome DevToolsの操作ガイド](https://developer.chrome.com/docs/devtools/application/webmcp)
 
 ## 音声で質問する
 

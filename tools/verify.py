@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
-from import_plan import ROOT, SOURCES
+from import_plan import ROOT
 
 DIST = ROOT / "dist"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -35,36 +35,48 @@ def xml_text(archive, path, tag):
 
 
 def main():
-    rows = json.loads((ROOT / "manuscript/index.json").read_text())
+    source_rows = json.loads((ROOT / "manuscript/policies.json").read_text())
+    dataset = json.loads((DIST / "media/data/policies.json").read_text())
+    policies = {item["id"]: item for item in dataset["policies"]}
+    assert len(source_rows) == len(policies) == 381
     manifest = json.loads((DIST / "assets/webmcp-content.json").read_text())
     pages = {page["url"]: page for page in manifest["pages"]}
-    assert manifest["features"]["find_passages"]
-    home = (DIST / "index.html").read_text()
-    assert 'data-webmcp-content="./assets/webmcp-content.json"' in home
-    assert 'data-webmcp-tools="read_page find_passages"' in home
-    expected = {f"{kind}-{n:03}.html" for kind, _, _, _, count in SOURCES for n in range(1, count+1)}
-    assert {row["file"] + ".html" for row in rows} == expected
-    count = 0
-    reader = pages["plan.html"]
-    reader_html = PublicHtml("plan.html")
-    assert (DIST / "plan.html").read_text().count(">原典を確認</summary>") == 43
-    for row in rows:
-        name = row["file"] + ".html"
-        page = pages[name]
-        html = PublicHtml(name)
-        assert row["reference"] in html.resources, name
-        passages = page.get("passages", [])
-        if row["kind"] == "plan" and row["page"] >= 5:
-            assert not passages, name
-            passages = [item for item in reader["passages"] if item["id"].startswith(row["file"] + "/")]
-            html = reader_html
-        assert bool(passages) == (not row["toc"]), name
-        for passage in passages:
-            assert passage["sources"][0]["resource"] == row["reference"], name
-            assert not passage.get("section") or passage["section"] in html.ids, name
-            assert not re.search(r":::only\[|:::exclude\[", passage["text"]), name
-            count += 1
     html_pages = {path.name: PublicHtml(path.name) for path in DIST.glob("*.html")}
+    home = (DIST / "index.html").read_text()
+    assert manifest["features"]["find_passages"]
+    assert 'data-webmcp-content="./assets/webmcp-content.json"' in home
+    assert 'src="media/policy-tools.mjs"' in home
+    assert not any(re.fullmatch(r"(plan|policies|registry)-\d{3}\.html", page) for page in html_pages)
+    assert "原典を確認" not in (DIST / "plan.html").read_text()
+    assert all("#page=" not in source["resource"] for page in pages.values() for source in page.get("sources", []))
+    for row in source_rows:
+        item = policies[row["id"]]
+        assert item["title"] == row["title"]
+        assert item["lead_agencies"] == row["lead_agencies"]
+        assert item["related_agencies"] == row["related_agencies"]
+        assert item["overview"] == row["overview"]
+        assert [goal["text"] for goal in item["goals"]] == row["goals"]
+        page = pages[item["url"]]
+        assert page.get("passages"), item["id"]
+        assert {"担当", "取組概要", "目標と取組期限"} <= html_pages[item["url"]].ids
+        assert item["url"] in html_pages["policies.html"].resources
+    terms = [goal["time_expressions"][0] for goal in policies["1-14"]["goals"]]
+    assert [(term["year"], term["calendar"], term["relation"]) for term in terms] == [
+        (2026, "fiscal", "reference"), (2027, "fiscal", "from"),
+    ]
+    assert policies["1-1"]["goals"][0]["quantity_expressions"] == [
+        {"label": "27 万人以上", "value": 270000, "unit": "人", "comparison": "gte"},
+    ]
+    assert policies["1-14"]["goals"][1]["scheduled_action"]["period"]["relation"] == "from"
+    registry = json.loads((DIST / "media/data/registry.json").read_text())
+    assert len(registry["address_pilot"]["participants"]) == 32
+    assert all(section["url"] in pages for section in registry["sections"])
+    plan = json.loads((DIST / "media/data/plan.json").read_text())
+    assert plan["sections"]
+    count = sum(len(page.get("passages", [])) for page in pages.values())
+    for name, page in pages.items():
+        for passage in page.get("passages", []):
+            assert all("#page=" not in source["resource"] for source in passage.get("sources", [])), name
     for source, html in html_pages.items():
         for link in html.resources:
             url = urlsplit(link)
@@ -84,7 +96,7 @@ def main():
     with ZipFile(office / "pp2026.docx") as word:
         assert word.testzip() is None
         document = xml_text(word, "word/document.xml", W + "t")
-        assert all(row["title"] in document for row in rows)
+        assert all(item["id"] + " " + item["title"] in document for item in source_rows)
         assert len([name for name in word.namelist() if name.startswith("word/media/")]) == 5
     with ZipFile(office / "pp2026.pptx") as slides:
         assert slides.testzip() is None
@@ -92,7 +104,7 @@ def main():
         assert len(slide_names) == 9
         assert not any(re.fullmatch(r"ppt/notesSlides/notesSlide[0-9]+.xml", name) for name in slides.namelist())
         assert "概要版" in xml_text(slides, "ppt/slides/slide1.xml", A + "t")
-    print(f"{len(expected)} cited source pages, {count} passages, and 9 overview slides")
+    print(f"{len(policies)} structured policies, {count} passages, and 9 overview slides")
 
 
 if __name__ == "__main__":

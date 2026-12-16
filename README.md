@@ -1,13 +1,12 @@
 # デジタル社会の実現に向けた重点計画 2026
 
-[pp2026.sorane.dev](https://pp2026.sorane.dev) は、2026年7月21日閣議決定の本文・重点政策一覧・公的基礎情報データベース整備改善計画を読むためのサイトです。PDF 189ページと全381施策を、編集可能な soraneMark 原稿にしました。
+[pp2026.sorane.dev](https://pp2026.sorane.dev) は、次年度の重点計画を機械可読な原稿から公開するデモです。2026年7月21日閣議決定版の内容を用いています。
 
 ## 原稿と生成
 
-- `manuscript/pages/` に原典順の原稿があります。1ファイルが1 PDFページに対応します。元のページ番号と出典はフロントマターに保持します。
-- `manuscript/figures/` に整備改善計画から抽出した5点の図を置きます。
-- `manuscript/diagrams/` に本文閲覧用の図解を置きます。Markの `chart` と `mermaid` からSVGを生成し、本文の該当段落に図と根拠へのリンクを添えます。
-- `tools/import_plan.py` で原典から原稿を再生成できます。2026年7月21日版の3つのPDFを SHA-256 で確認します。このコマンドは原稿を上書きします。通常の公開ビルドではチェックインした原稿を読みます。
+- `manuscript/policies.json` は施策IDで管理する全381施策の構造化原稿です。各施策に主担当と関係府省庁、概要、目標と取組期限、備考を持ちます。WebとWord、配布JSON、WebMCPはここから生成されます。
+- `manuscript/pages/` の本文・整備改善計画を、公開時に章と主題で編成します。`manuscript/figures/` には整備改善計画の図版、`manuscript/diagrams/` には手順の図解があります。MCP等対応のタイムラインは施策1-14の工程データからMarkで生成します。
+- 2026年版から再取り込みする場合は、`tools/import_plan.py` で固定版PDFを取得し、`tools/import_policies.py` でその重点政策一覧PDFを列ごとに抽出します。いずれも対象原稿を上書きします。通常の公開ビルドではチェックイン済みの原稿を読みます。
 
 Node.js 26、Rust 1.96.0、Python 3.9 以降、Pandoc 3.14 以降が必要です。原典の再取得・抽出には Poppler の `pdftotext` と `pdfimages` も使用します。
 
@@ -22,12 +21,13 @@ python3 tools/verify.py
 
 | 成果物 | 生成方法 |
 | --- | --- |
-| Web | 本文は章ナビゲーション付きの連続閲覧版。出典の開閉には HTML の `details` を使用 |
-| Word | Mark の `doc` 版を Pandoc で目次付き DOCX に変換 |
-| PowerPoint | `manuscript/overview.md` を Mark の `slides` 版として解決し、Pandoc で9枚の概要スライドに変換 |
-| AI 検索 | Mark の `rag` 版を段落分割し、Sites が公開済みページの段落を `find_passages` に配線 |
+| Web | 本文は章単位、施策は施策ID単位、整備改善計画は主題単位で閲覧 |
+| Word | 同じ原稿を Pandoc で全文DOCXに変換 |
+| PowerPoint | `manuscript/overview.md` の `slides` 版を Pandoc で9枚の概要スライドに変換 |
+| 機械可読データ | `media/data/{policies,plan,registry}.json` として配布 |
+| AI検索 | Markが生成する段落をSitesの `find_passages` に配線し、`list_policies` と `read_policy` で施策レコードを取得 |
 
-WebMCP 対応アシスタントは、現在のページ・見出しに基づいて段落を探し、閲覧版と原典PDFの両方を引用できます。原典の印刷用目次は本文の巻末リンクとWordに収録し、段落検索では本文を検索します。レイアウトの複雑な表は固定幅のテキストとし、PDF中の画像は図版として収録しています。PDF抽出に伴うルビ・脚注の参照位置、折り返しや表組みの差異があります。
+目標文に現れる時期表現は、記載された語句と西暦の年・年度の組を保持します。明示的な年度ラベルに続く工程だけを工程データとして扱います。PDFからの抽出に伴い、ルビ・脚注、折り返しや表組みに差異があります。
 
 ## Webのデザインシステム
 

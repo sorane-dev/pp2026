@@ -27,6 +27,8 @@ python3 tools/verify.py
 | データ | `media/data/{policies,plan,registry}.json` として配布 |
 | AI検索 | Markが生成する段落をSitesの `find_passages` に配線し、`list_policies` と `read_policy` で施策レコードを取得 |
 
+[データの利用](https://pp2026.sorane.dev/data.html)では、配布用の施策JSONから柱別・年度別の分布と絞り込み結果をブラウザーで生成します。
+
 目標文に現れる時期表現は、記載された語句と西暦の年・年度の組を保持します。明示的な年度ラベルに続く工程だけを工程データとして扱います。PDFからの抽出に伴い、ルビ・脚注、折り返しや表組みに差異があります。
 
 soraneDocsの分割ビューでMarkdown原稿と表示を見比べられます。soraneDocsが取得する2つのMarkdown URLに、`https://docs.sorane.dev` からのCORSを許可しています。

@@ -156,8 +156,7 @@ def write_policies(policies):
     for item in policies:
         id_ = item["id"]
         write_retrievable(f"policy-{id_}", f'{id_} {item["title"]}', policy_body(item), "policies")
-    intro = ("[施策データ（JSON）](media/data/policies.json) · "
-             "[データの項目と利用方法](data.md)\n\n")
+    intro = ("[施策を絞り込んで見る](data.md) · [施策データ（JSON）](media/data/policies.json)\n\n")
     (WORK / "content/policies.md").write_text(document(
         "重点政策一覧", intro + "\n".join(parts), source_for("policies")))
 
@@ -214,6 +213,9 @@ def publication_routing():
     for page in dist.glob("*.html"):
         html = style_html(page.read_text()).replace(
             "</head>", '<script type="module" src="media/policy-tools.mjs"></script>\n</head>', 1)
+        if page.name == "data.html":
+            html = html.replace(
+                "</head>", '<script type="module" src="media/policy-explorer.mjs"></script>\n</head>', 1)
         page.write_text(html)
         for script in re.findall(r'<script type="module">(if\("serviceWorker".*?)</script>', html, re.S):
             digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
@@ -303,7 +305,10 @@ def main():
     registry, participants = write_registry(index)
     data = MEDIA / "data"
     dump_json(data / "policies.json", {"schema_version": 1, "edition": "2026-07-21",
-                                     "source": source_for("policies"), "policies": policies})
+                                     "source": source_for("policies"),
+                                     "pillars": [{"id": i, "title": title}
+                                                 for i, title in enumerate(PILLARS, 1)],
+                                     "policies": policies})
     headings = list(re.finditer(r"(?m)^(#{3,4}) (.+)$", plan))
     sections = [{
         "title": heading[2], "level": len(heading[1]),

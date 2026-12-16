@@ -31,6 +31,7 @@ def main():
     dataset = json.loads((DIST / "media/data/policies.json").read_text())
     policies = {item["id"]: item for item in dataset["policies"]}
     assert len(source_rows) == len(policies) == 381
+    assert {pillar["id"] for pillar in dataset["pillars"]} == {item["pillar"] for item in policies.values()}
     manifest = json.loads((DIST / "assets/webmcp-content.json").read_text())
     pages = {page["url"]: page for page in manifest["pages"]}
     html_pages = {path.name: PublicHtml(path.name) for path in DIST.glob("*.html")}
@@ -38,6 +39,8 @@ def main():
     assert manifest["features"]["find_passages"]
     assert 'data-webmcp-content="./assets/webmcp-content.json"' in home
     assert 'src="media/policy-tools.mjs"' in home
+    assert 'src="media/policy-explorer.mjs"' in (DIST / "data.html").read_text()
+    assert (DIST / "media/policy-explorer.mjs").is_file()
     assert not any(re.fullmatch(r"(plan|policies|registry)-\d{3}\.html", page) for page in html_pages)
     assert "原典を確認" not in (DIST / "plan.html").read_text()
     assert all("#page=" not in source["resource"] for page in pages.values() for source in page.get("sources", []))

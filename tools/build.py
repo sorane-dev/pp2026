@@ -2,7 +2,6 @@
 """Build the website and editable office documents from the same manuscript."""
 import base64
 import hashlib
-from io import BytesIO
 import json
 import os
 import re
@@ -10,7 +9,6 @@ import shutil
 import subprocess
 import unicodedata
 from pathlib import Path
-from zipfile import ZipFile
 
 from dads import copy_fonts, style_html
 from import_plan import OFFICIAL, ROOT, SOURCES, TITLE, escape
@@ -21,7 +19,6 @@ MANUSCRIPT = ROOT / "manuscript"
 PAGES = MANUSCRIPT / "pages"
 MEDIA = ROOT / "media"
 MARK = os.environ.get("SORANE_MARKUP_BIN", str(WORK / "toolchain/mark/target/release/sorane-render"))
-CJK_FONT = b"BIZ UDGothic"
 ATTRIBUTION = f"2026年7月21日閣議決定。出典は[デジタル庁「{TITLE}」]({OFFICIAL})。2026年版の内容を使った機械可読な公開デモ。"
 PILLARS = [
     "国の AX/DX 基盤の高度化・強靱化",
@@ -165,54 +162,14 @@ def write_policies(policies):
         "重点政策一覧", intro + "\n".join(parts), source_for("policies")))
 
 
-def word_reference():
-    """Use the bundled Pandoc styles with A4 paper and a Japanese body font."""
-    template = subprocess.check_output(["pandoc", "--print-default-data-file", "reference.docx"])
-    target = WORK / "reference.docx"
-    with ZipFile(BytesIO(template)) as original, ZipFile(target, "w") as output:
-        for entry in original.infolist():
-            data = original.read(entry)
-            if entry.filename == "word/document.xml":
-                page_size = b'<w:pgSz w:w="11906" w:h="16838"/>'
-                data, changed = re.subn(rb'<w:pgSz [^>]*/>', page_size, data)
-                if not changed:
-                    data = data.replace(b"</w:sectPr>", page_size + b"</w:sectPr>")
-            elif entry.filename == "word/styles.xml":
-                def east_asian_font(match):
-                    attributes = re.sub(rb' w:(?:asciiTheme|hAnsiTheme|eastAsia(?:Theme)?)="[^"]*"', b"", match[1])
-                    if b"w:ascii=" not in attributes:
-                        attributes += b' w:ascii="' + CJK_FONT + b'"'
-                    if b"w:hAnsi=" not in attributes:
-                        attributes += b' w:hAnsi="' + CJK_FONT + b'"'
-                    return b'<w:rFonts' + attributes.rstrip() + b' w:eastAsia="' + CJK_FONT + b'"/>'
-
-                data = re.sub(rb'<w:rFonts( [^>]*?)/>', east_asian_font, data)
-                data = re.sub(rb'<w:lang([^>]*)/>', rb'<w:lang w:val="ja-JP" w:eastAsia="ja-JP"/>', data)
-                data = re.sub(rb'<w:wordWrap w:val="off"\s*/>', b"", data)
-                data = re.sub(rb'(<w:style [^>]*w:styleId="Title".*?</w:style>)',
-                              lambda match: match[1].replace(b'w:val="56"', b'w:val="46"'), data, flags=re.S)
-            output.writestr(entry, data)
-    return target
-
-
-def slides_reference():
-    """Use an explicit Japanese typeface in the bundled 16:9 PowerPoint theme."""
-    template = subprocess.check_output(["pandoc", "--print-default-data-file", "reference.pptx"])
-    target = WORK / "reference.pptx"
-    with ZipFile(BytesIO(template)) as original, ZipFile(target, "w") as output:
-        for entry in original.infolist():
-            data = original.read(entry)
-            if re.fullmatch(r"ppt/theme/theme\d+\.xml", entry.filename):
-                data = re.sub(rb'(<a:ea typeface=")[^"]*', rb'\1' + CJK_FONT, data)
-                data = re.sub(rb'(<a:font script="Jpan" typeface=")[^"]*', rb'\1' + CJK_FONT, data)
-            output.writestr(entry, data)
-    return target
-
-
-def office(plan, policies, registry):
-    downloads = MEDIA / "downloads"
-    downloads.mkdir(parents=True, exist_ok=True)
-    front = f'---\ntitle: "{TITLE}"\nsubtitle: "機械可読な重点計画の公開デモ"\nlang: ja-JP\n---\n\n'
+def write_office_markdown(plan, policies, registry):
+    """Publish the two Markdown editions that soraneDocs opens directly."""
+    viewer_assets = MEDIA / "office"
+    viewer_assets.mkdir(parents=True, exist_ok=True)
+    front = (
+        f'---\ntitle: "{TITLE}"\nsubtitle: "機械可読な重点計画の公開デモ"\n'
+        'lang: ja-JP\ndesign_system: dads\ndoc_template: report\n---'
+    )
     word_plan = re.sub(
         r"\(policy-([1-8]-\d+)\.md\)", r"(https://pp2026.sorane.dev/policy-\1.html)", plan)
     doc = [front, ATTRIBUTION, "# 本文", word_plan]
@@ -220,19 +177,21 @@ def office(plan, policies, registry):
         f'## {item["id"]} {item["title"]}\n\n'
         + re.sub(r"(?m)^## ", "### ", policy_body(item)) for item in policies)])
     doc.append("# 公的基礎情報データベース整備改善計画")
-    for section in registry:
-        doc.extend(["## " + section["title"], section["markdown"].replace("](media/figures/", "](figures/")])
-    deck = [resolve_page("slides", MANUSCRIPT / "overview.md", keep=True)]
 
-    outputs = [
-        (doc, "docx", ["--reference-doc=" + str(word_reference())]),
-        (deck, "pptx", ["--slide-level=2", "--reference-doc=" + str(slides_reference())]),
-    ]
-    for parts, ext, flags in outputs:
-        text = "\n\n".join(parts) + "\n"
-        (WORK / f"{ext}.md").write_text(text)
-        subprocess.run(["pandoc", "-f", "markdown", "--resource-path=" + str(MANUSCRIPT), *flags, "-o", str(downloads / f"pp2026.{ext}")],
-                       input=text, text=True, cwd=ROOT, check=True)
+    def embed_figure(match):
+        # The Markdown viewer receives bytes without the source directory.
+        image = (MANUSCRIPT / "figures" / match[1]).read_bytes()
+        return "](data:image/png;base64," + base64.b64encode(image).decode("ascii") + ")"
+
+    for section in registry:
+        body = re.sub(r"\]\(media/figures/([a-z0-9-]+\.png)\)", embed_figure, section["markdown"])
+        doc.extend(["## " + section["title"], body])
+    (viewer_assets / "pp2026-document.md").write_text("\n\n".join(doc) + "\n")
+    (viewer_assets / "pp2026-slides.md").write_text(resolve_page(
+        "slides", MANUSCRIPT / "overview.md", keep=True))
+
+    for ext in ("docx", "pptx"):
+        (MEDIA / "downloads" / f"pp2026.{ext}").unlink(missing_ok=True)
 
 
 def publication_routing():
@@ -262,6 +221,10 @@ def publication_routing():
     if scripts:
         hashes = " ".join(sorted(scripts))
         headers = re.sub(r"script-src ([^;]+);", rf"script-src \1 {hashes};", headers)
+    for edition in ("document", "slides"):
+        headers += (f"\n/media/office/pp2026-{edition}.md\n"
+                    "  Access-Control-Allow-Origin: https://docs.sorane.dev\n"
+                    "  Content-Type: text/plain; charset=utf-8\n")
     path.write_text(headers)
 
 
@@ -353,7 +316,7 @@ def main():
     dump_json(data / "registry.json", {"schema_version": 1, "edition": "2026-07-21",
                                       "source": source_for("registry"), "sections": registry,
                                       "address_pilot": {"selection_date": "2026-03-30", "participants": participants}})
-    office(plan, policies, registry)
+    write_office_markdown(plan, policies, registry)
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
     command = ["node", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)

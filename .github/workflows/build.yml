@@ -16,14 +16,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "26.15.0"
-      - name: Install publishing tools
-        run: |
-          rustup toolchain install 1.96.0 --profile minimal
-          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/pp2026-pandoc.tar.gz" \
-            https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
-          echo "c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8  $RUNNER_TEMP/pp2026-pandoc.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/pp2026-pandoc.tar.gz" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/pandoc-3.14/bin" >> "$GITHUB_PATH"
+      - run: rustup toolchain install 1.96.0 --profile minimal
       - run: tools/setup.sh
       - run: python3 tools/build.py
       - run: python3 tools/verify.py

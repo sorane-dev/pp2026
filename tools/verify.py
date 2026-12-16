@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Verify that published pages, WebMCP citations and Office files line up."""
+"""Verify that published pages, WebMCP citations and Markdown viewer assets line up."""
 import json
 import re
 from html.parser import HTMLParser
-from urllib.parse import unquote, urlsplit
-from xml.etree import ElementTree
-from zipfile import ZipFile
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from import_plan import ROOT
 
 DIST = ROOT / "dist"
-W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
 
 class PublicHtml(HTMLParser):
@@ -28,10 +24,6 @@ class PublicHtml(HTMLParser):
         key = {"a": "href", "img": "src"}.get(tag)
         if key and key in attrs:
             self.resources.append(attrs[key])
-
-
-def xml_text(archive, path, tag):
-    return "".join(node.text or "" for node in ElementTree.fromstring(archive.read(path)).iter(tag))
 
 
 def main():
@@ -92,18 +84,27 @@ def main():
         assert 'class="dads-button' in page_html, name
     assert (DIST / "media/dads/LICENSE").is_file()
     assert (DIST / "media/dads/fonts/noto-sans-jp/index.css").is_file()
-    office = DIST / "media/downloads"
-    with ZipFile(office / "pp2026.docx") as word:
-        assert word.testzip() is None
-        document = xml_text(word, "word/document.xml", W + "t")
-        assert all(item["id"] + " " + item["title"] in document for item in source_rows)
-        assert len([name for name in word.namelist() if name.startswith("word/media/")]) == 5
-    with ZipFile(office / "pp2026.pptx") as slides:
-        assert slides.testzip() is None
-        slide_names = [name for name in slides.namelist() if re.fullmatch(r"ppt/slides/slide[0-9]+.xml", name)]
-        assert len(slide_names) == 9
-        assert not any(re.fullmatch(r"ppt/notesSlides/notesSlide[0-9]+.xml", name) for name in slides.namelist())
-        assert "概要版" in xml_text(slides, "ppt/slides/slide1.xml", A + "t")
+    office = DIST / "media/office"
+    viewer_urls = set()
+    for link in html_pages["index.html"].resources:
+        url = urlsplit(link)
+        if (url.scheme, url.netloc, url.path) == ("https", "docs.sorane.dev", "/editor"):
+            viewer_urls.update(parse_qs(url.query).get("open", []))
+    headers = (DIST / "_headers").read_text()
+    for edition in ("document", "slides"):
+        asset = f"media/office/pp2026-{edition}.md"
+        assert f"https://pp2026.sorane.dev/{asset}" in viewer_urls
+        assert f"/{asset}\n  Access-Control-Allow-Origin: https://docs.sorane.dev\n" in headers
+        assert f"https://pp2026.sorane.dev/{asset}" in html_pages["index.html"].resources
+    assert not any((DIST / "media").rglob("pp2026.docx"))
+    assert not any((DIST / "media").rglob("pp2026.pptx"))
+    document = (office / "pp2026-document.md").read_text()
+    assert "\ndesign_system: dads\ndoc_template: report\n" in document
+    assert all(f'## {row["id"]} {row["title"]}\n' in document for row in source_rows)
+    assert document.count("](data:image/png;base64,") == 5
+    slide_front, slide_body = (office / "pp2026-slides.md").read_text().removeprefix("---\n").split("\n---\n", 1)
+    assert "marp: true" in slide_front and "theme: dads" in slide_front
+    assert len(re.split(r"(?m)^---$", slide_body)) == 9
     print(f"{len(policies)} structured policies, {count} passages, and 9 overview slides")
 
 

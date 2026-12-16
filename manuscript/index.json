@@ -1,0 +1,3166 @@
+[
+  {
+    "file": "plan-001",
+    "kind": "plan",
+    "page": 1,
+    "title": "本文 · PDF 1ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=1",
+    "toc": false
+  },
+  {
+    "file": "plan-002",
+    "kind": "plan",
+    "page": 2,
+    "title": "本文 · PDF 2ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=2",
+    "toc": false
+  },
+  {
+    "file": "plan-003",
+    "kind": "plan",
+    "page": 3,
+    "title": "本文 · PDF 3ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=3",
+    "toc": true
+  },
+  {
+    "file": "plan-004",
+    "kind": "plan",
+    "page": 4,
+    "title": "本文 · PDF 4ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=4",
+    "toc": true
+  },
+  {
+    "file": "plan-005",
+    "kind": "plan",
+    "page": 5,
+    "title": "本文 · PDF 5ページ",
+    "headings": [
+      "第１ 目指す社会の姿、取組の方向性と重点的な取組",
+      "１．デジタルにより目指す社会の姿",
+      "２．デジタル社会の実現に向けての理念・原則",
+      "（１）デジタル社会形成のための基本原則",
+      "（２）AI の徹底活用"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=5",
+    "toc": false
+  },
+  {
+    "file": "plan-006",
+    "kind": "plan",
+    "page": 6,
+    "title": "本文 · PDF 6ページ",
+    "headings": [
+      "（３）その他の重要な理念・原則",
+      "３．我が国の現状認識・課題",
+      "（１）これまでの取組",
+      "① 行政機関（国）の DX 基盤強化",
+      "ア ガバメントクラウド及びガバメントソリューションサービス（GSS）の整備"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=6",
+    "toc": false
+  },
+  {
+    "file": "plan-007",
+    "kind": "plan",
+    "page": 7,
+    "title": "本文 · PDF 7ページ",
+    "headings": [
+      "イ 政府情報システムのセキュリティ向上・効率化",
+      "② 行政機関（自治体）の DX 基盤強化",
+      "ア 地方公共団体情報システムの統一・標準化",
+      "イ 自治体フロントヤード改革",
+      "③ 国民の暮らし・地域",
+      "ア マイナンバーカードの普及・利活用及びマイナポータルの整備"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=7",
+    "toc": false
+  },
+  {
+    "file": "plan-008",
+    "kind": "plan",
+    "page": 8,
+    "title": "本文 · PDF 8ページ",
+    "headings": [
+      "イ 準公共分野のデジタル化の推進",
+      "④ 事業者・経済成長",
+      "ア 事業者手続の利便性や安全性向上等を可能とするデジタル基盤整備",
+      "イ 信頼性あるデータの自由な流通の確保（DFFT の推進）",
+      "ウ 「デジタル原則」に適合した規制環境の整備"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=8",
+    "toc": false
+  },
+  {
+    "file": "plan-009",
+    "kind": "plan",
+    "page": 9,
+    "title": "本文 · PDF 9ページ",
+    "headings": [
+      "（２）我が国が直面する課題とデジタル政策のアップデート",
+      "① 人口減少・人手不足と自治体におけるリソースのひっ迫",
+      "② 生成 AI・AI エージェント等の新技術の急速な進展と経済成長への期待"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=9",
+    "toc": false
+  },
+  {
+    "file": "plan-010",
+    "kind": "plan",
+    "page": 10,
+    "title": "本文 · PDF 10ページ",
+    "headings": [
+      "③ 安全保障環境の変化やサイバー空間の脅威増大などリスク要因の高まり",
+      "４．取組の方向性と重点的な取組",
+      "（１）国の AX/DX 基盤の高度化・強靱化",
+      "（２）自治体の AX/DX 基盤の高度化・強靱化",
+      "（３）国民の暮らしの AX/DX 推進（安全で便利な地域の暮らし）",
+      "（４）AX/DX の徹底的推進による経済成長の加速"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=10",
+    "toc": false
+  },
+  {
+    "file": "plan-011",
+    "kind": "plan",
+    "page": 11,
+    "title": "本文 · PDF 11ページ",
+    "headings": [
+      "（５）サイバーセキュリティの確保",
+      "（６）デジタル人材の確保・育成",
+      "（７）デジタル・AI への受容性の向上",
+      "（８）デジタル行政の推進体制整備",
+      "（１）国の AX/DX 基盤の高度化・強靱化",
+      "① 政府の AX/DX 基盤の高度化・強靱化",
+      "ア GSS 運用の安定化・高度化",
+      "イ ガバメントクラウド運用の安定化・高度化",
+      "② 政府における AX/DX 推進",
+      "ア 「ガバメント AI（源内）  」の推進"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=11",
+    "toc": false
+  },
+  {
+    "file": "plan-012",
+    "kind": "plan",
+    "page": 12,
+    "title": "本文 · PDF 12ページ",
+    "headings": [
+      "イ 政府における生成 AI・AI エージェントの利活用に係るガバナンスの強化",
+      "ウ 政府調達及び内部開発における AI の利活用の推進等",
+      "エ 「ガバメント AI ワークスペース」"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=12",
+    "toc": false
+  },
+  {
+    "file": "plan-013",
+    "kind": "plan",
+    "page": 13,
+    "title": "本文 · PDF 13ページ",
+    "headings": [
+      "オ AI エージェントによる政府・デジタル庁システムへのアクセス環境（MCP 等）の整備",
+      "カ 行政通則法的観点からの AI 利活用に係る検討",
+      "③ ベース・レジストリの整備・利活用促進"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=13",
+    "toc": false
+  },
+  {
+    "file": "plan-014",
+    "kind": "plan",
+    "page": 14,
+    "title": "本文 · PDF 14ページ",
+    "headings": [
+      "④ 「公正」「公平」",
+      "⑤ 外国人政策を支える情報基盤"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=14",
+    "toc": false
+  },
+  {
+    "file": "plan-015",
+    "kind": "plan",
+    "page": 15,
+    "title": "本文 · PDF 15ページ",
+    "headings": [
+      "ア 電子渡航認証制度（JESTA）の導入",
+      "イ 在留審査・入国審査等に係る納付状況等の連携・活用",
+      "ウ 永住許可審査及び帰化許可審査に係る情報連携",
+      "（２）自治体の AX/DX 基盤の高度化・強靱化",
+      "① 地方公共団体情報システムの統一・標準化・ガバメントクラウド移行の推進"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=15",
+    "toc": false
+  },
+  {
+    "file": "plan-016",
+    "kind": "plan",
+    "page": 16,
+    "title": "本文 · PDF 16ページ",
+    "headings": [
+      "② 地方公共団体情報システムの統一・標準化に係るこれまでの取組の課題の把握・検証",
+      "③ 「自律型」  「提案型」行政サービスの実現に向けた取組",
+      "ア 公共 SaaS の開発及び自治体による利用の加速"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=16",
+    "toc": false
+  },
+  {
+    "file": "plan-017",
+    "kind": "plan",
+    "page": 17,
+    "title": "本文 · PDF 17ページ",
+    "headings": [
+      "イ 自治体フロントサービス・業務システムに係るデータ連携の高度化",
+      "ウ 制度・行政データに係る Rules as Code の推進",
+      "エ 公的証明書の電子交付・申請を支える環境の構築"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=17",
+    "toc": false
+  },
+  {
+    "file": "plan-018",
+    "kind": "plan",
+    "page": 18,
+    "title": "本文 · PDF 18ページ",
+    "headings": [
+      "④ 国・地方ネットワークの将来像の実現",
+      "⑤ 国・地方デジタル共通基盤の整備・推進",
+      "（３）国民の暮らしの AX/DX 推進（安全で便利な地域の暮らし）"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=18",
+    "toc": false
+  },
+  {
+    "file": "plan-019",
+    "kind": "plan",
+    "page": 19,
+    "title": "本文 · PDF 19ページ",
+    "headings": [
+      "① マイナンバーカードの普及・利用拡大及びマイナポータルの利便性向上等",
+      "ア マイナンバーカード普及・利用拡大等"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=19",
+    "toc": false
+  },
+  {
+    "file": "plan-020",
+    "kind": "plan",
+    "page": 20,
+    "title": "本文 · PDF 20ページ",
+    "headings": [
+      "イ マイナポータルの利便性向上・利用拡大等",
+      "② Ｇビズポータルの構築及び機能拡充等"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=20",
+    "toc": false
+  },
+  {
+    "file": "plan-021",
+    "kind": "plan",
+    "page": 21,
+    "title": "本文 · PDF 21ページ",
+    "headings": [
+      "③ 医療 DX の推進",
+      "ア 電子カルテの推進・普及等",
+      "イ 病院の情報システムのクラウド移行"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=21",
+    "toc": false
+  },
+  {
+    "file": "plan-022",
+    "kind": "plan",
+    "page": 22,
+    "title": "本文 · PDF 22ページ",
+    "headings": [
+      "ウ 電子処方箋の推進",
+      "エ マイナンバーカードを活用した救急業務の円滑化",
+      "オ 医療高度化に資する PHR データ流通基盤の構築",
+      "カ 予防接種に係る DX の推進",
+      "キ 自治体検診に係る DX の推進"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=22",
+    "toc": false
+  },
+  {
+    "file": "plan-023",
+    "kind": "plan",
+    "page": 23,
+    "title": "本文 · PDF 23ページ",
+    "headings": [
+      "ク 医療費助成の受給者証とマイナンバーカードの一体化",
+      "④ E2E 等最新自動運転車両の社会実装・量産化加速",
+      "ア E2E 等最新の自動運転技術の社会実装の早期の実現",
+      "イ 自動運転先行的事業化地域の社会実装に向けた支援"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=23",
+    "toc": false
+  },
+  {
+    "file": "plan-024",
+    "kind": "plan",
+    "page": 24,
+    "title": "本文 · PDF 24ページ",
+    "headings": [
+      "⑤ こども・子育て・教育 DX の推進",
+      "ア 子育て支援施策など必要な情報をプッシュ型配信するための仕組みの構築",
+      "イ 母子保健分野におけるデジタル化の推進",
+      "ウ 保育分野の DX 推進",
+      "エ パブリッククラウド環境を前提とした校務 DX 環境への移行、ネットワーク環境の整備",
+      "オ 教育データの効果的な利活用等",
+      "カ 安全かつ主体的に AI を活用できる学習環境の構築"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=24",
+    "toc": false
+  },
+  {
+    "file": "plan-025",
+    "kind": "plan",
+    "page": 25,
+    "title": "本文 · PDF 25ページ",
+    "headings": [
+      "キ 学校 DX のためのセキュリティ基盤整備",
+      "ク 「こまもろうシステム」の構築等",
+      "⑥ 防災 DX の推進",
+      "ア 防災デジタルプラットフォーム等におけるデータ連携機能及び実施体制の強化"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=25",
+    "toc": false
+  },
+  {
+    "file": "plan-026",
+    "kind": "plan",
+    "page": 26,
+    "title": "本文 · PDF 26ページ",
+    "headings": [
+      "イ デジタル技術を用いた防災気象情報の高度化等の推進",
+      "⑦ 各分野における DX 化の推進",
+      "ア 税務"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=26",
+    "toc": false
+  },
+  {
+    "file": "plan-027",
+    "kind": "plan",
+    "page": 27,
+    "title": "本文 · PDF 27ページ",
+    "headings": [
+      "イ 農業データ連携基盤（WAGRI）等の整備",
+      "ウ 行政分野"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=27",
+    "toc": false
+  },
+  {
+    "file": "plan-028",
+    "kind": "plan",
+    "page": 28,
+    "title": "本文 · PDF 28ページ",
+    "headings": [
+      "エ その他分野"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=28",
+    "toc": false
+  },
+  {
+    "file": "plan-029",
+    "kind": "plan",
+    "page": 29,
+    "title": "本文 · PDF 29ページ",
+    "headings": [
+      "（４）AX/DX の徹底的推進による経済成長の加速"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=29",
+    "toc": false
+  },
+  {
+    "file": "plan-030",
+    "kind": "plan",
+    "page": 30,
+    "title": "本文 · PDF 30ページ",
+    "headings": [
+      "① 政府 AX/DX 基盤に係る自律性強化",
+      "ア 政府における AI 利用に当たっての戦略的自律性の確保"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=30",
+    "toc": false
+  },
+  {
+    "file": "plan-031",
+    "kind": "plan",
+    "page": 31,
+    "title": "本文 · PDF 31ページ",
+    "headings": [
+      "イ ガバメント AI「源内」における国産 AI モデル（LLM）の積極活用",
+      "ウ 国内クラウド事業者の利用促進",
+      "エ 国産クラウドにおける暗号鍵の生成",
+      "オ ガバメントクラウドにおけるクラウドロックイン対策の一層の強化"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=31",
+    "toc": false
+  },
+  {
+    "file": "plan-032",
+    "kind": "plan",
+    "page": 32,
+    "title": "本文 · PDF 32ページ",
+    "headings": [
+      "カ デジタル庁における PQC 移行における初期需要の提供",
+      "キ OSS 利活用を通じた政府システムの自律性や経済性の向上",
+      "② AI 等の新技術を安心して活用できる基盤構築に向けた民間投資の促進等",
+      "ア 半導体戦略の具体化"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=32",
+    "toc": false
+  },
+  {
+    "file": "plan-033",
+    "kind": "plan",
+    "page": 33,
+    "title": "本文 · PDF 33ページ",
+    "headings": [
+      "イ ワット・ビット連携によるデータセンターの立地環境確保",
+      "ウ 国産マルチモーダル AI 基盤モデルの開発",
+      "エ 産業データの AI-Ready 化",
+      "オ 信頼できる AI の開発・活用支援に資する能動的評価基盤構築等に関する研究開発",
+      "カ 地域 AX の推進"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=33",
+    "toc": false
+  },
+  {
+    "file": "plan-034",
+    "kind": "plan",
+    "page": 34,
+    "title": "本文 · PDF 34ページ",
+    "headings": [
+      "キ AI・オンチェーン金融の推進",
+      "③ データ連携・利活用を促進する環境整備",
+      "ア データ連携・利活用を促進するエコシステムの形成",
+      "イ 証明書のデジタル活用の高度化に向けた取組"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=34",
+    "toc": false
+  },
+  {
+    "file": "plan-035",
+    "kind": "plan",
+    "page": 35,
+    "title": "本文 · PDF 35ページ",
+    "headings": [
+      "ウ AI 開発・活用に資するデータ利活用の推進",
+      "④ 政府認証基盤を始めとする政府情報システム等に係る安全性・信頼性の向上",
+      "ア PQC への円滑な移行",
+      "イ 政府認証基盤の安全性・信頼性の確保"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=35",
+    "toc": false
+  },
+  {
+    "file": "plan-036",
+    "kind": "plan",
+    "page": 36,
+    "title": "本文 · PDF 36ページ",
+    "headings": [
+      "⑤ DFFT 具体化・ガバメント AI の国際展開を見据えた国際戦略",
+      "ア DFFT の推進",
+      "イ ガバメント AI の国際展開",
+      "ス DFFT の具体化推進に向けた国内外一体的なデータガバナンスの推進",
+      "（５）サイバーセキュリティの確保",
+      "① AI 性能の高度化を踏まえたサイバーセキュリティ対策の向上",
+      "ア サイバーセキュリティ対策パッケージ「Project YATA-Shield」の推進"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=36",
+    "toc": false
+  },
+  {
+    "file": "plan-037",
+    "kind": "plan",
+    "page": 37,
+    "title": "本文 · PDF 37ページ",
+    "headings": [
+      "イ 高性能 AI を活用した政府情報システムの脆弱性対応スキームの導入等",
+      "② 政府情報システムに係るサイバー攻撃への対策強化",
+      "ア 総合運用・監視システム（COSMOS）の高度化"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=37",
+    "toc": false
+  },
+  {
+    "file": "plan-038",
+    "kind": "plan",
+    "page": 38,
+    "title": "本文 · PDF 38ページ",
+    "headings": [
+      "イ 常時リスク診断・対処（CRSA）システムの高度化",
+      "③ 自治体のサイバーセキュリティ対策の向上等",
+      "ア クラウド更新・セキュリティ向上",
+      "イ デジタル人材の確保・育成等"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=38",
+    "toc": false
+  },
+  {
+    "file": "plan-039",
+    "kind": "plan",
+    "page": 39,
+    "title": "本文 · PDF 39ページ",
+    "headings": [
+      "④ 医療機関・企業のサイバーセキュリティ強化等",
+      "ア 大規模病院等におけるサイバーセキュリティ対策の重点的強化",
+      "イ 中小企業を含むサプライチェーン全体でのサイバーセキュリティ対策強化",
+      "ウ 国内のサイバーセキュリティ供給能力の強化",
+      "エ 産業界等と連携したセキュア・バイ・デザインの実践"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=39",
+    "toc": false
+  },
+  {
+    "file": "plan-040",
+    "kind": "plan",
+    "page": 40,
+    "title": "本文 · PDF 40ページ",
+    "headings": [
+      "⑤ セキュリティ人材の確保・育成",
+      "（６）デジタル人材の確保・育成",
+      "① 「230 万人目標」の達成状況を踏まえたネクストステップ"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=40",
+    "toc": false
+  },
+  {
+    "file": "plan-041",
+    "kind": "plan",
+    "page": 41,
+    "title": "本文 · PDF 41ページ",
+    "headings": [
+      "② AI・デジタル人材の確保・育成",
+      "ア デジタル人材スキルプラットフォームの整備・拡張",
+      "イ AI 人材の確保・育成",
+      "ウ 学校教育におけるデジタル等成長分野を支える人材育成"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=41",
+    "toc": false
+  },
+  {
+    "file": "plan-042",
+    "kind": "plan",
+    "page": 42,
+    "title": "本文 · PDF 42ページ",
+    "headings": [
+      "（７）デジタル・AI への受容性の向上",
+      "① デジタル推進委員による活動の促進",
+      "② デジタル技術と郵便局を活用した地域の持続可能性の確保",
+      "③ なりすまし広告詐欺対策の強化"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=42",
+    "toc": false
+  },
+  {
+    "file": "plan-043",
+    "kind": "plan",
+    "page": 43,
+    "title": "本文 · PDF 43ページ",
+    "headings": [
+      "ア プラットフォーム事業者に対する取組強化",
+      "イ 消費者に対する広報・啓発の強化",
+      "④ インターネット上の偽・誤情報等への総合的な対策"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=43",
+    "toc": false
+  },
+  {
+    "file": "plan-044",
+    "kind": "plan",
+    "page": 44,
+    "title": "本文 · PDF 44ページ",
+    "headings": [
+      "⑤ サイバー犯罪の防止",
+      "⑥ サイバーハイジーンの推進及びアクセシビリティの向上",
+      "ア デジタル庁が展開する政策・プロダクトに関するサイバーハイジーンの推進",
+      "イ 行政機関への「利用者視点」の浸透・アクセシビリティの向上"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=44",
+    "toc": false
+  },
+  {
+    "file": "plan-045",
+    "kind": "plan",
+    "page": 45,
+    "title": "本文 · PDF 45ページ",
+    "headings": [
+      "（８）デジタル行政の推進体制整備",
+      "① デジタル庁の体制整備・強化",
+      "ア デジタル庁の人員・組織体制の強化",
+      "イ 情報システムの横断的な調達管理機能の強化",
+      "ウ 情報システムに関する予算の確保・執行におけるメモリ等の物価高への柔軟な対応"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=45",
+    "toc": false
+  },
+  {
+    "file": "plan-046",
+    "kind": "plan",
+    "page": 46,
+    "title": "本文 · PDF 46ページ",
+    "headings": [
+      "エ 情報システムに関する予算の確保・執行",
+      "② AI 駆動型国家の実現に向けた政府横断的な法制度等の見直し",
+      "③ 政府情報システムの統括・監理機能の強化と各府省庁支援",
+      "ア 費用対効果の精緻化と最大化に向けた取組の強化"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=46",
+    "toc": false
+  },
+  {
+    "file": "plan-047",
+    "kind": "plan",
+    "page": 47,
+    "title": "本文 · PDF 47ページ",
+    "headings": [
+      "イ 業務・システム改革に向けた各府省庁支援",
+      "ウ 政府情報システムの統括・監理機能の強化"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf#page=47",
+    "toc": false
+  },
+  {
+    "file": "policies-001",
+    "kind": "policies",
+    "page": 1,
+    "title": "重点政策一覧 · PDF 1ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=1",
+    "toc": true
+  },
+  {
+    "file": "policies-002",
+    "kind": "policies",
+    "page": 2,
+    "title": "重点政策一覧 · PDF 2ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=2",
+    "toc": true
+  },
+  {
+    "file": "policies-003",
+    "kind": "policies",
+    "page": 3,
+    "title": "重点政策一覧 · PDF 3ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=3",
+    "toc": true
+  },
+  {
+    "file": "policies-004",
+    "kind": "policies",
+    "page": 4,
+    "title": "重点政策一覧 · PDF 4ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=4",
+    "toc": true
+  },
+  {
+    "file": "policies-005",
+    "kind": "policies",
+    "page": 5,
+    "title": "重点政策一覧 · PDF 5ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=5",
+    "toc": true
+  },
+  {
+    "file": "policies-006",
+    "kind": "policies",
+    "page": 6,
+    "title": "重点政策一覧 · PDF 6ページ",
+    "headings": [
+      "1-1 ガバメントソリューションサービス（GSS）への移行",
+      "1-2 ガバメントソリューションサービス（GSS）におけるセキュリティの高度化と耐災害性の強化"
+    ],
+    "policies": [
+      "1-1",
+      "1-2"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=6",
+    "toc": false
+  },
+  {
+    "file": "policies-007",
+    "kind": "policies",
+    "page": 7,
+    "title": "重点政策一覧 · PDF 7ページ",
+    "headings": [
+      "1-3 国・地方公共団体等のガバメントクラウド移行と運用の安定化",
+      "1-4 ガバメントクラウドのセキュリティレベルの高度化"
+    ],
+    "policies": [
+      "1-3",
+      "1-4"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=7",
+    "toc": false
+  },
+  {
+    "file": "policies-008",
+    "kind": "policies",
+    "page": 8,
+    "title": "重点政策一覧 · PDF 8ページ",
+    "headings": [
+      "1-5 政府における AI の活用環境の整備と利活用の促進",
+      "1-6 「行政の進化と革新のための生成 AI の調達・利活用に係るガイドライン」の整備等",
+      "1-7 民主主義的な価値に基づいた人間中心の AI 原則の実践の支援",
+      "1-8 人工知能基本計画の推進"
+    ],
+    "policies": [
+      "1-5",
+      "1-6",
+      "1-7",
+      "1-8"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=8",
+    "toc": false
+  },
+  {
+    "file": "policies-009",
+    "kind": "policies",
+    "page": 9,
+    "title": "重点政策一覧 · PDF 9ページ",
+    "headings": [
+      "1-9 利用者視点での AI 利活用推進に向けた環境整備",
+      "1-10 公共調達における支援・改革とデジタルマーケットプレイス（DMP）の展開"
+    ],
+    "policies": [
+      "1-9",
+      "1-10"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=9",
+    "toc": false
+  },
+  {
+    "file": "policies-010",
+    "kind": "policies",
+    "page": 10,
+    "title": "重点政策一覧 · PDF 10ページ",
+    "headings": [
+      "1-11 AI 利活用の円滑化のためのデジタル社会推進標準ガイドライン等の整備",
+      "1-12 AI 活用を前提とした政府情報システム調達の評価方式等の検討"
+    ],
+    "policies": [
+      "1-11",
+      "1-12"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=10",
+    "toc": false
+  },
+  {
+    "file": "policies-011",
+    "kind": "policies",
+    "page": 11,
+    "title": "重点政策一覧 · PDF 11ページ",
+    "headings": [
+      "1-13 「ガバメント AI ワークスペース」（仮称）",
+      "1-14 AI エージェントによる政府・デジタル庁システムへのアクセス環境（MCP 等）の整備"
+    ],
+    "policies": [
+      "1-13",
+      "1-14"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=11",
+    "toc": false
+  },
+  {
+    "file": "policies-012",
+    "kind": "policies",
+    "page": 12,
+    "title": "重点政策一覧 · PDF 12ページ",
+    "headings": [
+      "1-15 行政通則法的観点からの AI 利活用に係る検討",
+      "1-16 アナログ規制見直しに係る取組"
+    ],
+    "policies": [
+      "1-15",
+      "1-16"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=12",
+    "toc": false
+  },
+  {
+    "file": "policies-013",
+    "kind": "policies",
+    "page": 13,
+    "title": "重点政策一覧 · PDF 13ページ",
+    "headings": [
+      "1-17 デジタル法制審査",
+      "1-18 ベース・レジストリ（公的基礎情報データベース）の整備・利用促進"
+    ],
+    "policies": [
+      "1-17",
+      "1-18"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=13",
+    "toc": false
+  },
+  {
+    "file": "policies-014",
+    "kind": "policies",
+    "page": 14,
+    "title": "重点政策一覧 · PDF 14ページ",
+    "headings": [
+      "1-19 法制事務デジタル化及び法令データの整備・利活用促進",
+      "1-20 公共サービスメッシュの整備等（マイナンバー制度に基づく機関間の情報連携）"
+    ],
+    "policies": [
+      "1-19",
+      "1-20"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=14",
+    "toc": false
+  },
+  {
+    "file": "policies-015",
+    "kind": "policies",
+    "page": 15,
+    "title": "重点政策一覧 · PDF 15ページ",
+    "headings": [
+      "1-21 給付支援サービス",
+      "1-22 公金受取口座の登録、利用及び預貯金口座付番の推進",
+      "1-23 国による給付に対応した支払インフラの整備",
+      "1-24 「番号利用法1」に基づく情報連携の迅速・柔軟な開始の推進"
+    ],
+    "policies": [
+      "1-21",
+      "1-22",
+      "1-23",
+      "1-24"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=15",
+    "toc": false
+  },
+  {
+    "file": "policies-016",
+    "kind": "policies",
+    "page": 16,
+    "title": "重点政策一覧 · PDF 16ページ",
+    "headings": [
+      "1-25 デジタル技術の活用による在留審査及び難民等認定審査の迅速・高度化並びに不法滞在者の縮減",
+      "1-26 出入国審査のデジタル化",
+      "1-27 マイナンバーカードと在留カードとの一体化",
+      "1-28 マイナンバーの在留関連手続への活用",
+      "1-29 永住許可審査と帰化許可審査の情報連携",
+      "1-30 在留関係手続のデジタル化"
+    ],
+    "policies": [
+      "1-25",
+      "1-26",
+      "1-27",
+      "1-28",
+      "1-29",
+      "1-30"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=16",
+    "toc": false
+  },
+  {
+    "file": "policies-017",
+    "kind": "policies",
+    "page": 17,
+    "title": "重点政策一覧 · PDF 17ページ",
+    "headings": [
+      "1-31 Visit Japan Web の安定運用",
+      "2-1 地方公共団体情報システムの統一・標準化の推進"
+    ],
+    "policies": [
+      "1-31",
+      "2-1"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=17",
+    "toc": false
+  },
+  {
+    "file": "policies-018",
+    "kind": "policies",
+    "page": 18,
+    "title": "重点政策一覧 · PDF 18ページ",
+    "headings": [
+      "2-2 地方公共団体情報システムの標準化・ガバメントクラウド移行後の運用最適化",
+      "2-3 地方公共団体情報システムにおける文字の標準化"
+    ],
+    "policies": [
+      "2-2",
+      "2-3"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=18",
+    "toc": false
+  },
+  {
+    "file": "policies-019",
+    "kind": "policies",
+    "page": 19,
+    "title": "重点政策一覧 · PDF 19ページ",
+    "headings": [
+      "2-4 公共 SaaS の整備・活用支援",
+      "2-5 公共情報システム開発者向け開発環境提供"
+    ],
+    "policies": [
+      "2-4",
+      "2-5"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=19",
+    "toc": false
+  },
+  {
+    "file": "policies-020",
+    "kind": "policies",
+    "page": 20,
+    "title": "重点政策一覧 · PDF 20ページ",
+    "headings": [
+      "2-6 公共サービスメッシュの整備等（地方公共団体内の情報活用）",
+      "2-7 自治体 AX/DX の推進"
+    ],
+    "policies": [
+      "2-6",
+      "2-7"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=20",
+    "toc": false
+  },
+  {
+    "file": "policies-021",
+    "kind": "policies",
+    "page": 21,
+    "title": "重点政策一覧 · PDF 21ページ",
+    "headings": [
+      "2-8 窓口 DX の推進",
+      "2-9 オープンデータの推進"
+    ],
+    "policies": [
+      "2-8",
+      "2-9"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=21",
+    "toc": false
+  },
+  {
+    "file": "policies-022",
+    "kind": "policies",
+    "page": 22,
+    "title": "重点政策一覧 · PDF 22ページ",
+    "headings": [
+      "2-10 デジタル地方創生の実現",
+      "2-11 デジタル地方創生サービスカタログの充実等及び自治体の調達・導入支援を通じた優良事例の展開"
+    ],
+    "policies": [
+      "2-10",
+      "2-11"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=22",
+    "toc": false
+  },
+  {
+    "file": "policies-023",
+    "kind": "policies",
+    "page": 23,
+    "title": "重点政策一覧 · PDF 23ページ",
+    "headings": [
+      "2-12 エリアデータ連携基盤及びエリアデータ利活用の推進強化",
+      "2-13 地域幸福度（Well-Being）指標等を活用した地域課題解決"
+    ],
+    "policies": [
+      "2-12",
+      "2-13"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=23",
+    "toc": false
+  },
+  {
+    "file": "policies-024",
+    "kind": "policies",
+    "page": 24,
+    "title": "重点政策一覧 · PDF 24ページ",
+    "headings": [
+      "2-14 デジタルとリアルが融合した地域生活圏の形成推進",
+      "2-15 スマートシティ施策の推進",
+      "2-16 スーパーシティ等におけるデータ連携基盤の運用に関する助言及び利活用の促進",
+      "2-17 地方創生データ分析評価プラットフォームの開発・運用・保守事業"
+    ],
+    "policies": [
+      "2-14",
+      "2-15",
+      "2-16",
+      "2-17"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=24",
+    "toc": false
+  },
+  {
+    "file": "policies-025",
+    "kind": "policies",
+    "page": 25,
+    "title": "重点政策一覧 · PDF 25ページ",
+    "headings": [
+      "2-18 制度・行政データに係る Rules as Code の推進",
+      "2-19 デジタル・アイデンティティの包括的な利活用と適切な管理の促進",
+      "2-20 中長期の視点で全体最適となる「国・地方を通じたデジタル基盤」としてのネットワークの実現及び地方へのゼロトラストアーキテクチャの考え方の円滑な導入",
+      "2-21 「国・地方デジタル共通基盤の整備・運用に関する基本方針」に基づく共通化の推進"
+    ],
+    "policies": [
+      "2-18",
+      "2-19",
+      "2-20",
+      "2-21"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=25",
+    "toc": false
+  },
+  {
+    "file": "policies-026",
+    "kind": "policies",
+    "page": 26,
+    "title": "重点政策一覧 · PDF 26ページ",
+    "headings": [
+      "3-1 「行政カード化」の推進",
+      "3-2 マイナンバー制度の推進",
+      "3-3 マイナンバーカードの普及及び利用の推進",
+      "3-4 マイナンバーカードの円滑な取得支援"
+    ],
+    "policies": [
+      "3-1",
+      "3-2",
+      "3-3",
+      "3-4"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=26",
+    "toc": false
+  },
+  {
+    "file": "policies-027",
+    "kind": "policies",
+    "page": 27,
+    "title": "重点政策一覧 · PDF 27ページ",
+    "headings": [
+      "3-5 国家資格オンライン・デジタル化の拡大",
+      "3-6 技能士資格情報、技能講習修了証明書、建設キャリアアップカードのオンライン、デジタル化",
+      "3-7 引越し手続のオンライン・デジタル化の推進",
+      "3-8 死亡・相続手続のオンライン・デジタル化"
+    ],
+    "policies": [
+      "3-5",
+      "3-6",
+      "3-7",
+      "3-8"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=27",
+    "toc": false
+  },
+  {
+    "file": "policies-028",
+    "kind": "policies",
+    "page": 28,
+    "title": "重点政策一覧 · PDF 28ページ",
+    "headings": [
+      "3-9 教育分野でのマイナンバーカード活用",
+      "3-10 民間ビジネスにおける利用の推進・電子証明書失効情報の提供に係る手数料の当面無料化",
+      "3-11 「犯罪収益移転防止法」等における非対面本人確認方法の原則 JPKI 一本化及び対面本人確認方法の IC チップ読み取りの義務化",
+      "3-12 運転免許証との一体化"
+    ],
+    "policies": [
+      "3-9",
+      "3-10",
+      "3-11",
+      "3-12"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=28",
+    "toc": false
+  },
+  {
+    "file": "policies-029",
+    "kind": "policies",
+    "page": 29,
+    "title": "重点政策一覧 · PDF 29ページ",
+    "headings": [
+      "3-13 マイナアプリの実現及び改善を通じたデジタル認証サービスの更なる利活用促進",
+      "3-14 マイナンバーカードのスマートフォン搭載",
+      "3-15 マイナンバーカードの国外継続利用",
+      "3-16 次期マイナンバーカードの検討"
+    ],
+    "policies": [
+      "3-13",
+      "3-14",
+      "3-15",
+      "3-16"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=29",
+    "toc": false
+  },
+  {
+    "file": "policies-030",
+    "kind": "policies",
+    "page": 30,
+    "title": "重点政策一覧 · PDF 30ページ",
+    "headings": [
+      "3-17 マイナンバーカードに係る広報の強化",
+      "3-18 マイナポータルの利用拡大",
+      "3-19 マイナポータル API の利用拡大",
+      "3-20 介護情報基盤の整備やマイナンバーカードの介護保険証利用を始めとする介護情報基盤の活用の推進"
+    ],
+    "policies": [
+      "3-17",
+      "3-18",
+      "3-19",
+      "3-20"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=30",
+    "toc": false
+  },
+  {
+    "file": "policies-031",
+    "kind": "policies",
+    "page": 31,
+    "title": "重点政策一覧 · PDF 31ページ",
+    "headings": [
+      "3-21 出生届のオンライン化",
+      "3-22 地方公共団体の行政手続オンライン化の推進",
+      "3-23 フロントサービス API 基盤の構築",
+      "3-24 Ｇビズポータルの構築・運用"
+    ],
+    "policies": [
+      "3-21",
+      "3-22",
+      "3-23",
+      "3-24"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=31",
+    "toc": false
+  },
+  {
+    "file": "policies-032",
+    "kind": "policies",
+    "page": 32,
+    "title": "重点政策一覧 · PDF 32ページ",
+    "headings": [
+      "3-25 事業者手続サービスの環境整備・国民向けサービス全体の最適化",
+      "3-26 法人共通認証基盤（Ｇビズ ID）の利用拡大"
+    ],
+    "policies": [
+      "3-25",
+      "3-26"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=32",
+    "toc": false
+  },
+  {
+    "file": "policies-033",
+    "kind": "policies",
+    "page": 33,
+    "title": "重点政策一覧 · PDF 33ページ",
+    "headings": [
+      "3-27 商業登記電子証明書の普及等",
+      "3-28 事業者向け行政手続・補助金の電子申請対応",
+      "3-29 Ｊグランツの利便性向上",
+      "3-30 電子カルテ情報の共有、電子カルテの普及等"
+    ],
+    "policies": [
+      "3-27",
+      "3-29",
+      "3-28",
+      "3-30"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=33",
+    "toc": false
+  },
+  {
+    "file": "policies-034",
+    "kind": "policies",
+    "page": 34,
+    "title": "重点政策一覧 · PDF 34ページ",
+    "headings": [
+      "3-31 マイナンバーカードと健康保険証の一体化",
+      "3-32 マイナポータルを活用した指定難病・小児慢性医療費助成の申請手続の電子化及び匿名指定難病患者データ・匿名小児慢性特定疾病児童等データに関するデータベースの活用促進",
+      "3-33 病院の情報システムのクラウド化",
+      "3-34 診療報酬改定 DX"
+    ],
+    "policies": [
+      "3-31",
+      "3-32",
+      "3-33",
+      "3-34"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=34",
+    "toc": false
+  },
+  {
+    "file": "policies-035",
+    "kind": "policies",
+    "page": 35,
+    "title": "重点政策一覧 · PDF 35ページ",
+    "headings": [
+      "3-35 オンライン診療その他の遠隔医療の推進",
+      "3-36 医療分野のデジタル行財政改革事項",
+      "3-37 医療等分野における電子署名基盤の整備",
+      "3-38 マイナンバーカードを活用した救急業務の円滑化"
+    ],
+    "policies": [
+      "3-35",
+      "3-36",
+      "3-37",
+      "3-38"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=35",
+    "toc": false
+  },
+  {
+    "file": "policies-036",
+    "kind": "policies",
+    "page": 36,
+    "title": "重点政策一覧 · PDF 36ページ",
+    "headings": [
+      "3-39 救急時における医療機関への医療情報共有",
+      "3-40 マイナポータル API 接続による健診等情報の利活用",
+      "3-41 民間の PHR 事業者団体と連携しライフログデータの標準化等を通じた PHR の利活用促進",
+      "3-42 医療高度化に資する PHR データ流通基盤の構築"
+    ],
+    "policies": [
+      "3-39",
+      "3-40",
+      "3-41",
+      "3-42"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=36",
+    "toc": false
+  },
+  {
+    "file": "policies-037",
+    "kind": "policies",
+    "page": 37,
+    "title": "重点政策一覧 · PDF 37ページ",
+    "headings": [
+      "3-43 医療等情報の二次利用",
+      "3-44 G-MIS の改修等",
+      "3-45 予防接種事務のデジタル化",
+      "3-46 予防接種記録及び副反応疑い報告に係る匿名データベースの整備並びに予防接種記録の疫学調査等への活用の検討"
+    ],
+    "policies": [
+      "3-43",
+      "3-44",
+      "3-45",
+      "3-46"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=37",
+    "toc": false
+  },
+  {
+    "file": "policies-038",
+    "kind": "policies",
+    "page": 38,
+    "title": "重点政策一覧 · PDF 38ページ",
+    "headings": [
+      "3-47 自治体検診事務のデジタル化",
+      "3-48 医療費助成の受給者証や診察券とマイナンバーカードの一体化",
+      "3-49 介護サービス情報公表システムを活用した効果的な情報提供",
+      "3-50 診断書等の電子的な提出"
+    ],
+    "policies": [
+      "3-47",
+      "3-48",
+      "3-49",
+      "3-50"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=38",
+    "toc": false
+  },
+  {
+    "file": "policies-039",
+    "kind": "policies",
+    "page": 39,
+    "title": "重点政策一覧 · PDF 39ページ",
+    "headings": [
+      "3-51 次の感染症危機に備えた更なるデジタル化",
+      "3-52 全国がん登録におけるシステムの機能強化",
+      "3-53 AI を活用した救急隊運用最適化",
+      "3-54 介護分野のデジタル行財政改革事項"
+    ],
+    "policies": [
+      "3-51",
+      "3-52",
+      "3-53",
+      "3-54"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=39",
+    "toc": false
+  },
+  {
+    "file": "policies-040",
+    "kind": "policies",
+    "page": 40,
+    "title": "重点政策一覧 · PDF 40ページ",
+    "headings": [
+      "3-55 自立支援医療等の申請手続等のオンライン化調査研究事業",
+      "3-56 介護保険事業者・介護支援専門員及び業務管理体制データ管理システム",
+      "3-57 医療機関等における DX・業務効率化の推進",
+      "3-58 業務管理体制の整備に関する届出システム"
+    ],
+    "policies": [
+      "3-55",
+      "3-56",
+      "3-57",
+      "3-58"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=40",
+    "toc": false
+  },
+  {
+    "file": "policies-041",
+    "kind": "policies",
+    "page": 41,
+    "title": "重点政策一覧 · PDF 41ページ",
+    "headings": [
+      "3-59 災害時活用も視野に入れた救急医療機関と消防機関のワンストップ連携",
+      "3-60 モビリティ・ロードマップの策定及びその推進",
+      "3-61 E2E AI を搭載した自動運転の実装に向けた安全性評価手法の確立",
+      "3-62 自動運転車のサイバーセキュリティ確保に向けた取組",
+      "3-63 無人自動運転サービスの実現に向けた取組",
+      "3-64 L2++車両の本格的な普及に向けた取組"
+    ],
+    "policies": [
+      "3-59",
+      "3-60",
+      "3-61",
+      "3-62",
+      "3-63",
+      "3-64"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=41",
+    "toc": false
+  },
+  {
+    "file": "policies-042",
+    "kind": "policies",
+    "page": 42,
+    "title": "重点政策一覧 · PDF 42ページ",
+    "headings": [
+      "3-65 迅速かつ実効的な原因究明に向けた事故調査機関の在り方の検討",
+      "3-66 自動運転の審査に必要な手続の透明性・公平性を確保するための方策の取りまとめ",
+      "3-67 次世代 ITS の推進",
+      "3-68 自動運転を支える通信インフラに関する基盤整備・実証・実装等の支援",
+      "3-69 子育て支援施策など必要な情報をプッシュ型配信するための仕組みの構築",
+      "3-70 母子保健分野におけるデジタル化の推進"
+    ],
+    "policies": [
+      "3-65",
+      "3-66",
+      "3-67",
+      "3-68",
+      "3-69",
+      "3-70"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=42",
+    "toc": false
+  },
+  {
+    "file": "policies-043",
+    "kind": "policies",
+    "page": 43,
+    "title": "重点政策一覧 · PDF 43ページ",
+    "headings": [
+      "3-71 トータルデザインで目指す姿（スマートフォンで 60 秒で手続が完結）",
+      "3-72 就労証明書の様式統一・デジタル化",
+      "3-73 保育業務のワンスオンリー実現に向けた全国基盤整備",
+      "3-74 保活ワンストップシステムの全国展開"
+    ],
+    "policies": [
+      "3-71",
+      "3-72",
+      "3-73",
+      "3-74"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=43",
+    "toc": false
+  },
+  {
+    "file": "policies-044",
+    "kind": "policies",
+    "page": 44,
+    "title": "重点政策一覧 · PDF 44ページ",
+    "headings": [
+      "3-75 保育現場における ICT 環境整備",
+      "3-76 パブリッククラウド環境を前提とした次世代校務 DX 環境への移行",
+      "3-77 教育データの効果的な利活用の推進とそれに必要な環境整備",
+      "3-78 教育分野の認証基盤の技術・現場実証"
+    ],
+    "policies": [
+      "3-75",
+      "3-76",
+      "3-77",
+      "3-78"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=44",
+    "toc": false
+  },
+  {
+    "file": "policies-045",
+    "kind": "policies",
+    "page": 45,
+    "title": "重点政策一覧 · PDF 45ページ",
+    "headings": [
+      "3-79 学校健康診断情報の PHR への活用推進事業",
+      "3-80 学校保健 DX の推進― データ連携による事務負担軽減及び地域医療機関間の情報共有",
+      "3-81 学校保健 DX の推進― 欠席情報のデータ連携による事務負担軽減及び「学校等欠席者・感染症情報システム」の普及促進",
+      "3-82 学校現場における主体的かつ安全な AI 活用に向けた先進事例の創出・横展開"
+    ],
+    "policies": [
+      "3-79",
+      "3-80",
+      "3-81",
+      "3-82"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=45",
+    "toc": false
+  },
+  {
+    "file": "policies-046",
+    "kind": "policies",
+    "page": 46,
+    "title": "重点政策一覧 · PDF 46ページ",
+    "headings": [
+      "3-83 学校 DX のためのセキュリティ基盤整備",
+      "3-84 「こども性暴力防止法」関連システム(こまもろうシステム)",
+      "3-85 学校現場における必要なネットワーク環境の整備・確保",
+      "3-86 校務 DX の推進及びその進捗状況の可視化"
+    ],
+    "policies": [
+      "3-83",
+      "3-84",
+      "3-85",
+      "3-86"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=46",
+    "toc": false
+  },
+  {
+    "file": "policies-047",
+    "kind": "policies",
+    "page": 47,
+    "title": "重点政策一覧 · PDF 47ページ",
+    "headings": [
+      "3-87 里帰りする妊産婦への支援",
+      "3-88 放課後児童クラブ DX の推進",
+      "3-89 こどもデータ連携の取組の推進",
+      "3-90 こどもや家庭に寄り添った相談業務の DX の促進"
+    ],
+    "policies": [
+      "3-87",
+      "3-88",
+      "3-89",
+      "3-90"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=47",
+    "toc": false
+  },
+  {
+    "file": "policies-048",
+    "kind": "policies",
+    "page": 48,
+    "title": "重点政策一覧 · PDF 48ページ",
+    "headings": [
+      "3-91 公立高校入試についての事例創出の具体化",
+      "3-92 現行のデジタル教科書の活用促進及びデジタルな形態を含む新たな教科書の円滑な導入に向けた検討",
+      "3-93 教育現場における ICT 利活用環境の強化など GIGA スクール構想の基盤整備",
+      "3-94 学校における働き方改革の推進"
+    ],
+    "policies": [
+      "3-91",
+      "3-92",
+      "3-93",
+      "3-94"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=48",
+    "toc": false
+  },
+  {
+    "file": "policies-049",
+    "kind": "policies",
+    "page": 49,
+    "title": "重点政策一覧 · PDF 49ページ",
+    "headings": [
+      "3-95 地上基幹放送の小規模中継局等のブロードバンド等による代替等支援事業",
+      "3-96 災害リスク情報のオープンデータ化",
+      "3-97 デジタル技術を活用した災害対応の高度化",
+      "3-98 高度情報通信ネットワークの事故・災害対策"
+    ],
+    "policies": [
+      "3-95",
+      "3-96",
+      "3-97",
+      "3-98"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=49",
+    "toc": false
+  },
+  {
+    "file": "policies-050",
+    "kind": "policies",
+    "page": 50,
+    "title": "重点政策一覧 · PDF 50ページ",
+    "headings": [
+      "3-99 放送ネットワーク整備支援事業",
+      "3-100 災害時の保健・医療・福祉に関する横断的な支援体制の構築",
+      "3-101 防災デジタルプラットフォームを活用した防災分野全体のデータ流通促進",
+      "3-102 防災分野のデータ流通促進"
+    ],
+    "policies": [
+      "3-99",
+      "3-100",
+      "3-101",
+      "3-102"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=50",
+    "toc": false
+  },
+  {
+    "file": "policies-051",
+    "kind": "policies",
+    "page": 51,
+    "title": "重点政策一覧 · PDF 51ページ",
+    "headings": [
+      "3-103 防災システムを活用した災害対応の実施体制強化",
+      "3-104 L アラートによる災害情報の確実な伝達の推進",
+      "3-105 J アラートによる迅速かつ確実な情報伝達の実施",
+      "3-106 官民連携による革新的技術の実用化に向けた研究開発の推進"
+    ],
+    "policies": [
+      "3-103",
+      "3-104",
+      "3-105",
+      "3-106"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=51",
+    "toc": false
+  },
+  {
+    "file": "policies-052",
+    "kind": "policies",
+    "page": 52,
+    "title": "重点政策一覧 · PDF 52ページ",
+    "headings": [
+      "3-107 地方公共団体における防災 DX サービスの導入推進・事例の横展開",
+      "3-108 官民の多様な被災者支援システムの相互連携強化等"
+    ],
+    "policies": [
+      "3-107",
+      "3-108"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=52",
+    "toc": false
+  },
+  {
+    "file": "policies-053",
+    "kind": "policies",
+    "page": 53,
+    "title": "重点政策一覧 · PDF 53ページ",
+    "headings": [
+      "3-109 指定緊急避難場所及び指定避難所情報の迅速な整備・更新・公開",
+      "3-110 地方公共団体の災害対応におけるデジタル支援",
+      "3-111 デジタル技術を活用した TEC-FORCE の強化",
+      "3-112 消防防災分野における DX の推進"
+    ],
+    "policies": [
+      "3-109",
+      "3-110",
+      "3-111",
+      "3-112"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=53",
+    "toc": false
+  },
+  {
+    "file": "policies-054",
+    "kind": "policies",
+    "page": 54,
+    "title": "重点政策一覧 · PDF 54ページ",
+    "headings": [
+      "3-113 災害対応機関（消防団含む）のドローン活用の推進",
+      "3-114 EMIS の改修等"
+    ],
+    "policies": [
+      "3-113",
+      "3-114"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=54",
+    "toc": false
+  },
+  {
+    "file": "policies-055",
+    "kind": "policies",
+    "page": 55,
+    "title": "重点政策一覧 · PDF 55ページ",
+    "headings": [
+      "3-115 デジタル技術を用いた防災気象情報の高度化等の推進",
+      "3-116 防災地理情報の整備・更新による防災 DX の推進"
+    ],
+    "policies": [
+      "3-115",
+      "3-116"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=55",
+    "toc": false
+  },
+  {
+    "file": "policies-056",
+    "kind": "policies",
+    "page": 56,
+    "title": "重点政策一覧 · PDF 56ページ",
+    "headings": [
+      "3-117 デジタル等新技術を活用した防災技術の推進",
+      "3-118 マイナポータルを活用した確定申告の利便性向上に向けた取組の充実",
+      "3-119 社会保険・税手続のオンライン・デジタル化",
+      "3-120 デジタルインボイスの定着"
+    ],
+    "policies": [
+      "3-117",
+      "3-118",
+      "3-119",
+      "3-120"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=56",
+    "toc": false
+  },
+  {
+    "file": "policies-057",
+    "kind": "policies",
+    "page": 57,
+    "title": "重点政策一覧 · PDF 57ページ",
+    "headings": [
+      "3-121 国税関係手続のデジタル化の推進",
+      "3-122 国税地方税連携の推進",
+      "3-123 国税情報システムに係るプロジェクトの推進",
+      "3-124 スマート農業技術の活用による生産性の向上"
+    ],
+    "policies": [
+      "3-121",
+      "3-122",
+      "3-123",
+      "3-124"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=57",
+    "toc": false
+  },
+  {
+    "file": "policies-058",
+    "kind": "policies",
+    "page": 58,
+    "title": "重点政策一覧 · PDF 58ページ",
+    "headings": [
+      "3-125 林業におけるデジタル技術の活用の推進",
+      "3-126 水産流通適正化制度における電子化推進対策",
+      "3-127 DX 推進による水産資源管理の業務の効率化",
+      "3-128 農林水産省地理情報共通管理システム（eMAFF 地図）による農地情報の一元化に資する農業委員会サポートシステムの運用"
+    ],
+    "policies": [
+      "3-125",
+      "3-126",
+      "3-127",
+      "3-128"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=58",
+    "toc": false
+  },
+  {
+    "file": "policies-059",
+    "kind": "policies",
+    "page": 59,
+    "title": "重点政策一覧 · PDF 59ページ",
+    "headings": [
+      "3-129 データ連携による生産・流通改革",
+      "3-130 会計 DX",
+      "3-131 独立行政法人の DX の推進",
+      "3-132 情報システム整備方針を踏まえた独立行政法人の情報システムの整備及び管理の推進"
+    ],
+    "policies": [
+      "3-129",
+      "3-130",
+      "3-131",
+      "3-132"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=59",
+    "toc": false
+  },
+  {
+    "file": "policies-060",
+    "kind": "policies",
+    "page": 60,
+    "title": "重点政策一覧 · PDF 60ページ",
+    "headings": [
+      "3-133 旅費関連システム及び業務の抜本的な効率化と刷新",
+      "3-134 戸籍の記載事項への振り仮名の追加",
+      "3-135 戸籍情報連携の安定運用・連携拡大",
+      "3-136 e-Gov の利用促進"
+    ],
+    "policies": [
+      "3-133",
+      "3-134",
+      "3-135",
+      "3-136"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=60",
+    "toc": false
+  },
+  {
+    "file": "policies-061",
+    "kind": "policies",
+    "page": 61,
+    "title": "重点政策一覧 · PDF 61ページ",
+    "headings": [
+      "3-137 電子契約システム（工事・業務）のシステム効率化と利便性向上による電子契約の普及促進",
+      "3-138 労働基準監督行政 DX"
+    ],
+    "policies": [
+      "3-137",
+      "3-138"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=61",
+    "toc": false
+  },
+  {
+    "file": "policies-062",
+    "kind": "policies",
+    "page": 62,
+    "title": "重点政策一覧 · PDF 62ページ",
+    "headings": [
+      "3-139 公文書管理のデジタル化",
+      "3-140 情報公開事務のデジタル化",
+      "3-141 国家公務員の人事管理情報のデジタル化",
+      "3-142 電子調達システムの効率化及び利便性向上による利活用の推進"
+    ],
+    "policies": [
+      "3-139",
+      "3-140",
+      "3-141",
+      "3-142"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=62",
+    "toc": false
+  },
+  {
+    "file": "policies-063",
+    "kind": "policies",
+    "page": 63,
+    "title": "重点政策一覧 · PDF 63ページ",
+    "headings": [
+      "3-143 府省共通研究開発管理システム（e-Rad）の機能刷新",
+      "3-144 公共工事電子入札システムの統合",
+      "3-145 社会保険オンラインシステムに係るプロジェクトの推進",
+      "3-146 デジタルライフライン全国総合整備計画"
+    ],
+    "policies": [
+      "3-143",
+      "3-144",
+      "3-145",
+      "3-146"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=63",
+    "toc": false
+  },
+  {
+    "file": "policies-064",
+    "kind": "policies",
+    "page": 64,
+    "title": "重点政策一覧 · PDF 64ページ",
+    "headings": [
+      "3-147 統計データ等の利活用推進",
+      "3-148 政治資金収支報告書に係るデータベースの整備",
+      "3-149 筆ポリゴンデータのオープンデータ化・高度利用促進",
+      "3-150 電子国土基本図の整備・更新・３次元化"
+    ],
+    "policies": [
+      "3-147",
+      "3-148",
+      "3-149",
+      "3-150"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=64",
+    "toc": false
+  },
+  {
+    "file": "policies-065",
+    "kind": "policies",
+    "page": 65,
+    "title": "重点政策一覧 · PDF 65ページ",
+    "headings": [
+      "3-151 地理空間情報の整備・利活用の促進",
+      "3-152 地盤情報の公開促進",
+      "3-153 空き家対策の DX",
+      "3-154 不動産 ID の整備推進"
+    ],
+    "policies": [
+      "3-151",
+      "3-152",
+      "3-153",
+      "3-154"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=65",
+    "toc": false
+  },
+  {
+    "file": "policies-066",
+    "kind": "policies",
+    "page": 66,
+    "title": "重点政策一覧 · PDF 66ページ",
+    "headings": [
+      "3-155 国土交通データプラットフォーム整備によるインフラ DX の推進",
+      "3-156 位置情報サービスを支えるインフラ「電子基準点」の安定運用及び「国家座標」に基づく位置情報の提供",
+      "3-157 歩行空間における移動支援サービスの普及・高度化",
+      "3-158 地域交通 DX の推進"
+    ],
+    "policies": [
+      "3-155",
+      "3-156",
+      "3-157",
+      "3-158"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=66",
+    "toc": false
+  },
+  {
+    "file": "policies-067",
+    "kind": "policies",
+    "page": 67,
+    "title": "重点政策一覧 · PDF 67ページ",
+    "headings": [
+      "3-159 地球環境データ統合・解析プラットフォーム事業",
+      "3-160 国土交通分野のデータ整備・活用・オープンデータ化プロジェクト（Project LINKS）",
+      "3-161 3D 都市モデルの整備・活用・オープンデータ化の推進及び「建築・都市のDX」の推進",
+      "3-162 ジオ AI（地理空間情報×AI）の推進"
+    ],
+    "policies": [
+      "3-159",
+      "3-160",
+      "3-161",
+      "3-162"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=67",
+    "toc": false
+  },
+  {
+    "file": "policies-068",
+    "kind": "policies",
+    "page": 68,
+    "title": "重点政策一覧 · PDF 68ページ",
+    "headings": [
+      "3-163 観光 DX の推進",
+      "3-164 在外選挙人名簿登録申請のオンライン化等の検討",
+      "3-165 ふるさと住民登録制度の創設",
+      "3-166 スマートアイランドの推進"
+    ],
+    "policies": [
+      "3-163",
+      "3-164",
+      "3-165",
+      "3-166"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=68",
+    "toc": false
+  },
+  {
+    "file": "policies-069",
+    "kind": "policies",
+    "page": 69,
+    "title": "重点政策一覧 · PDF 69ページ",
+    "headings": [
+      "3-167 地域の公的機関における DX の推進支援",
+      "3-168 文教施設の工事契約情報等に関するプロジェクトの推進",
+      "3-169 就労分野でのマイナンバーカード活用",
+      "3-170 マイナポータルを利用した旅券のオンライン申請の利便性向上のための諸改善"
+    ],
+    "policies": [
+      "3-167",
+      "3-168",
+      "3-169",
+      "3-170"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=69",
+    "toc": false
+  },
+  {
+    "file": "policies-070",
+    "kind": "policies",
+    "page": 70,
+    "title": "重点政策一覧 · PDF 70ページ",
+    "headings": [
+      "3-171 ドローン利活用の推進",
+      "3-172 上下水道 DX の推進",
+      "3-173 ETC 専用化の推進",
+      "3-174 自動物流道路の構築"
+    ],
+    "policies": [
+      "3-171",
+      "3-172",
+      "3-173",
+      "3-174"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=70",
+    "toc": false
+  },
+  {
+    "file": "policies-071",
+    "kind": "policies",
+    "page": 71,
+    "title": "重点政策一覧 · PDF 71ページ",
+    "headings": [
+      "3-175 令和 12 年頃までの自動運航船の本格的な商用運航の実現",
+      "3-176 鉄道分野における DX の推進",
+      "3-177 航空物流 DX・標準化の推進",
+      "3-178 空港業務 DX の推進",
+      "3-179 自動車登録検査手続 DX の推進",
+      "3-180 道路システムの DX「xROAD」の推進"
+    ],
+    "policies": [
+      "3-175",
+      "3-176",
+      "3-177",
+      "3-178",
+      "3-179",
+      "3-180"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=71",
+    "toc": false
+  },
+  {
+    "file": "policies-072",
+    "kind": "policies",
+    "page": 72,
+    "title": "重点政策一覧 · PDF 72ページ",
+    "headings": [
+      "3-181 特殊車両通行制度効率化",
+      "3-182 道路地下空間の適切な管理（道路地下空間マネジメント）",
+      "3-183 社会教育におけるデジタル技術の活用促進",
+      "3-184 ODR の推進",
+      "3-185 遺言制度のデジタル化",
+      "3-186 国際的な商流・物流に係る貿易プラットフォーム・ビジネスに関連する取組"
+    ],
+    "policies": [
+      "3-181",
+      "3-182",
+      "3-183",
+      "3-184",
+      "3-185",
+      "3-186"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=72",
+    "toc": false
+  },
+  {
+    "file": "policies-073",
+    "kind": "policies",
+    "page": 73,
+    "title": "重点政策一覧 · PDF 73ページ",
+    "headings": [
+      "3-187 eMAFF 申請による農林水産省所管の行政手続のオンライン化",
+      "3-188 特許事務システムに係るプロジェクトの推進",
+      "3-189 刑事手続のデジタル化",
+      "3-190 民事裁判手続のデジタル化"
+    ],
+    "policies": [
+      "3-187",
+      "3-188",
+      "3-189",
+      "3-190"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=73",
+    "toc": false
+  },
+  {
+    "file": "policies-074",
+    "kind": "policies",
+    "page": 74,
+    "title": "重点政策一覧 · PDF 74ページ",
+    "headings": [
+      "3-191 司法試験及び司法試験予備試験のデジタル化",
+      "3-192 電子植物検疫証明書の導入",
+      "3-193 登記情報システムに係るプロジェクトの推進",
+      "3-194 サイバーポートによる生産性の向上",
+      "3-195 「ヒトを支援する AI ターミナル」の実現に向けた取組の深化",
+      "3-196 警察業務のデジタル化"
+    ],
+    "policies": [
+      "3-191",
+      "3-192",
+      "3-193",
+      "3-194",
+      "3-195",
+      "3-196"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=74",
+    "toc": false
+  },
+  {
+    "file": "policies-075",
+    "kind": "policies",
+    "page": 75,
+    "title": "重点政策一覧 · PDF 75ページ",
+    "headings": [
+      "3-197 ハローワークシステムを活用したサービスの充実",
+      "3-198 海事行政 DX の推進",
+      "3-199 民事裁判手続のデジタル化を踏まえた訟務 DX の取組の推進",
+      "3-200 マテリアル DX プラットフォーム実現のための取組"
+    ],
+    "policies": [
+      "3-197",
+      "3-198",
+      "3-199",
+      "3-200"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=75",
+    "toc": false
+  },
+  {
+    "file": "policies-076",
+    "kind": "policies",
+    "page": 76,
+    "title": "重点政策一覧 · PDF 76ページ",
+    "headings": [
+      "3-201 行政の手続におけるキャッシュレス化の推進",
+      "3-202 テレワークの推進",
+      "3-203 雇用関係助成金 DX の推進",
+      "3-204 テクノロジー活用等を通じた障害福祉分野における生産性向上"
+    ],
+    "policies": [
+      "3-201",
+      "3-202",
+      "3-203",
+      "3-204"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=76",
+    "toc": false
+  },
+  {
+    "file": "policies-077",
+    "kind": "policies",
+    "page": 77,
+    "title": "重点政策一覧 · PDF 77ページ",
+    "headings": [
+      "3-205 障害福祉関係データベース",
+      "3-206 障害福祉サービス等情報公表システム",
+      "3-207 食品衛生申請等システムの利用促進",
+      "4-1 政府における AI 利用に当たっての戦略的自律性の確保"
+    ],
+    "policies": [
+      "3-205",
+      "3-206",
+      "3-207",
+      "4-1"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=77",
+    "toc": false
+  },
+  {
+    "file": "policies-078",
+    "kind": "policies",
+    "page": 78,
+    "title": "重点政策一覧 · PDF 78ページ",
+    "headings": [
+      "4-2 国内クラウド事業者の利用促進",
+      "4-3 国産クラウドにおける暗号鍵の生成",
+      "4-4 ガバメントクラウドにおけるクラウドロックイン対策の一層の強化",
+      "4-5 デジタル庁における耐量子計算機暗号（PQC）への円滑な移行の推進"
+    ],
+    "policies": [
+      "4-2",
+      "4-3",
+      "4-4",
+      "4-5"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=78",
+    "toc": false
+  },
+  {
+    "file": "policies-079",
+    "kind": "policies",
+    "page": 79,
+    "title": "重点政策一覧 · PDF 79ページ",
+    "headings": [
+      "4-6 OSS 利活用を通じた政府システムの自律性や経済性の向上",
+      "4-7 半導体戦略の具体化",
+      "4-8 オール光ネットワーク技術開発の促進及び普及・拡大",
+      "4-9 次世代の通信インフラを担う光伝送技術の研究開発"
+    ],
+    "policies": [
+      "4-6",
+      "4-8",
+      "4-7",
+      "4-9"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=79",
+    "toc": false
+  },
+  {
+    "file": "policies-080",
+    "kind": "policies",
+    "page": 80,
+    "title": "重点政策一覧 · PDF 80ページ",
+    "headings": [
+      "4-10 光ファイバ、ワイヤレス・IoT インフラの整備推進",
+      "4-11 データセンターの分散立地/海底ケーブルの冗長化の推進",
+      "4-12 公共分野の情報システムにおけるデータ拠点の立地分散",
+      "4-13 AI RAN による次世代 AI 基盤の構築"
+    ],
+    "policies": [
+      "4-10",
+      "4-11",
+      "4-12",
+      "4-13"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=80",
+    "toc": false
+  },
+  {
+    "file": "policies-081",
+    "kind": "policies",
+    "page": 81,
+    "title": "重点政策一覧 · PDF 81ページ",
+    "headings": [
+      "4-14 AI の開発力強化と利活用促進",
+      "4-15 産業データの AI-Ready 化の推進",
+      "4-16 信頼できる AI の開発・活用支援に資する能動的評価基盤構築等に関する研究開発",
+      "4-17 革新的情報通信技術（Beyond 5G（6G））基金事業"
+    ],
+    "policies": [
+      "4-14",
+      "4-15",
+      "4-16",
+      "4-17"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=81",
+    "toc": false
+  },
+  {
+    "file": "policies-082",
+    "kind": "policies",
+    "page": 82,
+    "title": "重点政策一覧 · PDF 82ページ",
+    "headings": [
+      "4-18 脳情報通信分野における我が国の開発力強化に向けた脳活動の計測基盤強化とデータ構築",
+      "4-19 地域社会 DX 推進パッケージ事業",
+      "4-20 中小企業支援の DX 推進",
+      "4-21 企業の DX 推進"
+    ],
+    "policies": [
+      "4-18",
+      "4-19",
+      "4-20",
+      "4-21"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=82",
+    "toc": false
+  },
+  {
+    "file": "policies-083",
+    "kind": "policies",
+    "page": 83,
+    "title": "重点政策一覧 · PDF 83ページ",
+    "headings": [
+      "4-22 AI・オンチェーン金融の推進",
+      "4-23 先端的な放射光施設における高解像度かつ大容量の研究データ創出及び研究データの活用基盤の整備",
+      "4-24 「富岳」を始めとする研究開発のための計算機インフラの運用及び次世代フラッグシップシステムの開発・整備",
+      "4-25 レガシーシステムのモダン化の推進"
+    ],
+    "policies": [
+      "4-22",
+      "4-23",
+      "4-24",
+      "4-25"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=83",
+    "toc": false
+  },
+  {
+    "file": "policies-084",
+    "kind": "policies",
+    "page": 84,
+    "title": "重点政策一覧 · PDF 84ページ",
+    "headings": [
+      "4-26 クラウド技術開発の推進",
+      "4-27 AI 等の活用を推進する研究データエコシステム構築事業",
+      "4-28 量子暗号通信の社会実装に向けた取組強化",
+      "4-29 量子ネットワークの要素技術開発",
+      "4-30 量子コンピュータの産業化に向けた開発の加速及び環境整備",
+      "4-31 社会課題の解決に向けた没入型技術の利活用促進"
+    ],
+    "policies": [
+      "4-26",
+      "4-27",
+      "4-28",
+      "4-29",
+      "4-30",
+      "4-31"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=84",
+    "toc": false
+  },
+  {
+    "file": "policies-085",
+    "kind": "policies",
+    "page": 85,
+    "title": "重点政策一覧 · PDF 85ページ",
+    "headings": [
+      "4-32 電波有効利用のための高周波数帯の活用促進",
+      "4-33 ブロードバンドに関するユニバーサルサービス制度における交付金・負担金の運用開始と安定的な運用等",
+      "4-34 非地上系ネットワークの推進",
+      "4-35 ポスト 5G 情報通信システムの研究開発・推進"
+    ],
+    "policies": [
+      "4-32",
+      "4-33",
+      "4-34",
+      "4-35"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=85",
+    "toc": false
+  },
+  {
+    "file": "policies-086",
+    "kind": "policies",
+    "page": 86,
+    "title": "重点政策一覧 · PDF 86ページ",
+    "headings": [
+      "4-36 インターネットガバナンスにおける国際連携とマルチステークホルダー間連携の強化",
+      "4-37 データ標準確保のための GIF の実装強化に向けた取組"
+    ],
+    "policies": [
+      "4-36",
+      "4-37"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=86",
+    "toc": false
+  },
+  {
+    "file": "policies-087",
+    "kind": "policies",
+    "page": 87,
+    "title": "重点政策一覧 · PDF 87ページ",
+    "headings": [
+      "4-38 ウラノス・エコシステム",
+      "4-39 データ連携・利活用を促進するエコシステムの形成"
+    ],
+    "policies": [
+      "4-38",
+      "4-39"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=87",
+    "toc": false
+  },
+  {
+    "file": "policies-088",
+    "kind": "policies",
+    "page": 88,
+    "title": "重点政策一覧 · PDF 88ページ",
+    "headings": [
+      "4-40 信頼性のある個人データ流通の観点から個人情報を安全・円滑に越境移転できる環境の構築",
+      "4-41 証明書のデジタル活用の高度化"
+    ],
+    "policies": [
+      "4-40",
+      "4-41"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=88",
+    "toc": false
+  },
+  {
+    "file": "policies-089",
+    "kind": "policies",
+    "page": 89,
+    "title": "重点政策一覧 · PDF 89ページ",
+    "headings": [
+      "4-42 e シール及びタイムスタンプの利活用拡大の推進",
+      "4-43 「個人情報保護法2」の見直し等",
+      "4-44 国等データ活用事業の推進",
+      "4-45 政府機関等における耐量子計算機暗号（PQC）への円滑な移行の推進"
+    ],
+    "policies": [
+      "4-42",
+      "4-43",
+      "4-44",
+      "4-45"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=89",
+    "toc": false
+  },
+  {
+    "file": "policies-090",
+    "kind": "policies",
+    "page": 90,
+    "title": "重点政策一覧 · PDF 90ページ",
+    "headings": [
+      "4-46 産業界における耐量子計算機暗号（PQC）移行の後押し",
+      "4-47 政府認証基盤の安全性・信頼性の確保"
+    ],
+    "policies": [
+      "4-46",
+      "4-47"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=90",
+    "toc": false
+  },
+  {
+    "file": "policies-091",
+    "kind": "policies",
+    "page": 91,
+    "title": "重点政策一覧 · PDF 91ページ",
+    "headings": [
+      "4-48 DFFT の具体化推進に向けた国際連携/IAP の設立・プロジェクトの実施DFFT の具体化推進に向けた国際連携",
+      "4-49 国際データガバナンスアドバイザリー委員会/産業データの国際的なデータガバナンスDFFT の具体化推進に向けた国内外一体的なデータガバナンスの推進"
+    ],
+    "policies": [
+      "4-48",
+      "4-49"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=91",
+    "toc": false
+  },
+  {
+    "file": "policies-092",
+    "kind": "policies",
+    "page": 92,
+    "title": "重点政策一覧 · PDF 92ページ",
+    "headings": [
+      "4-50 デジタル政策に係る国際連携強化や他国への支援等を通じた我が国プレゼンスの向上",
+      "4-51 安全、安心で信頼できる AI の促進に関する国際 AI 共創",
+      "4-52 ガバメント AI の国際展開",
+      "5-1 AI 性能の高度化を踏まえたサイバーセキュリティ対策パッケージ「Project YATAShield」の推進"
+    ],
+    "policies": [
+      "4-50",
+      "4-51",
+      "4-52",
+      "5-1"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=92",
+    "toc": false
+  },
+  {
+    "file": "policies-093",
+    "kind": "policies",
+    "page": 93,
+    "title": "重点政策一覧 · PDF 93ページ",
+    "headings": [
+      "5-2 サイバーセキュリティ等の安全・安心の確保(利便性とサイバーセキュリティ確保の両立)",
+      "5-3 GSOC の着実な運用・GSOC のクラウド監視機能強化",
+      "5-4 総合的な運用監視による強靱な政府情報システムの実現",
+      "5-5 サイバーセキュリティ等の安全・安心の確保(常時監視)"
+    ],
+    "policies": [
+      "5-2",
+      "5-3",
+      "5-4",
+      "5-5"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=93",
+    "toc": false
+  },
+  {
+    "file": "policies-094",
+    "kind": "policies",
+    "page": 94,
+    "title": "重点政策一覧 · PDF 94ページ",
+    "headings": [
+      "5-6 サイバーセキュリティ等の安全・安心の確保(ISMAP)",
+      "5-7 サイバーセキュリティ戦略に基づく施策の推進",
+      "5-8 諸外国のサイバーセキュリティ政策に関わる機関との連携強化",
+      "5-9 サイバーセキュリティ分野における他国への支援・協力等を通じた我が国のプレゼンスの向上"
+    ],
+    "policies": [
+      "5-6",
+      "5-7",
+      "5-8",
+      "5-9"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=94",
+    "toc": false
+  },
+  {
+    "file": "policies-095",
+    "kind": "policies",
+    "page": 95,
+    "title": "重点政策一覧 · PDF 95ページ",
+    "headings": [
+      "5-10 日 ASEAN サイバーセキュリティ能力構築センター(AJCCBC)プロジェクト及び大洋州島嶼国におけるサイバーセキュリティ能力構築支援",
+      "5-11 政府全体のシステムのサイバーセキュリティの確保",
+      "5-12 「政府機関等のサイバーセキュリティ対策のための統一基準」の継続的な見直しと監査等の取組",
+      "5-13 我が国のサイバー対処能力確保のためのエコシステムの形成"
+    ],
+    "policies": [
+      "5-10",
+      "5-12",
+      "5-11",
+      "5-13"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=95",
+    "toc": false
+  },
+  {
+    "file": "policies-096",
+    "kind": "policies",
+    "page": 96,
+    "title": "重点政策一覧 · PDF 96ページ",
+    "headings": [
+      "5-14 地方公共団体のサイバーセキュリティ対策の向上",
+      "5-15 都道府県と市町村が連携した推進体制の構築と地方公共団体におけるデジタル人材の確保・育成の促進"
+    ],
+    "policies": [
+      "5-14",
+      "5-15"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=96",
+    "toc": false
+  },
+  {
+    "file": "policies-097",
+    "kind": "policies",
+    "page": 97,
+    "title": "重点政策一覧 · PDF 97ページ",
+    "headings": [
+      "5-16 医療機関におけるサイバーセキュリティ確保",
+      "5-17 中小企業を含むサプライチェーン全体でのサイバーセキュリティ対策強化"
+    ],
+    "policies": [
+      "5-16",
+      "5-17"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=97",
+    "toc": false
+  },
+  {
+    "file": "policies-098",
+    "kind": "policies",
+    "page": 98,
+    "title": "重点政策一覧 · PDF 98ページ",
+    "headings": [
+      "5-18 人材育成や研究開発を含めたサイバーセキュリテイ供給能力の強化",
+      "5-19 産業界等と連携したセキュア・バイ・デザインの実践",
+      "5-20 無線 LAN セキュリティの確保",
+      "5-21 IoT セキュリティ対策の強化"
+    ],
+    "policies": [
+      "5-18",
+      "5-19",
+      "5-20",
+      "5-21"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=98",
+    "toc": false
+  },
+  {
+    "file": "policies-099",
+    "kind": "policies",
+    "page": 99,
+    "title": "重点政策一覧 · PDF 99ページ",
+    "headings": [
+      "5-22 サイバーセキュリティ対応体制の強化",
+      "5-23 AI のセキュリティ確保のための技術的対策の整理",
+      "5-24 実践的な演習を通じたサイバーセキュリティ人材の育成",
+      "5-25 政府デジタル人材（部内育成の専門人材）の確保・育成"
+    ],
+    "policies": [
+      "5-22",
+      "5-23",
+      "5-24",
+      "5-25"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=99",
+    "toc": false
+  },
+  {
+    "file": "policies-100",
+    "kind": "policies",
+    "page": 100,
+    "title": "重点政策一覧 · PDF 100ページ",
+    "headings": [
+      "6-1 デジタル人材育成に関する次期政府目標の策定",
+      "6-2 デジタル人材スキルプラットフォームの機能拡充",
+      "6-3 企業 DX 推進に資するデジタル人材育成",
+      "6-4 人文学・社会科学の DX 化に向けた研究開発推進事業"
+    ],
+    "policies": [
+      "6-1",
+      "6-2",
+      "6-3",
+      "6-4"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=100",
+    "toc": false
+  },
+  {
+    "file": "policies-101",
+    "kind": "policies",
+    "page": 101,
+    "title": "重点政策一覧 · PDF 101ページ",
+    "headings": [
+      "6-5 研究データの活用・流通・管理を促進する次世代学術研究プラットフォーム（SINET）",
+      "6-6 戦略的創造研究推進事業 情報通信科学・イノベーション基盤創出（CRONOS）",
+      "6-7 数理・データサイエンス・AI 教育の推進",
+      "6-8 高度統計人材育成強化拠点形成事業"
+    ],
+    "policies": [
+      "6-5",
+      "6-6",
+      "6-7",
+      "6-8"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=101",
+    "toc": false
+  },
+  {
+    "file": "policies-102",
+    "kind": "policies",
+    "page": 102,
+    "title": "重点政策一覧 · PDF 102ページ",
+    "headings": [
+      "6-9 情報活用能力の抜本的な向上",
+      "6-10 デジタル等成長分野を支える人材育成の抜本的強化",
+      "6-11 高度デジタル人材（外部から登用する高度な専門人材）の確保・協働",
+      "6-12 女性デジタル人材育成の推進"
+    ],
+    "policies": [
+      "6-9",
+      "6-10",
+      "6-11",
+      "6-12"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=102",
+    "toc": false
+  },
+  {
+    "file": "policies-103",
+    "kind": "policies",
+    "page": 103,
+    "title": "重点政策一覧 · PDF 103ページ",
+    "headings": [
+      "6-13 デジタル大臣奨励賞の交付",
+      "6-14 地方創生推進に関する知的基盤の整備（RESAS ポータル運用・保守事業）",
+      "7-1 デジタル推進委員の活動の促進",
+      "7-2 デジタル技術と郵便局を活用した地域の持続可能性の確保"
+    ],
+    "policies": [
+      "6-13",
+      "6-14",
+      "7-1",
+      "7-2"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=103",
+    "toc": false
+  },
+  {
+    "file": "policies-104",
+    "kind": "policies",
+    "page": 104,
+    "title": "重点政策一覧 · PDF 104ページ",
+    "headings": [
+      "7-3 プラットフォーム事業者におけるなりすまし広告詐欺被害抑止に係る対策強化の促進",
+      "7-4 Ｇビズ ID の民間サービス利用に向けた検討",
+      "7-5 IHC の運用ガイドラインの改定による偽造私電磁的記録文書等に該当する広告の削除依頼の実施",
+      "7-6 違法情報ガイドラインの改定"
+    ],
+    "policies": [
+      "7-3",
+      "7-5",
+      "7-4",
+      "7-6"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=104",
+    "toc": false
+  },
+  {
+    "file": "policies-105",
+    "kind": "policies",
+    "page": 105,
+    "title": "重点政策一覧 · PDF 105ページ",
+    "headings": [
+      "7-7 広告媒体の損害賠償責任に関する周知",
+      "7-8 なりすまし広告詐欺に関する消費者への注意喚起や広報啓発",
+      "7-9 相談・通報窓口の連携強化",
+      "7-10 消費生活相談情報の提供",
+      "7-11 インターネット上の偽・誤情報等対策の推進",
+      "7-12 幅広い世代を対象とした ICT 活用のためのリテラシー向上推進事業"
+    ],
+    "policies": [
+      "7-7",
+      "7-8",
+      "7-9",
+      "7-10",
+      "7-11",
+      "7-12"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=105",
+    "toc": false
+  },
+  {
+    "file": "policies-106",
+    "kind": "policies",
+    "page": 106,
+    "title": "重点政策一覧 · PDF 106ページ",
+    "headings": [
+      "7-13 幅広い世代を対象とした ICT 活用のためのリテラシー向上推進事業（地方）",
+      "7-14 情報通信技術を用いた犯罪の抑止",
+      "7-15 警察によるサイバーセキュリティ対策の推進",
+      "7-16 デジタル庁が展開する政策・プロダクトに関するサイバーハイジーンの推進"
+    ],
+    "policies": [
+      "7-13",
+      "7-14",
+      "7-15",
+      "7-16"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=106",
+    "toc": false
+  },
+  {
+    "file": "policies-107",
+    "kind": "policies",
+    "page": 107,
+    "title": "重点政策一覧 · PDF 107ページ",
+    "headings": [
+      "7-17 行政機関への行政サービスにおける「利用者視点」の浸透・アクセシビリティの向上",
+      "7-18 利用者視点による品質向上に向けた情報アクセシビリティ確保のための環境整備及び行政機関への浸透（利用者視点：サービス受益者のみならず、提供者の視点も含む）"
+    ],
+    "policies": [
+      "7-17",
+      "7-18"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=107",
+    "toc": false
+  },
+  {
+    "file": "policies-108",
+    "kind": "policies",
+    "page": 108,
+    "title": "重点政策一覧 · PDF 108ページ",
+    "headings": [
+      "7-19 アクセシブルな ICT 機器等の総合的な開発普及推進事業/字幕番組、解説番組、手話番組等の制作促進",
+      "7-20 政府ウェブサイトの発信力向上及び品質向上に向けた支援"
+    ],
+    "policies": [
+      "7-19",
+      "7-20"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=108",
+    "toc": false
+  },
+  {
+    "file": "policies-109",
+    "kind": "policies",
+    "page": 109,
+    "title": "重点政策一覧 · PDF 109ページ",
+    "headings": [
+      "7-21 国民のデジタル活用が当たり前になる生活への理解促進のための広報施策（安心安全にデジタルを活用するための啓発や若年層を始めとした利用者層への啓発）",
+      "7-22 政策ダッシュボード等を活用したアジャイルな政策のモニタリングと推進"
+    ],
+    "policies": [
+      "7-21",
+      "7-22"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=109",
+    "toc": false
+  },
+  {
+    "file": "policies-110",
+    "kind": "policies",
+    "page": 110,
+    "title": "重点政策一覧 · PDF 110ページ",
+    "headings": [
+      "7-23 DX におけるプライバシー保護ガバナンスの構築に向けた取組",
+      "7-24 国・地方共通相談チャットボットの改善"
+    ],
+    "policies": [
+      "7-23",
+      "7-24"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=110",
+    "toc": false
+  },
+  {
+    "file": "policies-111",
+    "kind": "policies",
+    "page": 111,
+    "title": "重点政策一覧 · PDF 111ページ",
+    "headings": [
+      "7-25 地方公共団体等の声を直接聴く仕組みの更なる活用",
+      "8-1 デジタル庁の体制強化",
+      "8-2 情報システムの横断的な調達管理機能の強化",
+      "8-3 情報システムに関する予算の確保・執行におけるメモリ等の物価高への柔軟な対応"
+    ],
+    "policies": [
+      "7-25",
+      "8-1",
+      "8-2",
+      "8-3"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=111",
+    "toc": false
+  },
+  {
+    "file": "policies-112",
+    "kind": "policies",
+    "page": 112,
+    "title": "重点政策一覧 · PDF 112ページ",
+    "headings": [
+      "8-4 情報システムに関する予算の確保・執行",
+      "8-5 デジタル庁・各府省共同プロジェクトの推進"
+    ],
+    "policies": [
+      "8-4",
+      "8-5"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=112",
+    "toc": false
+  },
+  {
+    "file": "policies-113",
+    "kind": "policies",
+    "page": 113,
+    "title": "重点政策一覧 · PDF 113ページ",
+    "headings": [
+      "8-6 政府情報システムの一元的なプロジェクト監理の実施等"
+    ],
+    "policies": [
+      "8-6"
+    ],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=113",
+    "toc": false
+  },
+  {
+    "file": "policies-114",
+    "kind": "policies",
+    "page": 114,
+    "title": "重点政策一覧 · PDF 114ページ",
+    "headings": [
+      "8-6 政府情報システムの一元的なプロジェクト監理の実施等（続き）"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/a9e38e03/20260721_policies_priority_outline_04.pdf#page=114",
+    "toc": false
+  },
+  {
+    "file": "registry-001",
+    "kind": "registry",
+    "page": 1,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 1ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=1",
+    "toc": true
+  },
+  {
+    "file": "registry-002",
+    "kind": "registry",
+    "page": 2,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 2ページ",
+    "headings": [
+      "目次"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=2",
+    "toc": true
+  },
+  {
+    "file": "registry-003",
+    "kind": "registry",
+    "page": 3,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 3ページ",
+    "headings": [
+      "１．計画期間",
+      "２．国の公的基礎情報データベースの整備及び改善に関する基本的な方針",
+      "３．国の公的基礎情報データベースの整備及び改善の内容及び実施時期",
+      "（１）法人ベース・レジストリ",
+      "① 現状の課題"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=3",
+    "toc": false
+  },
+  {
+    "file": "registry-004",
+    "kind": "registry",
+    "page": 4,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 4ページ",
+    "headings": [
+      "② 課題に対する対応策",
+      "ア 利用目的・用途別の取組の推進"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=4",
+    "toc": false
+  },
+  {
+    "file": "registry-005",
+    "kind": "registry",
+    "page": 5,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 5ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=5",
+    "toc": false
+  },
+  {
+    "file": "registry-006",
+    "kind": "registry",
+    "page": 6,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 6ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=6",
+    "toc": false
+  },
+  {
+    "file": "registry-007",
+    "kind": "registry",
+    "page": 7,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 7ページ",
+    "headings": [
+      "イ 横断的な課題の検討"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=7",
+    "toc": false
+  },
+  {
+    "file": "registry-008",
+    "kind": "registry",
+    "page": 8,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 8ページ",
+    "headings": [
+      "ア 全体像"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=8",
+    "toc": false
+  },
+  {
+    "file": "registry-009",
+    "kind": "registry",
+    "page": 9,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 9ページ",
+    "headings": [
+      "③ 関係行政機関の役割",
+      "ア 法務省（情報源の制度所管）",
+      "イ デジタル庁（データサービス提供者）"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=9",
+    "toc": false
+  },
+  {
+    "file": "registry-010",
+    "kind": "registry",
+    "page": 10,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 10ページ",
+    "headings": [
+      "ウ データベースを利用する行政機関等",
+      "④ 実施時期"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=10",
+    "toc": false
+  },
+  {
+    "file": "registry-011",
+    "kind": "registry",
+    "page": 11,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 11ページ",
+    "headings": [
+      "商業・法人登記関係データベースの実施時期"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=11",
+    "toc": false
+  },
+  {
+    "file": "registry-012",
+    "kind": "registry",
+    "page": 12,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 12ページ",
+    "headings": [
+      "（２）不動産ベース・レジストリ",
+      "① 現状の課題",
+      "② 課題に対する対応策の検討",
+      "ア 利用目的・用途別の取組推進の検討"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=12",
+    "toc": false
+  },
+  {
+    "file": "registry-013",
+    "kind": "registry",
+    "page": 13,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 13ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=13",
+    "toc": false
+  },
+  {
+    "file": "registry-014",
+    "kind": "registry",
+    "page": 14,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 14ページ",
+    "headings": [
+      "イ 横断的な課題の検討",
+      "ア 利用目的・用途別の取組推進の検討"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=14",
+    "toc": false
+  },
+  {
+    "file": "registry-015",
+    "kind": "registry",
+    "page": 15,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 15ページ",
+    "headings": [
+      "③ 関係行政機関の役割",
+      "ア 法務省（情報源の制度所管）",
+      "イ デジタル庁（データサービス提供者）",
+      "ウ データベースを利用する行政機関等",
+      "④ 実施時期"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=15",
+    "toc": false
+  },
+  {
+    "file": "registry-016",
+    "kind": "registry",
+    "page": 16,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 16ページ",
+    "headings": [
+      "不動産ベース・レジストリの実施時期"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=16",
+    "toc": false
+  },
+  {
+    "file": "registry-017",
+    "kind": "registry",
+    "page": 17,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 17ページ",
+    "headings": [
+      "（３）アドレス・ベース・レジストリ（住所・所在地関係データベース）",
+      "① 現状の課題",
+      "② 課題に対する対応策",
+      "ア 町字のデータ整備"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=17",
+    "toc": false
+  },
+  {
+    "file": "registry-018",
+    "kind": "registry",
+    "page": 18,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 18ページ",
+    "headings": [
+      "イ 町字より下位のデータ整備"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=18",
+    "toc": false
+  },
+  {
+    "file": "registry-019",
+    "kind": "registry",
+    "page": 19,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 19ページ",
+    "headings": [
+      "③ 実施時期",
+      "（４）その他整備を行うデータベース"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=19",
+    "toc": false
+  },
+  {
+    "file": "registry-020",
+    "kind": "registry",
+    "page": 20,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 20ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=20",
+    "toc": false
+  },
+  {
+    "file": "registry-021",
+    "kind": "registry",
+    "page": 21,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 21ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=21",
+    "toc": false
+  },
+  {
+    "file": "registry-022",
+    "kind": "registry",
+    "page": 22,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 22ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=22",
+    "toc": false
+  },
+  {
+    "file": "registry-023",
+    "kind": "registry",
+    "page": 23,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 23ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=23",
+    "toc": false
+  },
+  {
+    "file": "registry-024",
+    "kind": "registry",
+    "page": 24,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 24ページ",
+    "headings": [
+      "参考",
+      "１．政策効果算出の考え方",
+      "２．政策効果の目標",
+      "（１）商業・法人登記関係データベース",
+      "① 手続に係る国民の利便性向上      388.0 億円",
+      "② 行政運営の効率化           59.8 億円"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=24",
+    "toc": false
+  },
+  {
+    "file": "registry-025",
+    "kind": "registry",
+    "page": 25,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 25ページ",
+    "headings": [
+      "（２）不動産登記関係データベース",
+      "① 手続に係る国民の利便性向上      25.8 億円",
+      "② 行政運営の効率化           323.5 億円",
+      "（３）住所・所在地関係データベース",
+      "① 手続に係る国民の利便性向上      21.0 億円",
+      "② 行政運営の効率化           18.0 億円"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=25",
+    "toc": false
+  },
+  {
+    "file": "registry-026",
+    "kind": "registry",
+    "page": 26,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 26ページ",
+    "headings": [],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=26",
+    "toc": false
+  },
+  {
+    "file": "registry-027",
+    "kind": "registry",
+    "page": 27,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 27ページ",
+    "headings": [
+      "別紙２ 住所・所在地情報管理システムの共通化実証事業における選定団体（令和８年３月 30 日時点）＜電子化及び業務実証事業＞"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=27",
+    "toc": false
+  },
+  {
+    "file": "registry-028",
+    "kind": "registry",
+    "page": 28,
+    "title": "公的基礎情報データベース整備改善計画 · PDF 28ページ",
+    "headings": [
+      "＜業務実証のみ＞"
+    ],
+    "policies": [],
+    "reference": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/3ef4012a/20260721_policies_priority_outline_05.pdf#page=28",
+    "toc": false
+  }
+]

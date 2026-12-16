@@ -1,0 +1,7 @@
+.work/
+dist/
+media/
+.sorane/
+.wrangler/
+node_modules/
+__pycache__/

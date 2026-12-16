@@ -1,0 +1,31 @@
+preset: blog
+site:
+  title: 2026年 デジタル重点計画
+  base_url: https://pp2026.sorane.dev
+  lang: ja
+  description: デジタル社会の実現に向けた重点計画の全文閲覧版。2026年7月21日閣議決定。
+build:
+  content_dir: .work/content
+  static_dir: media
+  out_dir: dist
+  blog:
+    archives: false
+    featured_mode: off
+  outputs:
+    llms_txt: true
+    catalog: true
+search:
+  webmcp:
+    read_page: true
+    mark_chunks_dir: .work/passages
+docs:
+  index_layout: hub
+  nav:
+    - { href: index.html, title: 閲覧版トップ }
+    - { href: plan.html, title: 本文 }
+    - { href: policies.html, title: 重点政策一覧 }
+    - { href: registry.html, title: ベース・レジストリ }
+    - { href: assistant.html, title: AIに質問する }
+okf:
+  default_profile: sorane-okf/0.3
+  unknown_type: error

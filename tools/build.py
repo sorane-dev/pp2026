@@ -19,7 +19,7 @@ MANUSCRIPT = ROOT / "manuscript"
 PAGES = MANUSCRIPT / "pages"
 MEDIA = ROOT / "media"
 MARK = os.environ.get("SORANE_MARKUP_BIN", str(WORK / "toolchain/mark/target/release/sorane-render"))
-ATTRIBUTION = f"2026年7月21日閣議決定。出典は[デジタル庁「{TITLE}」]({OFFICIAL})。2026年版の内容を使った機械可読な公開デモ。"
+ATTRIBUTION = f"出典 [デジタル庁「{TITLE}」]({OFFICIAL})。"
 PILLARS = [
     "国の AX/DX 基盤の高度化・強靱化",
     "自治体の AX/DX 基盤の高度化・強靱化",
@@ -167,7 +167,7 @@ def write_office_markdown(plan, policies, registry):
     viewer_assets = MEDIA / "office"
     viewer_assets.mkdir(parents=True, exist_ok=True)
     front = (
-        f'---\ntitle: "{TITLE}"\nsubtitle: "機械可読な重点計画の公開デモ"\n'
+        f'---\ntitle: "{TITLE}"\nsubtitle: "2026年7月21日閣議決定・全文"\n'
         'lang: ja-JP\ndesign_system: dads\ndoc_template: report\n---'
     )
     word_plan = re.sub(

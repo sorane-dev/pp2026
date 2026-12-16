@@ -3,7 +3,7 @@ site:
   title: 2026年 デジタル重点計画
   base_url: https://pp2026.sorane.dev
   lang: ja
-  description: 次年度の重点計画を機械可読な原稿から公開するデモ。2026年版の内容を使用。
+  description: 2026年7月21日閣議決定のデジタル重点計画。本文、全381施策、ベース・レジストリの整備改善計画を読む。
 build:
   content_dir: .work/content
   static_dir: media
@@ -25,7 +25,6 @@ docs:
     - { href: plan.html, title: 本文 }
     - { href: policies.html, title: 重点政策一覧 }
     - { href: registry.html, title: ベース・レジストリ }
-    - { href: data.html, title: 機械可読データ }
     - { href: assistant.html, title: AIに質問する }
 okf:
   default_profile: sorane-okf/0.3

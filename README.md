@@ -1,6 +1,6 @@
 # デジタル社会の実現に向けた重点計画 2026
 
-[pp2026.sorane.dev](https://pp2026.sorane.dev) は、次年度の重点計画を機械可読な原稿から公開するデモです。2026年7月21日閣議決定版の内容を用いています。
+[pp2026.sorane.dev](https://pp2026.sorane.dev) は、2026年7月21日閣議決定のデジタル重点計画を読むためのサイトです。2026年版の内容を用い、次年度の公開様式を試作しています。
 
 ## 原稿と生成
 
@@ -24,7 +24,7 @@ python3 tools/verify.py
 | Web | 本文は章単位、施策は施策ID単位、整備改善計画は主題単位で閲覧 |
 | Word | soraneDocsのWasm版で全文Markdownを直接開く。文書の指定は `design_system: dads` と `doc_template: report` |
 | PowerPoint | `manuscript/overview.md` の `slides` 版をsoraneDocsのWasm版で直接開く。`theme: dads` を指定した概要9枚 |
-| 機械可読データ | `media/data/{policies,plan,registry}.json` として配布 |
+| データ | `media/data/{policies,plan,registry}.json` として配布 |
 | AI検索 | Markが生成する段落をSitesの `find_passages` に配線し、`list_policies` と `read_policy` で施策レコードを取得 |
 
 目標文に現れる時期表現は、記載された語句と西暦の年・年度の組を保持します。明示的な年度ラベルに続く工程だけを工程データとして扱います。PDFからの抽出に伴い、ルビ・脚注、折り返しや表組みに差異があります。

@@ -1,6 +1,6 @@
 ---
 type: reference
-title: 機械可読データ
+title: データの利用
 description: 重点計画の施策・本文・整備改善計画をデータとして利用する
 ---
 - [重点政策一覧（JSON）](media/data/policies.json) は、全381施策を施策IDで取得できます。柱、主担当・関係府省庁、取組概要、目標と取組期限、備考を別々の項目として持ちます。

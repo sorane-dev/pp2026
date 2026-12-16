@@ -63,6 +63,7 @@ body {
   text-align: center;
 }
 .site-footer p { margin: 0; }
+.pp-edition-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }
 
 main { max-width: calc(var(--measure) + 4rem); margin-inline: auto; padding: 2rem clamp(1rem, 4vw, 2rem) 4rem; min-width: 0; }
 :is(h1, h2, h3, h4, h5, h6) { text-wrap: pretty; }
@@ -98,6 +99,28 @@ code, pre { font-family: var(--font-family-mono); }
 .pp-reader-diagram img { margin: 0 auto .75rem; }
 .pp-reader-diagram figcaption { text-align: center; font-size: .875rem; }
 .pp-reader-diagram figcaption a { display: block; }
+.pp-structure-list { display: none; }
+@media (max-width: 36rem) {
+  .pp-plan-structure img { display: none; }
+  .pp-structure-list { display: grid; gap: .75rem; margin-bottom: 1rem; }
+  .pp-structure-group { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; }
+  .pp-structure-group ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .375rem;
+    list-style: none;
+    margin: .5rem 0 0;
+    padding: 0;
+  }
+  .pp-structure-group li {
+    margin: 0;
+    padding: .375rem .5rem;
+    background: var(--surface-selected);
+    border-radius: .25rem;
+    font-size: .875rem;
+  }
+  .pp-structure-group + .pp-structure-group li { background: var(--surface-subtle); }
+}
 .pp-policy-explorer {
   margin-block: 1rem 2rem;
 }

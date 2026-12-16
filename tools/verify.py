@@ -5,7 +5,7 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from import_plan import ROOT
+from import_plan import OFFICIAL, ROOT, TITLE
 
 DIST = ROOT / "dist"
 
@@ -39,6 +39,9 @@ def main():
     assert manifest["features"]["find_passages"]
     assert 'data-webmcp-content="./assets/webmcp-content.json"' in home
     assert 'src="media/policy-tools.mjs"' in home
+    assert re.search(r'class="pp-edition-links".*?>本文を開く</a>.*?>概要を開く</a>', home)
+    assert not any(label in home for label in ("soraneDocsで閲覧", "Word版を開く", "PowerPoint版を開く", "掲載資料の出典"))
+    assert "plan-structure" in html_pages["plan.html"].ids
     assert 'src="media/policy-explorer.mjs"' in (DIST / "data.html").read_text()
     assert (DIST / "media/policy-explorer.mjs").is_file()
     assert not any(re.fullmatch(r"(plan|policies|registry)-\d{3}\.html", page) for page in html_pages)
@@ -85,6 +88,8 @@ def main():
         page_html = (DIST / name).read_text()
         assert 'class="dads-heading' in page_html, name
         assert 'class="dads-button' in page_html, name
+        assert (f'<footer class="site-footer"><p><a href="{OFFICIAL}">'
+                f'デジタル庁「{TITLE}」 2026年7月21日閣議決定</a></p>') in page_html, name
     assert (DIST / "media/dads/LICENSE").is_file()
     assert (DIST / "media/dads/fonts/noto-sans-jp/index.css").is_file()
     office = DIST / "media/office"
@@ -105,9 +110,12 @@ def main():
     assert "\ndesign_system: dads\ndoc_template: report\n" in document
     assert all(f'## {row["id"]} {row["title"]}\n' in document for row in source_rows)
     assert document.count("](data:image/png;base64,") == 5
+    assert document.count("](data:image/svg+xml;base64,") == 2
     slide_front, slide_body = (office / "pp2026-slides.md").read_text().removeprefix("---\n").split("\n---\n", 1)
     assert "marp: true" in slide_front and "theme: dads" in slide_front
-    assert len(re.split(r"(?m)^---$", slide_body)) == 9
+    slides = re.split(r"(?m)^---$", slide_body)
+    assert len(slides) == 9
+    assert all(slide.count("](data:image/svg+xml;base64,") == 1 for slide in slides)
     print(f"{len(policies)} structured policies, {count} passages, and 9 overview slides")
 
 

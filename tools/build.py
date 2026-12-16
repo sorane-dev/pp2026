@@ -8,7 +8,9 @@ import re
 import shutil
 import subprocess
 import unicodedata
+from html import escape as escape_html, unescape as unescape_html
 from pathlib import Path
+from xml.etree import ElementTree
 
 from dads import copy_fonts, style_html
 from import_plan import OFFICIAL, ROOT, SOURCES, TITLE, escape
@@ -19,7 +21,10 @@ MANUSCRIPT = ROOT / "manuscript"
 PAGES = MANUSCRIPT / "pages"
 MEDIA = ROOT / "media"
 MARK = os.environ.get("SORANE_MARKUP_BIN", str(WORK / "toolchain/mark/target/release/sorane-render"))
-ATTRIBUTION = f"出典 [デジタル庁「{TITLE}」]({OFFICIAL})。"
+SOURCE_LABEL = f"デジタル庁「{TITLE}」"
+DECISION_DATE = "2026年7月21日閣議決定"
+MCP_PARAGRAPH = "○AI エージェントがセキュリティの確保を前提としつつ"
+ATTRIBUTION = f"出典 [{SOURCE_LABEL}]({OFFICIAL})。"
 PILLARS = [
     "国の AX/DX 基盤の高度化・強靱化",
     "自治体の AX/DX 基盤の高度化・強靱化",
@@ -161,7 +166,33 @@ def write_policies(policies):
         "重点政策一覧", intro + "\n".join(parts), source_for("policies")))
 
 
-def write_office_markdown(plan, policies, registry):
+VISUAL_FENCE = re.compile(r"^```(?:chart|jsoncanvas) [^\n]+\n.*?^```[ \t]*$", re.M | re.S)
+
+
+def render_visual(source):
+    rendered = mark(["--theme", "light", "-"], data=source)
+    images = re.findall(
+        r'<img src="data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)" alt="([^"]+)"',
+        rendered,
+    )
+    if len(images) != 1:
+        raise ValueError(f"Expected one Mark SVG with alternative text: {source.splitlines()[0]}")
+    encoded, alt = images[0]
+    svg = base64.b64decode(encoded, validate=True)
+    root = ElementTree.fromstring(svg)
+    _, _, width, height = map(float, root.attrib["viewBox"].split())
+    return svg, unescape_html(alt), width, height
+
+
+def embed_office_visual(visual, max_width, max_height):
+    svg, alt, width, height = visual
+    scale = min(max_width / width, max_height / height)
+    encoded = base64.b64encode(svg).decode("ascii")
+    return (f"![{escape(alt)}](data:image/svg+xml;base64,{encoded})"
+            f"{{width={round(width * scale)}px height={round(height * scale)}px}}")
+
+
+def write_office_markdown(plan, policies, registry, plan_structure, schedule):
     """Publish the two Markdown editions that soraneDocs opens directly."""
     viewer_assets = MEDIA / "office"
     viewer_assets.mkdir(parents=True, exist_ok=True)
@@ -171,7 +202,15 @@ def write_office_markdown(plan, policies, registry):
     )
     word_plan = re.sub(
         r"\(policy-([1-8]-\d+)\.md\)", r"(https://pp2026.sorane.dev/policy-\1.html)", plan)
-    doc = [front, ATTRIBUTION, "# 本文", word_plan]
+    word_plan, count = re.subn(
+        rf"(?m)^({re.escape(MCP_PARAGRAPH)}.+)$",
+        lambda match: match[0] + "\n\n" + embed_office_visual(schedule, 525, 220),
+        word_plan,
+    )
+    if count != 1:
+        raise ValueError(f"Expected one matching paragraph for the MCP timeline, found {count}")
+    doc = [front, ATTRIBUTION, "# 本文", "## 計画の全体像",
+           embed_office_visual(plan_structure, 525, 240), word_plan]
     doc.extend(["# 重点政策一覧", *(
         f'## {item["id"]} {item["title"]}\n\n'
         + re.sub(r"(?m)^## ", "### ", policy_body(item)) for item in policies)])
@@ -186,8 +225,10 @@ def write_office_markdown(plan, policies, registry):
         body = re.sub(r"\]\(media/figures/([a-z0-9-]+\.png)\)", embed_figure, section["markdown"])
         doc.extend(["## " + section["title"], body])
     (viewer_assets / "pp2026-document.md").write_text("\n\n".join(doc) + "\n")
-    (viewer_assets / "pp2026-slides.md").write_text(resolve_page(
-        "slides", MANUSCRIPT / "overview.md", keep=True))
+    slides = mark(["--target", "slides", "--include-dir", str(MANUSCRIPT),
+                   "--resolved-markdown", "--keep-front-matter", str(MANUSCRIPT / "overview.md")])
+    slides = VISUAL_FENCE.sub(lambda match: embed_office_visual(render_visual(match[0]), 720, 235), slides)
+    (viewer_assets / "pp2026-slides.md").write_text(slides)
 
     for ext in ("docx", "pptx"):
         (MEDIA / "downloads" / f"pp2026.{ext}").unlink(missing_ok=True)
@@ -213,6 +254,13 @@ def publication_routing():
     for page in dist.glob("*.html"):
         html = style_html(page.read_text()).replace(
             "</head>", '<script type="module" src="media/policy-tools.mjs"></script>\n</head>', 1)
+        html = re.sub(
+            r'(<footer class="site-footer">)<p><a [^>]*>[^<]+</a></p>',
+            lambda match: match[1] + (
+                f'<p><a href="{OFFICIAL}">{escape_html(SOURCE_LABEL)} {DECISION_DATE}</a></p>'
+            ),
+            html, count=1,
+        )
         if page.name == "data.html":
             html = html.replace(
                 "</head>", '<script type="module" src="media/policy-explorer.mjs"></script>\n</head>', 1)
@@ -246,11 +294,11 @@ def schedule_diagram(policy):
     return "\n".join([*lines, "```", ""])
 
 
-def publish_reader_diagrams(dist, policies):
+def publish_reader_diagrams(dist, plan_structure, structure_nodes, schedule):
     """Add editorial figures to the reading view after Sites builds retrieval data."""
     diagrams = (
         ("mcp-schedule", "plan.html",
-         "○AI エージェントがセキュリティの確保を前提としつつ",
+         MCP_PARAGRAPH,
          "行政システムのMCP等対応の工程",
          "policy-1-14.html#目標と取組期限", "根拠となる施策 1-14 の目標と取組期限", (430, 140)),
         ("registry-prefill", "registry-corporations.html", "(b) 申請項目の入力の省略",
@@ -259,23 +307,44 @@ def publish_reader_diagrams(dist, policies):
     )
     assets = dist / "media/diagrams"
     assets.mkdir(parents=True, exist_ok=True)
-    schedule = schedule_diagram(next(policy for policy in policies if policy["id"] == "1-14"))
-    for name, page, start, caption, href, link, (width, height) in diagrams:
-        markup = schedule if name == "mcp-schedule" else (MANUSCRIPT / "diagrams" / f"{name}.md").read_text()
-        rendered = mark(["--theme", "light", "-"], data=markup)
-        images = re.findall(
-            r'<img src="data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)" alt="([^"]+)"',
-            rendered,
+    plan_path = dist / "plan.html"
+    svg, alt, width, height = plan_structure
+    (assets / "plan-structure.svg").write_bytes(svg)
+    mobile_groups = []
+    for group in (node for node in structure_nodes if node["type"] == "group"):
+        items = [node["text"] for node in structure_nodes if node["type"] == "text"
+                 and group["x"] <= node["x"] < group["x"] + group["width"]
+                 and group["y"] <= node["y"] < group["y"] + group["height"]]
+        mobile_groups.append(
+            f'<div class="pp-structure-group"><strong>{escape_html(group["label"])}</strong><ul>'
+            + "".join(f"<li>{escape_html(item)}</li>" for item in items)
+            + "</ul></div>"
         )
-        if len(images) != 1:
-            raise ValueError(f"{name}: expected one SVG with alternative text")
-        svg, alt = images[0]
-        (assets / f"{name}.svg").write_bytes(base64.b64decode(svg, validate=True))
+    structure = (
+        '<figure class="pp-reader-diagram pp-plan-structure" id="plan-structure">\n'
+        f'<img src="media/diagrams/plan-structure.svg" width="{round(width)}" height="{round(height)}" '
+        f'alt="{escape_html(alt)}" decoding="async">\n'
+        '<div class="pp-structure-list">' + "".join(mobile_groups) + '</div>\n'
+        '<figcaption><strong>計画の全体像</strong> '
+        '<a href="#章を選ぶ">8分野の本文へ</a></figcaption>\n'
+        '</figure>\n'
+    )
+    heading = '<h2 id="章を選ぶ"'
+    plan_html = plan_path.read_text()
+    if plan_html.count(heading) != 1:
+        raise ValueError("Expected one chapter list in plan.html")
+    plan_path.write_text(plan_html.replace(heading, structure + heading, 1))
+    for name, page, start, caption, href, link, (width, height) in diagrams:
+        visual = schedule if name == "mcp-schedule" else render_visual(
+            (MANUSCRIPT / "diagrams" / f"{name}.md").read_text()
+        )
+        svg, alt, _, _ = visual
+        (assets / f"{name}.svg").write_bytes(svg)
         path = dist / page
         figure = (
             f'<figure class="pp-reader-diagram" id="{name}">\n'
             f'<img src="media/diagrams/{name}.svg" width="{width}" height="{height}" '
-            f'alt="{alt}" loading="lazy" decoding="async">\n'
+            f'alt="{escape_html(alt)}" loading="lazy" decoding="async">\n'
             f'<figcaption><strong>{caption}</strong> <a href="{href}">{link}</a></figcaption>\n'
             '</figure>'
         )
@@ -321,12 +390,16 @@ def main():
     dump_json(data / "registry.json", {"schema_version": 1, "edition": "2026-07-21",
                                       "source": source_for("registry"), "sections": registry,
                                       "address_pilot": {"selection_date": "2026-03-30", "participants": participants}})
-    write_office_markdown(plan, policies, registry)
+    structure_fence = (MANUSCRIPT / "diagrams/plan-structure.md").read_text()
+    plan_structure = render_visual(structure_fence)
+    structure_nodes = json.loads("\n".join(structure_fence.splitlines()[1:-1]))["nodes"]
+    schedule = render_visual(schedule_diagram(next(policy for policy in policies if policy["id"] == "1-14")))
+    write_office_markdown(plan, policies, registry, plan_structure, schedule)
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
     command = ["node", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
     publication_routing()
-    publish_reader_diagrams(ROOT / "dist", policies)
+    publish_reader_diagrams(ROOT / "dist", plan_structure, structure_nodes, schedule)
 
 
 if __name__ == "__main__":

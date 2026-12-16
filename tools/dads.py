@@ -36,8 +36,7 @@ def style_html(html):
             return match[0]
         return f'<h{level}{add_class(attributes, "dads-heading")} data-size="{DADS_SIZES[level]}">'
 
-    def button(tag, attributes):
-        variant = "solid-fill" if "search-submit" in attributes else "outline"
+    def button(tag, attributes, variant="outline"):
         return f'<{tag}{add_class(attributes, "dads-button")} data-type="{variant}" data-size="md">'
 
     def menu_item(match):
@@ -70,8 +69,18 @@ def style_html(html):
     html = html.replace('class="docs-nav-list"', 'class="dads-menu-list__list docs-nav-list"')
     html = re.sub(r'<a([^>]*class="docs-nav-link"[^>]*)>', menu_item, html)
     html = re.sub(r'<(button)([^>]*class="[^"]*search-submit[^"]*"[^>]*)>',
-                  lambda m: button(*m.groups()), html)
+                  lambda m: button(*m.groups(), "solid-fill"), html)
     html = re.sub(r'(<nav class="site-nav"[^>]*>)<(a)([^>]*)>', lambda m: m[1] + button(m[2], m[3]), html)
+    html = re.sub(
+        r'<p><a (href="https://docs\.sorane\.dev/editor\?[^"]+")>本文を開く</a>\s*'
+        r'<a (href="https://docs\.sorane\.dev/editor\?[^"]+")>概要を開く</a></p>',
+        lambda match: (
+            '<p class="pp-edition-links">'
+            + button("a", f' {match[1]}', "solid-fill") + '本文を開く</a>'
+            + button("a", f' {match[2]}') + '概要を開く</a></p>'
+        ),
+        html,
+    )
     html = re.sub(
         r'<input([^>]*class="search-input"[^>]*)>',
         lambda m: f'<input{add_class(m[1], "dads-input-text__input")} data-size="md">',

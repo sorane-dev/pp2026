@@ -188,14 +188,16 @@ def embed_office_visual(visual, max_width, max_height):
     svg, alt, width, height = visual
     scale = min(max_width / width, max_height / height)
     display_width, display_height = round(width * scale), round(height * scale)
-    # The web editor's SVG rasterizer cannot resolve the diagram's Japanese fonts.
-    # Rasterize at twice the display width while retaining Mark's alt text.
-    png = subprocess.run(
-        ["rsvg-convert", "--width", str(2 * display_width)], input=svg,
+    # Keep the diagram vector-based while making its glyphs independent of
+    # the SVG renderer's installed fonts. The original Web graphic keeps its text.
+    outlined_svg = subprocess.run(
+        ["rsvg-convert", "--format=svg"], input=svg,
         stdout=subprocess.PIPE, check=True,
     ).stdout
-    encoded = base64.b64encode(png).decode("ascii")
-    return (f"![{escape(alt)}](data:image/png;base64,{encoded})"
+    if outlined_svg.startswith(b"<?xml"):
+        outlined_svg = outlined_svg.partition(b"?>")[2].lstrip()
+    encoded = base64.b64encode(outlined_svg).decode("ascii")
+    return (f"![{escape(alt)}](data:image/svg+xml;base64,{encoded})"
             f"{{width={display_width}px height={display_height}px}}")
 
 

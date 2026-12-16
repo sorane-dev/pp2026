@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Verify that published pages, WebMCP citations and Markdown viewer assets line up."""
+import base64
 import json
 import re
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, unquote, urlsplit
+from xml.etree import ElementTree
 
 from import_plan import OFFICIAL, ROOT, TITLE
 
@@ -24,6 +26,14 @@ class PublicHtml(HTMLParser):
         key = {"a": "href", "img": "src"}.get(tag)
         if key and key in attrs:
             self.resources.append(attrs[key])
+
+
+def outlined_visuals(markdown):
+    for encoded in re.findall(r"\]\(data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)\)", markdown):
+        svg = ElementTree.fromstring(base64.b64decode(encoded, validate=True))
+        elements = {node.tag.rsplit("}", 1)[-1] for node in svg.iter()}
+        assert "path" in elements and not elements.intersection({"text", "image"}), elements
+        yield svg
 
 
 def main():
@@ -109,12 +119,13 @@ def main():
     document = (office / "pp2026-document.md").read_text()
     assert "\ndesign_system: dads\ndoc_template: report\n" in document
     assert all(f'## {row["id"]} {row["title"]}\n' in document for row in source_rows)
-    assert document.count("](data:image/png;base64,") == 7
+    assert document.count("](data:image/png;base64,") == 5
+    assert len(list(outlined_visuals(document))) == 2
     slide_front, slide_body = (office / "pp2026-slides.md").read_text().removeprefix("---\n").split("\n---\n", 1)
     assert "marp: true" in slide_front and "theme: dads" in slide_front
     slides = re.split(r"(?m)^---$", slide_body)
     assert len(slides) == 9
-    assert all(slide.count("](data:image/png;base64,") == 1 for slide in slides)
+    assert all(len(list(outlined_visuals(slide))) == 1 for slide in slides)
     print(f"{len(policies)} structured policies, {count} passages, and 9 overview slides")
 
 

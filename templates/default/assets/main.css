@@ -96,3 +96,54 @@ button { cursor: pointer; }
   .docs-nav-toggle summary { color: var(--link); cursor: pointer; }
   .docs-sidebar-desktop { display: none; }
 }
+
+/* The plan reads continuously; provenance is available at each source break. */
+h2[id^="原典位置-"] {
+  position: relative;
+  height: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  overflow: hidden;
+  scroll-margin-top: 5rem;
+}
+h2[id^="原典位置-"] + details {
+  margin: .9rem 0;
+  font-size: .83rem;
+  color: var(--muted);
+}
+h2[id^="原典位置-"] + details summary { cursor: pointer; width: max-content; }
+h2[id^="原典位置-"] + details p { margin: .2rem 0 .2rem .85rem; }
+#章を選ぶ + ul {
+  columns: 2;
+  padding: .85rem 1.25rem .85rem 2.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+#章を選ぶ + ul li { break-inside: avoid; margin: .3rem 0; }
+#章を選ぶ + ul a[aria-current] { font-weight: 700; }
+.reading-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 0 1.5rem;
+  padding: .48rem .65rem;
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  font-size: .84rem;
+}
+.reading-toolbar label { display: flex; align-items: center; gap: .5rem; min-width: 0; white-space: nowrap; }
+.reading-toolbar select { min-width: 0; padding: .22rem .4rem; }
+.reading-toolbar a { flex: none; }
+.reading-plan :is(h2, h3, h4) { scroll-margin-top: 5rem; }
+.reading-plan h3 { font-size: 1.3rem; }
+.reading-plan h4 { margin: 1.55rem 0 .65rem; font-size: 1.02rem; line-height: 1.5; }
+@media (max-width: 42rem) {
+  #章を選ぶ + ul { columns: 1; }
+}

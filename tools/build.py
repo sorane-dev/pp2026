@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile
@@ -66,11 +67,13 @@ def emit_page(entry):
                 if policy_id:
                     chunk.setdefault("metadata", {})["policy_ids"] = [policy_id[1]]
         (WORK / "passages" / (file + ".chunks.json")).write_text(json.dumps(passage, ensure_ascii=False))
-    return resolve_page("slides", path), resolve_page("doc", path)
+    return resolve_page("doc", path)
 
 
 def write_indexes(index):
     for kind, name, relative, _, count in SOURCES:
+        if kind == "plan":
+            continue
         lines = [f'---\ntype: reference\ntitle: {json.dumps(name, ensure_ascii=False)}\n---',
                  f"[原典PDF](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/{relative}) · {count}ページ"]
         entries = [entry for entry in index if entry["kind"] == kind]
@@ -82,11 +85,6 @@ def write_indexes(index):
                     for heading in entry["headings"]
                     if heading.startswith(f"{pillar}-")
                 )]
-        elif kind == "plan":
-            lines.append("## 重点的な取組")
-            topical_pages = [11, 15, 18, 29, 36, 40, 42, 45]
-            lines.append("\n".join(f"- [{label}](plan-{page:03}.md)"
-                                   for label, page in zip(PILLARS, topical_pages)))
         else:
             lines += ["## データベース別",
                       "- [法人](registry-003.md) · [不動産](registry-012.md) · [住所・所在地](registry-017.md)",
@@ -106,6 +104,75 @@ def heading_slug(heading):
     base = re.sub(r"\s+", "-", base)
     base = re.sub(r"[^A-Za-z0-9_぀-ヿ㐀-鿿豈-﫿ｦ-ﾟ-]", "", base)
     return re.sub(r"-+", "-", base).strip("-")
+
+
+def write_plan_reader(index):
+    chapter_pages = dict(zip([11, 15, 18, 29, 36, 40, 42, 45], "１２３４５６７８"))
+    chapters = []
+    blocks = []
+    sources = {}
+    chunks = []
+    slugs = {}
+    policies = {
+        heading.split(" ", 1)[0]: f'{entry["file"]}.md#{heading_slug(heading)}'
+        for entry in index if entry["kind"] == "policies"
+        for heading in entry["headings"] if heading.split(" ", 1)[0] in entry["policies"]
+    }
+
+    def link_policy(match):
+        id_ = unicodedata.normalize("NFKC", match[2] + "-" + match[3])
+        href = policies.get(id_)
+        return f"- [{match[1]}]({href})" if href else match[0]
+
+    for entry in index:
+        if entry["kind"] != "plan":
+            continue
+        number = entry["page"]
+        if number < 5:
+            continue
+        marker = f"原典位置 {number:02}"
+        source = {"title": f"デジタル庁「本文」 PDF {number}ページ", "resource": entry["reference"]}
+        sources[heading_slug(marker)] = [source]
+        blocks.append(f'## {marker}\n\n[デジタル庁 PDF {number}ページ]({source["resource"]})')
+        page_markdown = resolve_page("web", PAGES / (entry["file"] + ".md"))
+        _, _, text = page_markdown.split("\n\n", 2)
+
+        def choose_heading(match):
+            heading = match[1]
+            key = heading_slug(heading)
+            slugs[key] = slugs.get(key, 0) + 1
+            slug = key if slugs[key] == 1 else f"{key}-{slugs[key]}"
+            sources[slug] = [source]
+            major = re.match(r"^[１-４]．", heading)
+            pillar = chapter_pages.get(number)
+            major = major or (pillar and heading.startswith(f"（{pillar}）"))
+            if major:
+                title = re.sub(r"^(?:[１-４]．|（[１-８]）)\s*", "", heading)
+                chapters.append((title, slug))
+            return ("### " if major else "#### ") + heading
+
+        text = re.sub(r"(?m)^### (.+)$", choose_heading, text)
+        blocks.append(re.sub(r"(?m)^[・][ \t]*(([１-８])[－-]([０-９0-9]+)[ \t]+.+)$", link_policy, text))
+        chunk_path = WORK / "passages" / (entry["file"] + ".chunks.json")
+        for chunk in json.loads(chunk_path.read_text())["chunks"]:
+            # Preserve Mark's passages. Use the reader's source marker as a
+            # fallback when a passage starts before a printed heading.
+            leaf = (chunk["heading_path"] or [None])[-1]
+            label = leaf if leaf and sources.get(heading_slug(leaf)) == [source] else marker
+            chunks.append({**chunk, "id": f'{entry["file"]}/{chunk["id"]}',
+                           "heading_id": heading_slug(label),
+                           "heading_path": [*(chunk["heading_path"][:-1]), label]})
+        chunk_path.unlink()
+    if len(chapters) != 12:
+        raise ValueError(f"Expected 12 reading sections, found {len(chapters)}")
+    jump_list = "\n".join(f"- [{title}](#{slug})" for title, slug in chapters)
+    front = "---\ntype: reference\ntitle: 本文\ndescription: 目指す社会と重点的な取組を章ごとに読む\n"
+    front += "section_sources: " + json.dumps(sources, ensure_ascii=False) + "\n---"
+    intro = "2026年7月21日閣議決定。[重点政策一覧](policies.md) · [整備改善計画](registry.md) · [AIに質問する](assistant.md)"
+    back = "## 原典の表紙・目次\n\n"
+    back += "[表紙](plan-001.md) · [計画の法的位置付け](plan-002.md) · [目次](plan-003.md) · [目次の続き](plan-004.md)"
+    (WORK / "content/plan.md").write_text("\n\n".join([front, intro, "## 章を選ぶ", jump_list, *blocks, back]) + "\n")
+    (WORK / "passages/plan.chunks.json").write_text(json.dumps({"chunks": chunks}, ensure_ascii=False))
 
 
 def word_reference():
@@ -158,21 +225,15 @@ def office(index, editions):
     front = f'---\ntitle: "{TITLE}"\nsubtitle: "2026年7月21日閣議決定・全文閲覧版"\nlang: ja-JP\n---\n\n'
     contents = "\n".join(f"- [{label}](#{part})" for part, label, *_ in SOURCES)
     doc = [front, ATTRIBUTION, "## 目次\n\n" + contents]
-    deck = [front, f"## この資料について\n\n{ATTRIBUTION}\n\n各スライドの発表者ノートにページ全文を収録。"]
+    deck = [resolve_page("slides", MANUSCRIPT / "overview.md", keep=True)]
     kind = None
-    for entry, (slides, body) in zip(index, editions):
+    for entry, body in zip(index, editions):
         if kind != entry["kind"]:
             kind = entry["kind"]
             label = next(label for part, label, *_ in SOURCES if part == kind)
             doc.append(f"# {label} {{#{kind}}}")
         title = entry["title"]
         doc.extend([f"## {title}", body])
-        # Use a fenced notes div. Headings become strong text within the notes.
-        notes = re.sub(r"(?m)^### (.+)$", r"**\1**", body.rstrip())
-        notes = re.sub(r"!\[([^\]]+)\]\(figures/[^)]+\)", r"図版「\1」（原典PDF参照）", notes)
-        deck.append(f"## {title}\n\n{slides.strip()}\n\n::: notes\n\n{notes}\n\n:::")
-        for caption, file in re.findall(r"!\[([^\]]+)\]\((figures/[^)]+)\)", body):
-            deck.append(f"## {caption}\n\n[![]({file}){{height=3.0in}}]({entry['reference']})")
 
     outputs = [
         (doc, "docx", ["--reference-doc=" + str(word_reference())]),
@@ -191,6 +252,19 @@ def publication_routing():
     redirects = dist / "_redirects"
     other_rules = redirects.read_text() if redirects.exists() else ""
     redirects.write_text("/ /index.html 200\n" + other_rules)
+
+    plan = dist / "plan.html"
+    reader = plan.read_text().replace("</head>", '<script type="module" src="media/plan-reader.mjs"></script>\n</head>', 1)
+    # Sites sanitizes authored HTML. Wrap the already escaped provenance links
+    # in native disclosure widgets after markdown rendering.
+    reader, markers = re.subn(
+        r'(<h2 id="原典位置-\d+">[^\n]+</h2>)\n(<p>[^\n]+</p>)',
+        r'\1\n<details><summary>原典を確認</summary>\2</details>',
+        reader,
+    )
+    if markers != 43:
+        raise ValueError(f"Missing provenance links in reader: found {markers}")
+    plan.write_text(reader)
 
     path = dist / "_headers"
     headers = path.read_text()
@@ -215,10 +289,12 @@ def main():
     shutil.copytree(ROOT / "content", WORK / "content", dirs_exist_ok=True)
     shutil.rmtree(MEDIA / "figures", ignore_errors=True)
     shutil.copytree(MANUSCRIPT / "figures", MEDIA / "figures")
+    shutil.copytree(ROOT / "static", MEDIA, dirs_exist_ok=True)
     index = json.loads((MANUSCRIPT / "index.json").read_text())
     with ThreadPoolExecutor(max_workers=6) as pool:
         editions = list(pool.map(emit_page, index))
     write_indexes(index)
+    write_plan_reader(index)
     office(index, editions)
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
     command = ["node", cli] if cli.endswith(".ts") else [cli]

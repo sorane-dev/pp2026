@@ -42,14 +42,21 @@ def main():
     expected = {f"{kind}-{n:03}.html" for kind, _, _, _, count in SOURCES for n in range(1, count+1)}
     assert {row["file"] + ".html" for row in rows} == expected
     count = 0
+    reader = pages["plan.html"]
+    reader_html = PublicHtml("plan.html")
+    assert (DIST / "plan.html").read_text().count("<summary>原典を確認</summary>") == 43
     for row in rows:
         name = row["file"] + ".html"
         page = pages[name]
         html = PublicHtml(name)
         assert row["reference"] in html.resources, name
-        assert not row["toc"] or not page.get("passages"), name
-        assert row["toc"] or page.get("passages"), name
-        for passage in page.get("passages", []):
+        passages = page.get("passages", [])
+        if row["kind"] == "plan" and row["page"] >= 5:
+            assert not passages, name
+            passages = [item for item in reader["passages"] if item["id"].startswith(row["file"] + "/")]
+            html = reader_html
+        assert bool(passages) == (not row["toc"]), name
+        for passage in passages:
             assert passage["sources"][0]["resource"] == row["reference"], name
             assert not passage.get("section") or passage["section"] in html.ids, name
             assert not re.search(r":::only\[|:::exclude\[", passage["text"]), name
@@ -72,14 +79,11 @@ def main():
         assert len([name for name in word.namelist() if name.startswith("word/media/")]) == 5
     with ZipFile(office / "pp2026.pptx") as slides:
         assert slides.testzip() is None
-        assert len([name for name in slides.namelist() if name.startswith("ppt/media/")]) == 5
-        notes = [xml_text(slides, name, A + "t") for name in slides.namelist()
-                 if re.fullmatch(r"ppt/notesSlides/notesSlide\d+.xml", name)]
-        assert len(notes) == len(rows)
-        for row in rows:
-            source = row["title"].replace(" · ", "」 ")
-            assert sum(source in note for note in notes) >= 1, row["file"]
-    print(f"{len(expected)} cited pages, {count} passages, 189 slide notes and both Office downloads")
+        slide_names = [name for name in slides.namelist() if re.fullmatch(r"ppt/slides/slide[0-9]+.xml", name)]
+        assert len(slide_names) == 9
+        assert not any(re.fullmatch(r"ppt/notesSlides/notesSlide[0-9]+.xml", name) for name in slides.namelist())
+        assert "概要版" in xml_text(slides, "ppt/slides/slide1.xml", A + "t")
+    print(f"{len(expected)} cited source pages, {count} passages, and 9 overview slides")
 
 
 if __name__ == "__main__":

@@ -209,8 +209,8 @@ def write_office_markdown(plan, policies, registry, plan_structure, schedule):
     )
     if count != 1:
         raise ValueError(f"Expected one matching paragraph for the MCP timeline, found {count}")
-    doc = [front, ATTRIBUTION, "# 本文", "## 計画の全体像",
-           embed_office_visual(plan_structure, 525, 240), word_plan]
+    doc = [front, "# 本文", "## 計画の全体像",
+           embed_office_visual(plan_structure, 525, 240), ATTRIBUTION, word_plan]
     doc.extend(["# 重点政策一覧", *(
         f'## {item["id"]} {item["title"]}\n\n'
         + re.sub(r"(?m)^## ", "### ", policy_body(item)) for item in policies)])

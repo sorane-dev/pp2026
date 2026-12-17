@@ -16,6 +16,7 @@ build:
     llms_txt: true
     catalog: true
 search:
+  ai_answer: true
   webmcp:
     read_page: true
     mark_chunks_dir: .work/passages

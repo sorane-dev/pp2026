@@ -239,6 +239,40 @@ code, pre { font-family: var(--font-family-mono); }
 }
 .search-hit, .webmcp-preview { border-top: 1px solid var(--line); margin: 1rem 0; padding-top: 1rem; }
 .webmcp-preview pre { white-space: pre-wrap; }
+.search-ai {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--surface-subtle);
+}
+.search-ai[hidden] { display: none; }
+.search-ai-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .75rem;
+}
+.search-ai-badge { font-size: .875rem; font-weight: 700; color: var(--text); }
+.search-ai-status { font-size: .875rem; color: var(--muted); margin-inline-end: auto; }
+.search-ai-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.search-ai-btn {
+  padding: .35rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.search-ai-btn--primary { border-color: var(--key); color: var(--key); font-weight: 700; }
+.search-ai-body { margin: .75rem 0 0; white-space: pre-wrap; line-height: 1.7; }
+.search-ai-body:empty { display: none; }
+.search-ai-expanded { margin: .5rem 0 0; font-size: .875rem; color: var(--muted); }
+.search-ai-sources { margin: .75rem 0 0; font-size: .875rem; }
+.search-ai-sources:empty { display: none; }
+.search-ai-note { margin: .75rem 0 0; font-size: .8125rem; color: var(--muted); }
 
 h2[id^="原典位置-"] {
   position: relative;

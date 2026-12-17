@@ -49,6 +49,11 @@ def main():
     assert (DIST / "favicon.ico").is_file()
     assert (DIST / "assets/webmcp.css").is_file()
     assert "assets/webmcp.css" in (DIST / "sw.js").read_text()
+    assert (DIST / "assets/ai-answer.mjs").is_file()
+    assert "assets/ai-answer.mjs" in (DIST / "sw.js").read_text()
+    search_page = (DIST / "search.html").read_text()
+    assert 'data-ai-answer="true"' in search_page
+    assert "data-search-ai" in search_page
     assert re.search(
         r'class="pp-edition-links">.*?data-type="solid-fill"[^>]*>概要を開く</a>'
         r'.*?data-type="outline"[^>]*>本文を開く</a>',

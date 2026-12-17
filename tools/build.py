@@ -244,6 +244,7 @@ def write_office_markdown(plan, policies, registry, structure, schedule):
 
 def publication_routing():
     dist = ROOT / "dist"
+    shutil.copyfile(ROOT / "static/favicon.ico", dist / "favicon.ico")
     # Serve the home page at / while keeping the cited .html paths stable.
     redirects = dist / "_redirects"
     other_rules = redirects.read_text() if redirects.exists() else ""

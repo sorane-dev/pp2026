@@ -47,7 +47,7 @@ const list = registerTool({
     },
     additionalProperties: false,
   },
-  async execute({ pillar, agency, year, offset = 0 }) {
+  async execute({ pillar, agency, year, offset = 0 } = {}) {
     const { edition, policies } = await loadPolicies();
     const matching = policies.filter(item =>
       (pillar === undefined || item.pillar === pillar)

@@ -43,6 +43,11 @@ def main():
     assert ">DXも活用しつつ、AIの利活用を一体的に推進するAX</h1>" in home
     assert 'data-webmcp-content="./assets/webmcp-content.json"' in home
     assert 'src="media/policy-tools.mjs"' in home
+    assert '<link rel="icon" href="./media/favicon.svg" type="image/svg+xml">' in home
+    assert (DIST / "media/favicon.svg").is_file()
+    assert (DIST / "favicon.ico").is_file()
+    assert (DIST / "assets/webmcp.css").is_file()
+    assert "assets/webmcp.css" in (DIST / "sw.js").read_text()
     assert re.search(
         r'class="pp-edition-links">.*?data-type="solid-fill"[^>]*>概要を開く</a>'
         r'.*?data-type="outline"[^>]*>本文を開く</a>',

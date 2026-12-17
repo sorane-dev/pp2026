@@ -26,6 +26,12 @@ HOME_HEADING = "DXも活用しつつ、AIの利活用を一体的に推進する
 DECISION_DATE = "2026年7月21日閣議決定"
 MCP_PARAGRAPH = "○AI エージェントがセキュリティの確保を前提としつつ"
 ATTRIBUTION = f"出典 [{SOURCE_LABEL}]({OFFICIAL})。"
+WEBMCP_ORIGIN_TRIAL_TOKEN = (
+    "AmPI4v0ZQEVdBuc96jeQo13MQj9oBj0K2uDRcJURgqWMpTdWUEfWD+rpRqArqhJp"
+    "AcmTWkgxGPegBGqXqK9mUAMAAABdeyJvcmlnaW4iOiJodHRwczovL3NvcmFuZS5k"
+    "ZXY6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgxMTIwMzIwMCwi"
+    "aXNTdWJkb21haW4iOnRydWV9"
+)
 PILLARS = [
     "国の AX/DX 基盤の高度化・強靱化",
     "自治体の AX/DX 基盤の高度化・強靱化",
@@ -261,7 +267,15 @@ def publication_routing():
     headers = headers.replace("public, max-age=31536000, immutable", "public, max-age=0, must-revalidate")
     scripts = set()
     for page in dist.glob("*.html"):
-        html = style_html(page.read_text()).replace(
+        html = style_html(page.read_text())
+        html, meta_count = html.replace(
+            '<meta charset="utf-8">\n',
+            f'<meta charset="utf-8">\n<meta http-equiv="origin-trial" content="{WEBMCP_ORIGIN_TRIAL_TOKEN}">\n',
+            1,
+        ), html.count('<meta charset="utf-8">\n')
+        if meta_count != 1:
+            raise ValueError(f"Expected one <meta charset> in {page.name}")
+        html = html.replace(
             "</head>", '<script type="module" src="media/policy-tools.mjs"></script>\n</head>', 1)
         html = re.sub(
             r'(<footer class="site-footer">)<p><a [^>]*>[^<]+</a></p>',
@@ -298,6 +312,14 @@ def publication_routing():
     if scripts:
         hashes = " ".join(sorted(scripts))
         headers = re.sub(r"script-src ([^;]+);", rf"script-src \1 {hashes};", headers)
+    headers, ot_count = re.subn(
+        r"(  X-Frame-Options: DENY\n)",
+        rf"\1  Origin-Trial: {WEBMCP_ORIGIN_TRIAL_TOKEN}\n",
+        headers,
+        count=1,
+    )
+    if ot_count != 1:
+        raise ValueError("Expected one X-Frame-Options header in _headers")
     for edition in ("document", "slides"):
         headers += (f"\n/media/office/pp2026-{edition}.md\n"
                     "  Access-Control-Allow-Origin: https://docs.sorane.dev\n"

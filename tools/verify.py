@@ -5,6 +5,7 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from build import WEBMCP_ORIGIN_TRIAL_TOKEN
 from import_plan import OFFICIAL, ROOT, TITLE
 
 DIST = ROOT / "dist"
@@ -112,8 +113,11 @@ def main():
             assert (DIST / path).exists(), (source, link)
             if url.fragment and path in html_pages:
                 assert unquote(url.fragment) in html_pages[path].ids, (source, link)
+    origin_trial_meta = f'<meta http-equiv="origin-trial" content="{WEBMCP_ORIGIN_TRIAL_TOKEN}">'
     for name in html_pages:
         page_html = (DIST / name).read_text()
+        assert origin_trial_meta in page_html, name
+        assert page_html.index(origin_trial_meta) < page_html.index('<script type="module" src="./assets/search.mjs"'), name
         assert 'class="dads-heading' in page_html, name
         assert 'class="dads-button' in page_html, name
         assert (f'<footer class="site-footer"><p><a href="{OFFICIAL}">'
@@ -129,6 +133,7 @@ def main():
             for target in params.get("open", []):
                 viewer_queries[target] = params
     headers = (DIST / "_headers").read_text()
+    assert f"  Origin-Trial: {WEBMCP_ORIGIN_TRIAL_TOKEN}\n" in headers
     for edition in ("document", "slides"):
         asset = f"media/office/pp2026-{edition}.md"
         target = f"https://pp2026.sorane.dev/{asset}"

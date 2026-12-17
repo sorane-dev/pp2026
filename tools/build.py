@@ -22,6 +22,7 @@ PAGES = MANUSCRIPT / "pages"
 MEDIA = ROOT / "media"
 MARK = os.environ.get("SORANE_MARKUP_BIN", str(WORK / "toolchain/mark/target/release/sorane-render"))
 SOURCE_LABEL = f"デジタル庁「{TITLE}」"
+HOME_HEADING = "DXも活用しつつ、AIの利活用を一体的に推進するAX"
 DECISION_DATE = "2026年7月21日閣議決定"
 MCP_PARAGRAPH = "○AI エージェントがセキュリティの確保を前提としつつ"
 ATTRIBUTION = f"出典 [{SOURCE_LABEL}]({OFFICIAL})。"
@@ -206,7 +207,7 @@ def write_office_markdown(plan, policies, registry, structure, schedule):
     viewer_assets = MEDIA / "office"
     viewer_assets.mkdir(parents=True, exist_ok=True)
     front = (
-        f'---\ntitle: "{TITLE}"\nsubtitle: "2026年7月21日閣議決定・全文"\n'
+        f'---\ntitle: "{TITLE}"\nsubtitle: "{DECISION_DATE}"\n'
         'lang: ja-JP\ndesign_system: dads\ndoc_template: report\n---'
     )
     word_plan = re.sub(
@@ -268,6 +269,24 @@ def publication_routing():
             ),
             html, count=1,
         )
+        if page.name == "index.html":
+            html, heading_count = re.subn(
+                r'(<h1\b[^>]*>)[^<]+(</h1>)',
+                rf'\1{escape_html(HOME_HEADING)}\2',
+                html,
+                count=1,
+            )
+            if heading_count != 1:
+                raise ValueError("Expected one h1 in index.html")
+            html, count = re.subn(
+                r'(<h2 id="参考資料".*?)</div></header>',
+                r'</div></header>\n<section class="pp-index-resources">\1</section>',
+                html,
+                count=1,
+                flags=re.S,
+            )
+            if count != 1:
+                raise ValueError("Expected 参考資料 section inside index.html header")
         if page.name == "data.html":
             html = html.replace(
                 "</head>", '<script type="module" src="media/policy-explorer.mjs"></script>\n</head>', 1)
@@ -316,7 +335,7 @@ def schedule_diagram(actions):
     return "\n".join([*lines, "```", ""])
 
 
-def publish_reader_diagrams(dist, plan_structure, groups, schedule):
+def publish_reader_diagrams(dist, schedule):
     """Add editorial figures to the reading view after Sites builds retrieval data."""
     diagrams = (
         ("mcp-schedule", "plan.html",
@@ -329,30 +348,7 @@ def publish_reader_diagrams(dist, plan_structure, groups, schedule):
     )
     assets = dist / "media/diagrams"
     assets.mkdir(parents=True, exist_ok=True)
-    plan_path = dist / "plan.html"
-    svg, alt, width, height = plan_structure
-    (assets / "plan-structure.svg").write_bytes(svg)
-    mobile_groups = []
-    for group, nodes in groups:
-        mobile_groups.append(
-            f'<div class="pp-structure-group"><strong>{escape_html(group["label"])}</strong><ul>'
-            + "".join(f'<li>{escape_html(node["text"])}</li>' for node in nodes)
-            + "</ul></div>"
-        )
-    structure = (
-        '<figure class="pp-reader-diagram pp-plan-structure" id="plan-structure">\n'
-        f'<img src="media/diagrams/plan-structure.svg" width="{round(width)}" height="{round(height)}" '
-        f'alt="{escape_html(alt)}" decoding="async">\n'
-        '<div class="pp-structure-list">' + "".join(mobile_groups) + '</div>\n'
-        '<figcaption><strong>計画の全体像</strong> '
-        '<a href="#章を選ぶ">8分野の本文へ</a></figcaption>\n'
-        '</figure>\n'
-    )
-    heading = '<h2 id="章を選ぶ"'
-    plan_html = plan_path.read_text()
-    if plan_html.count(heading) != 1:
-        raise ValueError("Expected one chapter list in plan.html")
-    plan_path.write_text(plan_html.replace(heading, structure + heading, 1))
+    (assets / "plan-structure.svg").unlink(missing_ok=True)
     for name, page, start, caption, href, link, (width, height) in diagrams:
         visual = schedule if name == "mcp-schedule" else render_visual(
             (MANUSCRIPT / "diagrams" / f"{name}.md").read_text()
@@ -410,7 +406,6 @@ def main():
                                       "source": source_for("registry"), "sections": registry,
                                       "address_pilot": {"selection_date": "2026-03-30", "participants": participants}})
     structure_fence = (MANUSCRIPT / "diagrams/plan-structure.md").read_text()
-    plan_structure = render_visual(structure_fence)
     groups = structure_groups(json.loads("\n".join(structure_fence.splitlines()[1:-1]))["nodes"])
     actions = schedule_actions(next(policy for policy in policies if policy["id"] == "1-14"))
     schedule = render_visual(schedule_diagram(actions))
@@ -419,7 +414,7 @@ def main():
     command = ["node", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
     publication_routing()
-    publish_reader_diagrams(ROOT / "dist", plan_structure, groups, schedule)
+    publish_reader_diagrams(ROOT / "dist", schedule)
 
 
 if __name__ == "__main__":

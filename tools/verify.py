@@ -37,11 +37,34 @@ def main():
     html_pages = {path.name: PublicHtml(path.name) for path in DIST.glob("*.html")}
     home = (DIST / "index.html").read_text()
     assert manifest["features"]["find_passages"]
+    assert f"<title>{TITLE}</title>" in home
+    assert f'<meta property="og:title" content="{TITLE}">' in home
+    assert f'<a class="site-title" href="./index.html">{TITLE}</a>' in home
+    assert ">DXも活用しつつ、AIの利活用を一体的に推進するAX</h1>" in home
     assert 'data-webmcp-content="./assets/webmcp-content.json"' in home
     assert 'src="media/policy-tools.mjs"' in home
-    assert re.search(r'class="pp-edition-links".*?>本文を開く</a>.*?>概要を開く</a>', home)
+    assert re.search(
+        r'class="pp-edition-links">.*?data-type="solid-fill"[^>]*>概要を開く</a>'
+        r'.*?data-type="outline"[^>]*>本文を開く</a>',
+        home,
+    )
     assert not any(label in home for label in ("soraneDocsで閲覧", "Word版を開く", "PowerPoint版を開く", "掲載資料の出典"))
-    assert "plan-structure" in html_pages["plan.html"].ids
+    assert "plan-structure" not in html_pages["index.html"].ids
+    assert "plan-structure" not in html_pages["plan.html"].ids
+    assert "assistant.html" in html_pages["index.html"].resources
+    intro = re.search(r'<div class="docs-intro">(.*?)</div></header>', home, re.S)
+    assert intro
+    assert "<li>" not in intro[1]
+    assert {"参考資料", "過去資料"} <= html_pages["index.html"].ids
+    expected_resources = {
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/dfa46b35/20260721_policies_priority_outline_07.pdf",
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/7467df78-9b12-485b-b23e-f4aba31bd01f/51667311/20260522_meeting_conception_outline_06.pdf",
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/fe8bbfde/20261106_policies_priority_outline_01.pdf",
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/7392dd6f/20261106_policies_priority_outline_03.txt",
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/6008b3e0/20261106_policies_priority_outline_02.pdf",
+        "https://www.digital.go.jp/policies/priority-policy-program-past",
+    }
+    assert expected_resources <= set(html_pages["index.html"].resources)
     assert 'src="media/policy-explorer.mjs"' in (DIST / "data.html").read_text()
     assert (DIST / "media/policy-explorer.mjs").is_file()
     assert not any(re.fullmatch(r"(plan|policies|registry)-\d{3}\.html", page) for page in html_pages)
@@ -93,20 +116,28 @@ def main():
     assert (DIST / "media/dads/LICENSE").is_file()
     assert (DIST / "media/dads/fonts/noto-sans-jp/index.css").is_file()
     office = DIST / "media/office"
-    viewer_urls = set()
+    viewer_queries = {}
     for link in html_pages["index.html"].resources:
         url = urlsplit(link)
         if (url.scheme, url.netloc, url.path) == ("https", "docs.sorane.dev", "/editor"):
-            viewer_urls.update(parse_qs(url.query).get("open", []))
+            params = parse_qs(url.query)
+            for target in params.get("open", []):
+                viewer_queries[target] = params
     headers = (DIST / "_headers").read_text()
     for edition in ("document", "slides"):
         asset = f"media/office/pp2026-{edition}.md"
-        assert f"https://pp2026.sorane.dev/{asset}" in viewer_urls
+        target = f"https://pp2026.sorane.dev/{asset}"
+        assert target in viewer_queries
+        params = viewer_queries[target]
+        assert params.get("md") == ["visual"]
+        assert params.get("brand") == ["デジタル庁"]
+        assert params.get("brandUrl") == ["https://pp2026.sorane.dev/"]
         assert f"/{asset}\n  Access-Control-Allow-Origin: https://docs.sorane.dev\n" in headers
-        assert f"https://pp2026.sorane.dev/{asset}" not in html_pages["index.html"].resources
+        assert target not in html_pages["index.html"].resources
     assert not any((DIST / "media").rglob("pp2026.docx"))
     assert not any((DIST / "media").rglob("pp2026.pptx"))
     document = (office / "pp2026-document.md").read_text()
+    assert '\nsubtitle: "2026年7月21日閣議決定"\n' in document
     assert "\ndesign_system: dads\ndoc_template: report\n" in document
     assert all(f'## {row["id"]} {row["title"]}\n' in document for row in source_rows)
     assert document.count("](data:image/png;base64,") == 5
@@ -123,12 +154,14 @@ def main():
     slide_front, slide_body = (office / "pp2026-slides.md").read_text().removeprefix("---\n").split("\n---\n", 1)
     assert "marp: true" in slide_front and "theme: dads" in slide_front
     slides = re.split(r"(?m)^---$", slide_body)
-    assert len(slides) == 9
+    assert len(slides) == 10
+    assert "# 計画の全体像" in slides[1]
+    assert "<!-- _layout: layers -->" in slides[1]
     assert not re.search(r"!\[|<img\b|data:image/", slide_body, re.I)
     assert sum(slide.count("<!-- _chart: column ") for slide in slides) == 2
     assert "<!-- _layout: timeline -->" in slide_body
     assert "<!-- _layout: compare -->" in slide_body
-    print(f"{len(policies)} structured policies, {count} passages, and 9 overview slides")
+    print(f"{len(policies)} structured policies, {count} passages, and {len(slides)} overview slides")
 
 
 if __name__ == "__main__":

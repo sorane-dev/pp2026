@@ -99,28 +99,6 @@ code, pre { font-family: var(--font-family-mono); }
 .pp-reader-diagram img { margin: 0 auto .75rem; }
 .pp-reader-diagram figcaption { text-align: center; font-size: .875rem; }
 .pp-reader-diagram figcaption a { display: block; }
-.pp-structure-list { display: none; }
-@media (max-width: 36rem) {
-  .pp-plan-structure img { display: none; }
-  .pp-structure-list { display: grid; gap: .75rem; margin-bottom: 1rem; }
-  .pp-structure-group { border: 1px solid var(--line); border-radius: .5rem; padding: .75rem; }
-  .pp-structure-group ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .375rem;
-    list-style: none;
-    margin: .5rem 0 0;
-    padding: 0;
-  }
-  .pp-structure-group li {
-    margin: 0;
-    padding: .375rem .5rem;
-    background: var(--surface-selected);
-    border-radius: .25rem;
-    font-size: .875rem;
-  }
-  .pp-structure-group + .pp-structure-group li { background: var(--surface-subtle); }
-}
 .pp-policy-explorer {
   margin-block: 1rem 2rem;
 }
@@ -222,28 +200,10 @@ code, pre { font-family: var(--font-family-mono); }
   background: var(--surface-selected);
 }
 .blog-lead, .reference-description { color: var(--muted); }
-.docs-intro ul:first-of-type {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0 2rem;
-  padding: 0;
-  list-style: none;
-}
-.docs-intro ul:first-of-type li {
-  margin: 0;
-  padding: 1rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-}
-.docs-intro ul:first-of-type strong {
-  display: block;
-  margin-block-end: .5rem;
-  font-size: 1.125rem;
-}
-.docs-intro > p:last-child { margin-block-end: 0; }
+.docs-intro > :last-child { margin-block-end: 0; }
+.pp-index-resources { margin-block-start: 2rem; }
+.pp-index-resources > h2:first-child { margin-top: 0; }
+.pp-index-resources ul ul { margin-top: .5rem; }
 .reference-header { border-bottom: 1px solid var(--line); margin-block-end: 1.5rem; }
 .reference-body > p:first-child { color: var(--muted); }
 .reference-body > :is(h2, h3):not([id^="原典位置-"]) {

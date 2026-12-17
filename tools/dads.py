@@ -72,12 +72,12 @@ def style_html(html):
                   lambda m: button(*m.groups(), "solid-fill"), html)
     html = re.sub(r'(<nav class="site-nav"[^>]*>)<(a)([^>]*)>', lambda m: m[1] + button(m[2], m[3]), html)
     html = re.sub(
-        r'<p><a (href="https://docs\.sorane\.dev/editor\?[^"]+")>本文を開く</a>\s*'
-        r'<a (href="https://docs\.sorane\.dev/editor\?[^"]+")>概要を開く</a></p>',
+        r'<p><a (href="https://docs\.sorane\.dev/editor\?[^"]+")>概要を開く</a>\s*'
+        r'<a (href="https://docs\.sorane\.dev/editor\?[^"]+")>本文を開く</a></p>',
         lambda match: (
             '<p class="pp-edition-links">'
-            + button("a", f' {match[1]}', "solid-fill") + '本文を開く</a>'
-            + button("a", f' {match[2]}') + '概要を開く</a></p>'
+            + button("a", f' {match[1]}', "solid-fill") + '概要を開く</a>'
+            + button("a", f' {match[2]}') + '本文を開く</a></p>'
         ),
         html,
     )

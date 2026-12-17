@@ -2,6 +2,7 @@
 type: reference
 title: AIに質問する
 description: ChromeでWebMCPを有効にし、重点計画をAIに質問する方法
+webmcp_passages: false
 ---
 [トップページ](index.md)を開くだけで、WebMCP対応のAIアシスタントから、本文、重点政策一覧、整備改善計画を横断して調べられます。回答の根拠になった段落はサイト上で読み、資料へのリンクもたどれます。施策IDが分かる場合は、構造化した目標や担当府省庁を直接取得できます。
 

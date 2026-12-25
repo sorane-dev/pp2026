@@ -1,4 +1,5 @@
 name: Publication build
+
 on:
   push:
     branches: [main]
@@ -8,19 +9,184 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pp2026-publication-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
 jobs:
   publication:
+    name: Build and validate
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - name: Check out the site
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "26.15.0"
-      - run: rustup toolchain install 1.96.0 --profile minimal
-      - run: tools/setup.sh
-      - run: python3 tools/build.py
-      - run: python3 tools/verify.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+
+      - name: Install Rust toolchain
+        run: rustup toolchain install 1.96.0 --profile minimal
+
+      - name: Install pinned soraneMark and soraneSites toolchains
+        run: tools/setup.sh
+
+      - name: Build the site
+        run: python3 tools/build.py
+
+      - name: Verify the built site
+        run: python3 tools/verify.py
+
+      - name: Generate SBOM, CBOM and deploy manifest
+        run: |
+          . ./tools/versions.env
+          npm --prefix .work/toolchain/sites sbom --package-lock-only --sbom-format=cyclonedx > "$RUNNER_TEMP/build-sbom.json"
+          node .work/toolchain/sites/scripts/site-build-evidence.mjs prepare \
+            --dist dist --name "デジタル社会の実現に向けた重点計画 2026" \
+            --source "github.com/sorane-dev/sites@$SITES_REV" \
+            --source "github.com/sorane-dev/mark@$MARK_REV" \
+            --hash-usage "Build-time asset and manifest hashing (soraneSites)" \
+            --build-sbom "$RUNNER_TEMP/build-sbom.json" \
+            --tls-observations tools/tls-observations.json
+
+      - name: Dry-run the Workers upload
+        run: .work/toolchain/sites/node_modules/.bin/wrangler versions upload --dry-run --config wrangler.jsonc
+
+      - name: Upload the static deployment artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: pp2026-publication
-          path: dist/
+          path: dist
+          if-no-files-found: error
+          include-hidden-files: true
+
+  provenance:
+    name: Sign the site build
+    needs: [publication]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+    # The repository owner approved recording its identity in public Rekor.
+    with:
+      watch-jobs: Build and validate
+      artifacts-filter: pp2026-publication
+      build-from-source: false
+      version: v0.1.2
+
+  deploy:
+    name: Deploy the verified build
+    needs: [publication, provenance]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the site deployment configuration
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Read pinned toolchain revisions
+        id: versions
+        run: |
+          . ./tools/versions.env
+          printf 'sites_rev=%s\nmark_rev=%s\n' "$SITES_REV" "$MARK_REV" >> "$GITHUB_OUTPUT"
+
+      - name: Check out soraneSites deployment tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: sorane-dev/sites
+          ref: ${{ steps.versions.outputs.sites_rev }}
+          path: .work/toolchain/sites
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "26.15.0"
+
+      - name: Install the pinned deployment tools
+        run: npm ci --prefix .work/toolchain/sites
+
+      - name: Download the static deployment artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pp2026-publication
+          path: dist
+
+      - name: Download signed provenance
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: slsa-attestations
+          path: ${{ runner.temp }}/slsa-attestations
+
+      - name: Verify the signed SLSA Build Level 3 provenance
+        uses: slsa-framework/actions/verify/build@319b4deaa17afa912337a6f797b78fbe611eaf0a # v0.2.3
+        with:
+          version: v0.1.2
+          attestation: ${{ runner.temp }}/slsa-attestations/provenance.intoto.json
+          artifacts: dist/build-evidence/site-manifest.json
+          expected-source: github.com/sorane-dev/pp2026
+          expected-branch: main
+          trusted-builders: https://github.com/sorane-dev/pp2026/.github/workflows/build.yml@refs/heads/main
+          signer: sigstore::https://token.actions.githubusercontent.com::https://github.com/slsa-framework/actions/.github/workflows/attest_actions.yml@319b4deaa17afa912337a6f797b78fbe611eaf0a
+          level: "3"
+
+      - name: Check the signed commit and every file selected for deployment
+        run: |
+          attestation="$RUNNER_TEMP/slsa-attestations/provenance.intoto.json"
+          jq -er '.dsseEnvelope.payload | @base64d' "$attestation" |
+            jq -e --arg commit "$GITHUB_SHA" '.predicate.buildDefinition.resolvedDependencies[0].digest.gitCommit == $commit'
+          node .work/toolchain/sites/scripts/site-build-evidence.mjs verify \
+            --dist dist --source "github.com/sorane-dev/sites@${{ steps.versions.outputs.sites_rev }}" \
+            --source "github.com/sorane-dev/mark@${{ steps.versions.outputs.mark_rev }}"
+          cp "$attestation" dist/build-evidence/site-provenance.intoto.jsonl
+
+      - name: Deploy to pp2026.sorane.dev
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Set CLOUDFLARE_API_TOKEN repository secret for sorane-pp2026}"
+          if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            unset CLOUDFLARE_ACCOUNT_ID
+          fi
+          wrangler=".work/toolchain/sites/node_modules/.bin/wrangler"
+          output="$(mktemp)"
+          WRANGLER_OUTPUT_FILE_PATH="$output" "$wrangler" versions upload --config wrangler.jsonc \
+            --tag "$GITHUB_SHA" --message "GitHub Actions run $GITHUB_RUN_ID"
+          version="$(jq -er 'select(.type == "version-upload") | .version_id' "$output")"
+          "$wrangler" versions deploy --config wrangler.jsonc --yes "$version@100%"
+          "$wrangler" deployments status --config wrangler.jsonc --json |
+            jq -e --arg version "$version" '.versions == [{version_id: $version, percentage: 100}]'
+
+      - name: Check the public site
+        run: |
+          curl --fail --silent --show-error --retry 5 --max-time 20 https://pp2026.sorane.dev/ > /dev/null
+          check_asset() {
+            local path="$1"
+            for attempt in {1..6}; do
+              if curl --fail --silent --show-error --max-time 15 "https://pp2026.sorane.dev/$path" |
+                cmp -s - "dist/$path"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 6 ]; then sleep 3; fi
+            done
+            echo "Public asset does not match the build: $path" >&2
+            return 1
+          }
+          for path in media/data/policies.json media/data/plan.json media/data/registry.json; do
+            check_asset "$path"
+          done
+          for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do
+            check_asset "build-evidence/$file"
+          done

@@ -1,0 +1,10 @@
+[
+  {
+    "host": "pp2026.sorane.dev",
+    "measuredAt": "2026-12-25T12:53:05+09:00",
+    "client": "OpenSSL 3.0.13",
+    "group": "X25519",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "signature": "ecdsa_secp256r1_sha256"
+  }
+]

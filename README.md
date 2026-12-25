@@ -39,7 +39,9 @@ soraneDocsのリンクはプレビュー表示（`md=visual`）とメニュー�
 
 ## 公開
 
-検証済みの `dist/` を Cloudflare Workers Static Assets に配置します。
+`main` ブランチへのプッシュ（および手動 `workflow_dispatch`）で [`.github/workflows/build.yml`](.github/workflows/build.yml) が検証済み `dist/` のビルド・SBOM/CBOM/マニフェスト生成・SLSA Build Level 3 署名と検証・Cloudflare Workers Static Assets（`pp2026.sorane.dev`）へのデプロイ・公開アセット照合を実行します（リポジトリシークレット `CLOUDFLARE_API_TOKEN`、必要に応じ変数 `CLOUDFLARE_ACCOUNT_ID` を使用）。
+
+ローカルから手動配置する場合:
 
 ```sh
 .work/toolchain/sites/node_modules/.bin/wrangler deploy --dry-run

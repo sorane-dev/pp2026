@@ -2,7 +2,7 @@
   "name": "pp2026",
   "private": true,
   "dependencies": {
-    "@fontsource-variable/noto-sans-jp": "5.3.2",
-    "@fontsource-variable/noto-sans-mono": "5.3.1"
+    "@fontsource-variable/noto-sans-jp": "6.0.0",
+    "@fontsource-variable/noto-sans-mono": "6.0.1"
   }
 }

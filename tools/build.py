@@ -23,6 +23,7 @@ MEDIA = ROOT / "media"
 MARK = os.environ.get("SORANE_MARKUP_BIN", str(WORK / "toolchain/mark/target/release/sorane-render"))
 SOURCE_LABEL = f"デジタル庁「{TITLE}」"
 HOME_HEADING = "DXも活用しつつ、AIの利活用を一体的に推進するAX"
+EDITION = "2026-07-21"
 DECISION_DATE = "2026年7月21日閣議決定"
 MCP_PARAGRAPH = "○AI エージェントがセキュリティの確保を前提としつつ"
 ATTRIBUTION = f"出典 [{SOURCE_LABEL}]({OFFICIAL})。"
@@ -248,33 +249,22 @@ def write_office_markdown(plan, policies, registry, structure, schedule):
         (MEDIA / "downloads" / f"pp2026.{ext}").unlink(missing_ok=True)
 
 
-def publication_routing():
-    dist = ROOT / "dist"
-    shutil.copyfile(ROOT / "static/favicon.ico", dist / "favicon.ico")
-    # Serve the home page at / while keeping the cited .html paths stable.
-    redirects = dist / "_redirects"
-    other_rules = redirects.read_text() if redirects.exists() else ""
-    redirects.write_text("/ /index.html 200\n" + other_rules)
-
+def rewrite_published_html(dist):
     plan = dist / "plan.html"
     plan.write_text(plan.read_text().replace(
         "</head>", '<script type="module" src="media/plan-reader.mjs"></script>\n</head>', 1))
 
-    path = dist / "_headers"
-    headers = path.read_text()
-    # Sites emits these assets at stable URLs. Browsers should revalidate them
-    # as new editions of the site are uploaded.
-    headers = headers.replace("public, max-age=31536000, immutable", "public, max-age=0, must-revalidate")
     scripts = set()
     for page in dist.glob("*.html"):
         html = style_html(page.read_text())
-        html, meta_count = html.replace(
+        meta_count = html.count('<meta charset="utf-8">\n')
+        if meta_count != 1:
+            raise ValueError(f"Expected one <meta charset> in {page.name}")
+        html = html.replace(
             '<meta charset="utf-8">\n',
             f'<meta charset="utf-8">\n<meta http-equiv="origin-trial" content="{WEBMCP_ORIGIN_TRIAL_TOKEN}">\n',
             1,
-        ), html.count('<meta charset="utf-8">\n')
-        if meta_count != 1:
-            raise ValueError(f"Expected one <meta charset> in {page.name}")
+        )
         html = html.replace(
             "</head>", '<script type="module" src="media/policy-tools.mjs"></script>\n</head>', 1)
         html = re.sub(
@@ -309,6 +299,15 @@ def publication_routing():
         for script in re.findall(r'<script type="module">(if\("serviceWorker".*?)</script>', html, re.S):
             digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
             scripts.add(f"'sha256-{digest}'")
+    return scripts
+
+
+def patch_security_headers(dist, scripts):
+    path = dist / "_headers"
+    headers = path.read_text()
+    # Sites emits these assets at stable URLs. Browsers should revalidate them
+    # as new editions of the site are uploaded.
+    headers = headers.replace("public, max-age=31536000, immutable", "public, max-age=0, must-revalidate")
     if scripts:
         hashes = " ".join(sorted(scripts))
         headers = re.sub(r"script-src ([^;]+);", rf"script-src \1 {hashes};", headers)
@@ -325,6 +324,17 @@ def publication_routing():
                     "  Access-Control-Allow-Origin: https://docs.sorane.dev\n"
                     "  Content-Type: text/plain; charset=utf-8\n")
     path.write_text(headers)
+
+
+def publication_routing():
+    dist = ROOT / "dist"
+    shutil.copyfile(ROOT / "static/favicon.ico", dist / "favicon.ico")
+    # Serve the home page at / while keeping the cited .html paths stable.
+    redirects = dist / "_redirects"
+    other_rules = redirects.read_text() if redirects.exists() else ""
+    redirects.write_text("/ /index.html 200\n" + other_rules)
+    scripts = rewrite_published_html(dist)
+    patch_security_headers(dist, scripts)
 
 
 def schedule_actions(policy):
@@ -411,7 +421,7 @@ def main():
     plan = write_plan_reader(index, policies)
     registry, participants = write_registry(index)
     data = MEDIA / "data"
-    dump_json(data / "policies.json", {"schema_version": 1, "edition": "2026-07-21",
+    dump_json(data / "policies.json", {"schema_version": 1, "edition": EDITION,
                                      "source": source_for("policies"),
                                      "pillars": [{"id": i, "title": title}
                                                  for i, title in enumerate(PILLARS, 1)],
@@ -423,9 +433,9 @@ def main():
     } for i, heading in enumerate(headings)]
     for section in sections:
         section["policy_ids"] = list(dict.fromkeys(re.findall(r"\(policy-([1-8]-\d+)\.md\)", section["markdown"])))
-    dump_json(data / "plan.json", {"schema_version": 1, "edition": "2026-07-21", "source": source_for("plan"),
+    dump_json(data / "plan.json", {"schema_version": 1, "edition": EDITION, "source": source_for("plan"),
                                   "opening_markdown": plan[:headings[0].start()].strip(), "sections": sections})
-    dump_json(data / "registry.json", {"schema_version": 1, "edition": "2026-07-21",
+    dump_json(data / "registry.json", {"schema_version": 1, "edition": EDITION,
                                       "source": source_for("registry"), "sections": registry,
                                       "address_pilot": {"selection_date": "2026-03-30", "participants": participants}})
     structure_fence = (MANUSCRIPT / "diagrams/plan-structure.md").read_text()
@@ -434,7 +444,7 @@ def main():
     schedule = render_visual(schedule_diagram(actions))
     write_office_markdown(plan, policies, registry, plan_mermaid(groups), schedule_mermaid(actions))
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
-    command = ["node", cli] if cli.endswith(".ts") else [cli]
+    command = ["node", "--conditions=sorane-source", cli] if cli.endswith(".ts") else [cli]
     subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
     publication_routing()
     publish_reader_diagrams(ROOT / "dist", schedule)

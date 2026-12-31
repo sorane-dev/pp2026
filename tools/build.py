@@ -302,12 +302,99 @@ def rewrite_published_html(dist):
     return scripts
 
 
+def emit_security_txt(dist):
+    path = dist / ".well-known" / "security.txt"
+    if path.exists():
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join([
+        "Contact: mailto:security@sorane.dev",
+        "Contact: https://github.com/sorane-dev/pp2026/security/advisories/new",
+        "Preferred-Languages: ja, en",
+        "Canonical: https://pp2026.sorane.dev/.well-known/security.txt",
+        "Policy: https://sorane.dev/security.html",
+        "Expires: 2027-06-30T00:00:00Z",
+        "",
+    ]))
+
+
+def inject_local_sri(dist):
+    dist_resolved = dist.resolve()
+
+    def get_attr(attrs, name):
+        m = re.search(rf"""(?:^|\s){name}\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""", attrs, re.I)
+        if not m:
+            return None
+        return m.group(1) if m.group(1) is not None else (m.group(2) if m.group(2) is not None else m.group(3))
+
+    def has_attr(attrs, name):
+        return bool(re.search(rf"(?:^|\s){name}(?:\s*=|\s|$)", attrs, re.I))
+
+    def compute_sri(page_path, raw_url):
+        cleaned = raw_url.strip()
+        if not cleaned or re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", cleaned, re.I):
+            return None
+        rel = cleaned.split("#", 1)[0].split("?", 1)[0]
+        if not rel or "\\" in rel:
+            return None
+        target = (dist_resolved / rel.lstrip("/")) if rel.startswith("/") else (page_path.parent / rel)
+        try:
+            resolved = target.resolve(strict=True)
+            resolved.relative_to(dist_resolved)
+        except (FileNotFoundError, ValueError):
+            return None
+        if not resolved.is_file():
+            return None
+        digest = base64.b64encode(hashlib.sha384(resolved.read_bytes()).digest()).decode("ascii")
+        return f"sha384-{digest}"
+
+    for page in dist.rglob("*.html"):
+        original = page.read_text()
+        def repl_link(match):
+            attrs, close = match.group(1), match.group(2)
+            if has_attr(attrs, "integrity"):
+                return match.group(0)
+            rel_tokens = (get_attr(attrs, "rel") or "").lower().split()
+            if "stylesheet" not in rel_tokens and "modulepreload" not in rel_tokens:
+                return match.group(0)
+            href = get_attr(attrs, "href")
+            sri = compute_sri(page, href or "")
+            if not sri:
+                return match.group(0)
+            extra = f' integrity="{sri}"' if has_attr(attrs, "crossorigin") else f' integrity="{sri}" crossorigin="anonymous"'
+            return f"<link{attrs}{extra}{close}>"
+
+        def repl_script(match):
+            attrs = match.group(1)
+            if has_attr(attrs, "integrity"):
+                return match.group(0)
+            src = get_attr(attrs, "src")
+            sri = compute_sri(page, src or "")
+            if not sri:
+                return match.group(0)
+            extra = f' integrity="{sri}"' if has_attr(attrs, "crossorigin") else f' integrity="{sri}" crossorigin="anonymous"'
+            return f"<script{attrs}{extra}>"
+
+        updated = re.sub(r"<link\b([^>]*?)(\s*/?)>", repl_link, original, flags=re.I)
+        updated = re.sub(r"<script\b([^>]*)>", repl_script, updated, flags=re.I)
+        if updated != original:
+            page.write_text(updated)
+
+
 def patch_security_headers(dist, scripts):
     path = dist / "_headers"
     headers = path.read_text()
     # Sites emits these assets at stable URLs. Browsers should revalidate them
     # as new editions of the site are uploaded.
     headers = headers.replace("public, max-age=31536000, immutable", "public, max-age=0, must-revalidate")
+    if not re.search(r"^  Strict-Transport-Security:.*preload", headers, re.M):
+        headers = re.sub(
+            r"^  Strict-Transport-Security: max-age=\d+; includeSubDomains$",
+            "  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
+            headers,
+            count=1,
+            flags=re.M,
+        )
     if scripts:
         hashes = " ".join(sorted(scripts))
         headers = re.sub(r"script-src ([^;]+);", rf"script-src \1 {hashes};", headers)
@@ -319,6 +406,12 @@ def patch_security_headers(dist, scripts):
     )
     if ot_count != 1:
         raise ValueError("Expected one X-Frame-Options header in _headers")
+    if "/.well-known/security.txt" not in headers:
+        headers += (
+            "\n/.well-known/security.txt\n"
+            "  Content-Type: text/plain; charset=utf-8\n"
+            "  Cache-Control: public, max-age=3600\n"
+        )
     for edition in ("document", "slides"):
         headers += (f"\n/media/office/pp2026-{edition}.md\n"
                     "  Access-Control-Allow-Origin: https://docs.sorane.dev\n"
@@ -334,6 +427,8 @@ def publication_routing():
     other_rules = redirects.read_text() if redirects.exists() else ""
     redirects.write_text("/ /index.html 200\n/slides /slides/index.html 200\n" + other_rules)
     scripts = rewrite_published_html(dist)
+    emit_security_txt(dist)
+    inject_local_sri(dist)
     patch_security_headers(dist, scripts)
 
 

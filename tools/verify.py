@@ -161,6 +161,9 @@ def main():
                 viewer_queries[target] = params
     headers = (DIST / "_headers").read_text()
     assert f"  Origin-Trial: {WEBMCP_ORIGIN_TRIAL_TOKEN}\n" in headers
+    assert "Strict-Transport-Security: max-age=63072000; includeSubDomains; preload" in headers
+    assert "cloudflareinsights" not in headers
+    assert (DIST / ".well-known/security.txt").is_file()
     for edition in ("document", "slides"):
         asset = f"media/office/pp2026-{edition}.md"
         target = f"https://pp2026.sorane.dev/{asset}"

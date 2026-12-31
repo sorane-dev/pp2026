@@ -122,7 +122,8 @@ def main():
     for name in html_pages:
         page_html = (DIST / name).read_text()
         assert origin_trial_meta in page_html, name
-        assert page_html.index(origin_trial_meta) < page_html.index('<script type="module" src="./assets/search.mjs"'), name
+        search_src = '<script type="module" src="/assets/search.mjs"' if name == "404.html" else '<script type="module" src="./assets/search.mjs"'
+        assert page_html.index(origin_trial_meta) < page_html.index(search_src), name
         assert 'class="dads-heading' in page_html, name
         assert 'class="dads-button' in page_html, name
         assert (f'<footer class="site-footer"><p><a href="{OFFICIAL}">'
@@ -130,8 +131,29 @@ def main():
     assert (DIST / "media/dads/LICENSE").is_file()
     assert (DIST / "media/dads/fonts/noto-sans-jp/index.css").is_file()
     office = DIST / "media/office"
+    slides_page_path = DIST / "slides/index.html"
+    assert slides_page_path.is_file()
+    slides_page_html = slides_page_path.read_text()
+    slides_lower = slides_page_html.lower()
+    assert "<style" not in slides_lower
+    assert " style=" not in slides_lower
+    assert " onclick=" not in slides_lower
+    for part in slides_lower.split("<script")[1:]:
+        attrs = part[:part.index(">")]
+        assert "src=" in attrs, f"inline script forbidden in slides/index.html: {attrs}"
+    assert slides_page_html.count('<section class="slide ') == 10
+    assert slides_page_html.count("data:image/svg+xml;base64,") == 2
+    assert 'href="../assets/slides-viewer/slides.css"' in slides_page_html
+    assert 'src="../assets/slides-viewer/slides.js"' in slides_page_html
+    assert 'href="../media/dads/fonts/noto-sans-jp/index.css"' in slides_page_html
+    assert 'href="../index.html"' in slides_page_html
+    assert 'href="../plan.html"' in slides_page_html
+    assert (DIST / "assets/slides-viewer/slides.css").is_file()
+    assert (DIST / "assets/slides-viewer/slides.js").is_file()
+    assert "slides/index.html" in html_pages["index.html"].resources
+    slides_parsed = PublicHtml("slides/index.html")
     viewer_queries = {}
-    for link in html_pages["index.html"].resources:
+    for link in [*html_pages["index.html"].resources, *slides_parsed.resources]:
         url = urlsplit(link)
         if (url.scheme, url.netloc, url.path) == ("https", "docs.sorane.dev", "/editor"):
             params = parse_qs(url.query)

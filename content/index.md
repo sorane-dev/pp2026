@@ -5,7 +5,7 @@ description: 2026年7月21日閣議決定のデジタル重点計画。本文、
 ---
 誰もが自分のニーズに合ったサービスを選べる社会を目指し、行政、暮らし、経済のデジタル化とAIの活用を進める計画です。
 
-[概要を開く](https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-slides.md&md=visual&brand=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E5%BA%81&brandUrl=https%3A%2F%2Fpp2026.sorane.dev%2F) [本文を開く](https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-document.md&md=visual&brand=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E5%BA%81&brandUrl=https%3A%2F%2Fpp2026.sorane.dev%2F)
+[概要を開く](slides/index.html) [本文を開く](https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-document.md&md=visual&brand=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E5%BA%81&brandUrl=https%3A%2F%2Fpp2026.sorane.dev%2F)
 
 ## 参考資料
 

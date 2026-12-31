@@ -171,6 +171,15 @@ jobs:
 
       - name: Check the public site
         run: |
+          headers="$(curl --fail --silent --show-error --retry 5 --max-time 20 -I https://pp2026.sorane.dev/ | tr -d '\r')"
+          csp="$(printf '%s\n' "$headers" | awk 'BEGIN{IGNORECASE=1} /^content-security-policy:/{sub(/^[^:]*:[[:space:]]*/, ""); print; exit}')"
+          if [ -z "$csp" ] || printf '%s' "$csp" | grep -Eiq "'unsafe-inline'|'unsafe-eval'"; then
+            echo "Strict-CSP check failed on https://pp2026.sorane.dev/: $csp" >&2
+            exit 1
+          fi
+          printf '%s\n' "$headers" | grep -Eiq '^x-content-type-options:[[:space:]]*nosniff$'
+          printf '%s\n' "$headers" | grep -Eiq '^x-frame-options:[[:space:]]*DENY$'
+          printf '%s\n' "$headers" | grep -Eiq '^strict-transport-security:'
           curl --fail --silent --show-error --retry 5 --max-time 20 https://pp2026.sorane.dev/ > /dev/null
           check_asset() {
             local path="$1"
@@ -190,3 +199,7 @@ jobs:
           for file in site-manifest.json site-provenance.intoto.jsonl sbom.json build-sbom.json cbom.json; do
             check_asset "build-evidence/$file"
           done
+
+  security-triad:
+    uses: sorane-dev/sorane/.github/workflows/reusable-security-triad.yml@e22c6a30dc8d033019f79d2e0da8242a26c468f4
+

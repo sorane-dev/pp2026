@@ -332,7 +332,7 @@ def publication_routing():
     # Serve the home page at / while keeping the cited .html paths stable.
     redirects = dist / "_redirects"
     other_rules = redirects.read_text() if redirects.exists() else ""
-    redirects.write_text("/ /index.html 200\n" + other_rules)
+    redirects.write_text("/ /index.html 200\n/slides /slides/index.html 200\n" + other_rules)
     scripts = rewrite_published_html(dist)
     patch_security_headers(dist, scripts)
 
@@ -445,7 +445,8 @@ def main():
     write_office_markdown(plan, policies, registry, plan_mermaid(groups), schedule_mermaid(actions))
     cli = os.environ.get("SORANE_SITES_CLI", str(WORK / "toolchain/sites/packages/cli/src/main.ts"))
     command = ["node", "--conditions=sorane-source", cli] if cli.endswith(".ts") else [cli]
-    subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True)
+    subprocess.run([*command, "build", "--cwd", str(ROOT)], cwd=ROOT, check=True,
+                   env={**os.environ, "SORANE_MARKUP_BIN": MARK})
     publication_routing()
     publish_reader_diagrams(ROOT / "dist", schedule)
 

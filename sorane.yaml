@@ -15,6 +15,22 @@ build:
   outputs:
     llms_txt: true
     catalog: true
+  viewer:
+    slides:
+      extra_stylesheets:
+        - media/dads/fonts/noto-sans-jp/index.css
+        - media/dads/fonts/noto-sans-mono/index.css
+      decks:
+        - source: manuscript/overview.md
+          out_path: slides/index.html
+          title: 2026年 デジタル重点計画（概要スライド）
+          brand: デジタル庁
+          home_href: ../index.html
+          home_label: トップ
+          doc_href: ../plan.html
+          doc_label: 本文を読む
+          edit_href: "https://docs.sorane.dev/editor?open=https%3A%2F%2Fpp2026.sorane.dev%2Fmedia%2Foffice%2Fpp2026-slides.md&md=visual&brand=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E5%BA%81&brandUrl=https%3A%2F%2Fpp2026.sorane.dev%2F"
+          edit_label: soraneDocsで編集
 search:
   ai_answer: true
   webmcp:

@@ -122,7 +122,8 @@ def main():
     for name in html_pages:
         page_html = (DIST / name).read_text()
         assert origin_trial_meta in page_html, name
-        assert page_html.index(origin_trial_meta) < page_html.index('<script type="module" src="./assets/search.mjs"'), name
+        search_src = '<script type="module" src="/assets/search.mjs"' if name == "404.html" else '<script type="module" src="./assets/search.mjs"'
+        assert page_html.index(origin_trial_meta) < page_html.index(search_src), name
         assert 'class="dads-heading' in page_html, name
         assert 'class="dads-button' in page_html, name
         assert (f'<footer class="site-footer"><p><a href="{OFFICIAL}">'

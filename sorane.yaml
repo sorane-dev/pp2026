@@ -15,6 +15,15 @@ build:
   outputs:
     llms_txt: true
     catalog: true
+  security:
+    csp_profile: strict
+    link_scheme_check: error
+    security_txt:
+      contact:
+        - mailto:security@sorane.dev
+        - https://github.com/sorane-dev/pp2026/security/advisories/new
+      preferred_languages: [ja, en]
+      policy: https://sorane.dev/security.html
   viewer:
     slides:
       extra_stylesheets:

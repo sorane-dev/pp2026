@@ -14,9 +14,10 @@ DIST = ROOT / "dist"
 class PublicHtml(HTMLParser):
     def __init__(self, name):
         super().__init__()
+        self.html = (DIST / name).read_text()
         self.ids = set()
         self.resources = []
-        self.feed((DIST / name).read_text())
+        self.feed(self.html)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -36,7 +37,7 @@ def main():
     manifest = json.loads((DIST / "assets/webmcp-content.json").read_text())
     pages = {page["url"]: page for page in manifest["pages"]}
     html_pages = {path.name: PublicHtml(path.name) for path in DIST.glob("*.html")}
-    home = (DIST / "index.html").read_text()
+    home = html_pages["index.html"].html
     assert manifest["features"]["find_passages"]
     assert f"<title>{TITLE}</title>" in home
     assert f'<meta property="og:title" content="{TITLE}">' in home
@@ -47,11 +48,12 @@ def main():
     assert '<link rel="icon" href="./media/favicon.svg" type="image/svg+xml">' in home
     assert (DIST / "media/favicon.svg").is_file()
     assert (DIST / "favicon.ico").is_file()
+    sw_js = (DIST / "sw.js").read_text()
     assert (DIST / "assets/webmcp.css").is_file()
-    assert "assets/webmcp.css" in (DIST / "sw.js").read_text()
+    assert "assets/webmcp.css" in sw_js
     assert (DIST / "assets/ai-answer.mjs").is_file()
-    assert "assets/ai-answer.mjs" in (DIST / "sw.js").read_text()
-    search_page = (DIST / "search.html").read_text()
+    assert "assets/ai-answer.mjs" in sw_js
+    search_page = html_pages["search.html"].html
     assert 'data-ai-answer="true"' in search_page
     assert "data-search-ai" in search_page
     assert re.search(
@@ -76,10 +78,11 @@ def main():
         "https://www.digital.go.jp/policies/priority-policy-program-past",
     }
     assert expected_resources <= set(html_pages["index.html"].resources)
-    assert 'src="media/policy-explorer.mjs"' in (DIST / "data.html").read_text()
+    assert 'src="media/policy-explorer.mjs"' in html_pages["data.html"].html
     assert (DIST / "media/policy-explorer.mjs").is_file()
+    assert (DIST / "media/policy-data.mjs").is_file()
     assert not any(re.fullmatch(r"(plan|policies|registry)-\d{3}\.html", page) for page in html_pages)
-    assert "原典を確認" not in (DIST / "plan.html").read_text()
+    assert "原典を確認" not in html_pages["plan.html"].html
     assert all("#page=" not in source["resource"] for page in pages.values() for source in page.get("sources", []))
     for row in source_rows:
         item = policies[row["id"]]
@@ -119,8 +122,8 @@ def main():
             if url.fragment and path in html_pages:
                 assert unquote(url.fragment) in html_pages[path].ids, (source, link)
     origin_trial_meta = f'<meta http-equiv="origin-trial" content="{WEBMCP_ORIGIN_TRIAL_TOKEN}">'
-    for name in html_pages:
-        page_html = (DIST / name).read_text()
+    for name, page_obj in html_pages.items():
+        page_html = page_obj.html
         assert origin_trial_meta in page_html, name
         search_src = '<script type="module" src="/assets/search.mjs"' if name == "404.html" else '<script type="module" src="./assets/search.mjs"'
         assert page_html.index(origin_trial_meta) < page_html.index(search_src), name
@@ -133,7 +136,8 @@ def main():
     office = DIST / "media/office"
     slides_page_path = DIST / "slides/index.html"
     assert slides_page_path.is_file()
-    slides_page_html = slides_page_path.read_text()
+    slides_parsed = PublicHtml("slides/index.html")
+    slides_page_html = slides_parsed.html
     slides_lower = slides_page_html.lower()
     assert "<style" not in slides_lower
     assert " style=" not in slides_lower
@@ -151,7 +155,6 @@ def main():
     assert (DIST / "assets/slides-viewer/slides.css").is_file()
     assert (DIST / "assets/slides-viewer/slides.js").is_file()
     assert "slides/index.html" in html_pages["index.html"].resources
-    slides_parsed = PublicHtml("slides/index.html")
     viewer_queries = {}
     for link in [*html_pages["index.html"].resources, *slides_parsed.resources]:
         url = urlsplit(link)

@@ -1,9 +1,9 @@
+import { loadPolicyData, matchesQuery, parseQuery } from "./policy-data.mjs";
+
 const heading = document.getElementById("施策を絞り込む");
 const pageSize = 15;
 const japanese = new Intl.Collator("ja");
 const number = new Intl.NumberFormat("ja");
-const periodKey = ({calendar, year}) => `${calendar}:${year}`;
-const normalize = text => text.normalize("NFKC").toLowerCase();
 
 function periodLabel(key) {
   const [calendar, year] = key.split(":");
@@ -53,15 +53,8 @@ async function showExplorer() {
   status.textContent = "施策を読み込んでいます。";
   (heading.nextElementSibling?.matches("p") ? heading.nextElementSibling : heading).after(status);
   try {
-    const response = await fetch(new URL("data/policies.json", import.meta.url));
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const {edition, pillars, policies} = await response.json();
-    const corpus = policies.map(item => ({
-      item,
-      text: normalize([item.id, item.title, ...item.overview, ...item.goals.map(goal => goal.text)].join(" ")),
-      periods: new Set(item.goals.flatMap(goal => goal.time_expressions.map(periodKey))),
-    }));
-    status.replaceWith(buildExplorer(edition, pillars, corpus));
+    const { edition, pillars, records } = await loadPolicyData();
+    status.replaceWith(buildExplorer(edition, pillars, records));
   } catch (error) {
     status.textContent = "施策を読み込めませんでした。ページを再読み込みするか、重点政策一覧をご覧ください。";
     console.error("Could not open the policy explorer", error);
@@ -183,10 +176,10 @@ function buildExplorer(edition, pillars, corpus) {
   }
 
   function applyFilters({updateUrl = true} = {}) {
-    const words = normalize(q.value.trim()).split(/\s+/).filter(Boolean);
-    const base = corpus.filter(({item, text}) =>
-      (!agency.value || item.lead_agencies.includes(agency.value)) &&
-      words.every(word => text.includes(word)));
+    const parsedQuery = parseQuery(q.value);
+    const base = corpus.filter(record =>
+      (!agency.value || record.item.lead_agencies.includes(agency.value)) &&
+      matchesQuery(record, parsedQuery));
     const matchesPeriod = record => !period.value || record.periods.has(period.value);
     const matchesPillar = ({item}) => !pillar.value || String(item.pillar) === pillar.value;
     matching = base.filter(record => matchesPillar(record) && matchesPeriod(record));

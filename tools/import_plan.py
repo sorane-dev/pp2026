@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Import the pinned Cabinet decision PDFs into editable soraneMark."""
 import hashlib
-import json
 import re
+import shutil
 import subprocess
 import unicodedata
-from pathlib import Path
-from urllib.request import urlretrieve
+from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+from structured import ROOT, document, dump_json, escape
+
 BASE = "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/"
 OFFICIAL = "https://www.digital.go.jp/policies/priority-policy-program"
 SOURCES = [
@@ -60,8 +60,12 @@ FIGURE_TEXT = {
 }
 
 
-def escape(text):
-    return re.sub(r"([\\`*_[\]<>|])", r"\\\1", text)
+def download(url, path):
+    req = Request(url, headers={"User-Agent": "sorane-pp2026-importer/1.0"})
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with urlopen(req, timeout=30) as response, tmp.open("wb") as out:
+        shutil.copyfileobj(response, out)
+    tmp.replace(path)
 
 
 def join_lines(lines):
@@ -186,7 +190,7 @@ def main():
         url = BASE + relative
         path = cache / f"{kind}.pdf"
         if not path.exists():
-            urlretrieve(url, path)
+            download(url, path)
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Digest mismatch for {path}; verify the official edition before importing")
         pages = source_pages(path, kind == "policies")
@@ -230,11 +234,9 @@ def main():
                 body = "### 8-6 政府情報システムの一元的なプロジェクト監理の実施等（続き）\n\n" + body
                 headings = ["8-6 政府情報システムの一元的なプロジェクト監理の実施等（続き）"]
 
-            metadata = {
-                "type": "reference", "title": title, "lang": "ja", "doc_part": label,
-                "source_page": number, "fiscal_year": "R8",
-                "sources": [{"title": f"デジタル庁「{label}」 PDF {number}ページ",
-                             "resource": f"{url}#page={number}"}],
+            source_meta = {
+                "title": f"デジタル庁「{label}」 PDF {number}ページ",
+                "resource": f"{url}#page={number}",
             }
             nav = ["[資料の目次](" + kind + ".md)"]
             if number > 1:
@@ -242,14 +244,18 @@ def main():
             if number < count:
                 nav.append(f"[次ページ]({kind}-{number+1:03}.md)")
             focus = headings[:3] or [label]
-            front = "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in metadata.items())
-            source = f"---\n{front}\n---\n\n"
-            source += f":::only[web]\n{'　|　'.join(nav)}\n:::\n\n"
-            source += f":::only[web,doc]\n出典 {link}。Sorane が原典を抽出・整形。\n:::\n\n"
-            # Every slide has this source page's full reading text in its notes.
-            source += ":::slide-only\n" + "\n".join("- " + escape(item) for item in focus[:3]) + f"\n\n{link}\n:::\n\n"
             selector = ":::only[web,doc]" if toc else ":::exclude[slides]"
-            source += selector + "\n" + body.strip() + "\n:::\n"
+            page_body = "\n\n".join([
+                f":::only[web]\n{'　|　'.join(nav)}\n:::",
+                f":::only[web,doc]\n出典 {link}。Sorane が原典を抽出・整形。\n:::",
+                # Every slide has this source page's full reading text in its notes.
+                ":::slide-only\n" + "\n".join("- " + escape(item) for item in focus[:3]) + f"\n\n{link}\n:::",
+                selector + "\n" + body.strip() + "\n:::",
+            ])
+            source = document(
+                title, page_body, source_meta,
+                doc_part=label, source_page=number, fiscal_year="R8",
+            )
             write(ROOT / "manuscript" / "pages" / f"{slug}.md", source)
             index.append({"file": slug, "kind": kind, "page": number, "title": title, "headings": headings,
                           "policies": [id_ for id_, _ in entries], "reference": f"{url}#page={number}", "toc": toc})
@@ -257,7 +263,7 @@ def main():
     expected = {f"{group}-{i}" for group, count in enumerate(counts, 1) for i in range(1, count+1)}
     if len(all_policies) != len(expected) or set(all_policies) != expected:
         raise ValueError("Policy IDs are missing or duplicated")
-    write(ROOT / "manuscript" / "index.json", json.dumps(index, indent=2, ensure_ascii=False) + "\n")
+    dump_json(ROOT / "manuscript" / "index.json", index)
     print(f"{len(index)} source pages and {len(all_policies)} policies")
 
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Import the two columns separately before assigning text to policies."""
 import hashlib
-import json
 import re
 import subprocess
 import unicodedata
 
 from import_plan import POLICY, ROOT, SOURCES, join_lines
+from structured import dump_json
 
 ORG_NAMES = """
 内閣官房 内閣法制局 人事院 内閣府 宮内庁 公正取引委員会 警察庁 個人情報保護委員会
@@ -90,7 +90,7 @@ def main():
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError("Unexpected edition of the policy PDF")
     output = ROOT / "manuscript/policies.json"
-    output.write_text(json.dumps(parse(read_columns(path)), ensure_ascii=False, indent=2) + "\n")
+    dump_json(output, parse(read_columns(path)))
 
 
 if __name__ == "__main__":

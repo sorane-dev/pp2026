@@ -8,12 +8,13 @@ import re
 import shutil
 import subprocess
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from html import escape as escape_html, unescape as unescape_html
 from pathlib import Path
 from xml.etree import ElementTree
 
 from dads import copy_fonts, style_html
-from import_plan import OFFICIAL, ROOT, SOURCES, TITLE, escape
+from import_plan import BASE, OFFICIAL, ROOT, SOURCES, TITLE, escape
 from structured import document, dump_json, load_policies, policy_body
 
 WORK = ROOT / ".work"
@@ -21,6 +22,7 @@ MANUSCRIPT = ROOT / "manuscript"
 PAGES = MANUSCRIPT / "pages"
 MEDIA = ROOT / "media"
 MARK = os.environ.get("SORANE_MARKUP_BIN", str(WORK / "toolchain/mark/target/release/sorane-render"))
+MARK_WORKERS = min(8, os.cpu_count() or 4)
 SOURCE_LABEL = f"デジタル庁「{TITLE}」"
 HOME_HEADING = "DXも活用しつつ、AIの利活用を一体的に推進するAX"
 EDITION = "2026-07-21"
@@ -71,9 +73,7 @@ def resolved_body(entry):
 
 def source_for(kind):
     label, name = next(row[1:3] for row in SOURCES if row[0] == kind)
-    return {"title": f"デジタル庁「{label}」", "resource":
-            "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/"
-            "5ecac8cc-50f1-4168-b989-2bcaabffe870/" + name}
+    return {"title": f"デジタル庁「{label}」", "resource": BASE + name}
 
 
 def write_retrievable(stem, title, body, kind):
@@ -85,7 +85,7 @@ def write_retrievable(stem, title, body, kind):
     (WORK / "passages" / (stem + ".chunks.json")).write_text(data)
 
 
-def write_plan_reader(index, policies):
+def write_plan_reader(index, policies, executor):
     chapter_pages = dict(zip([11, 15, 18, 29, 36, 40, 42, 45], "１２３４５６７８"))
     chapters, blocks = [], []
     ids = {item["id"] for item in policies}
@@ -94,9 +94,12 @@ def write_plan_reader(index, policies):
         id_ = unicodedata.normalize("NFKC", match[2] + "-" + match[3])
         return f"- [{match[1]}](policy-{id_}.md)" if id_ in ids else match[0]
 
-    for entry in index:
-        if entry["kind"] != "plan" or entry["page"] < 5:
-            continue
+    legal = next(entry for entry in index if entry["file"] == "plan-002")
+    plan_entries = [entry for entry in index if entry["kind"] == "plan" and entry["page"] >= 5]
+    resolved = list(executor.map(resolved_body, [legal, *plan_entries]))
+    legal_body, *plan_bodies = resolved
+
+    for entry, body in zip(plan_entries, plan_bodies):
         pillar = chapter_pages.get(entry["page"])
 
         def choose_heading(match):
@@ -107,13 +110,12 @@ def write_plan_reader(index, policies):
                 chapters.append((title, heading_slug(heading)))
             return ("### " if major else "#### ") + heading
 
-        text = re.sub(r"(?m)^### (.+)$", choose_heading, resolved_body(entry))
+        text = re.sub(r"(?m)^### (.+)$", choose_heading, body)
         blocks.append(re.sub(r"(?m)^[・][ \t]*(([１-８])[－-]([０-９0-9]+)[ \t]+.+)$", link_policy, text))
     if len(chapters) != 12:
         raise ValueError(f"Expected 12 reading sections, found {len(chapters)}")
     jump_list = "\n".join(f"- [{title}](#{slug})" for title, slug in chapters)
-    legal = next(entry for entry in index if entry["file"] == "plan-002")
-    full_text = "\n\n".join(["### 計画の法的位置付け", resolved_body(legal), *blocks])
+    full_text = "\n\n".join(["### 計画の法的位置付け", legal_body, *blocks])
     write_retrievable("plan", "本文", f"## 章を選ぶ\n\n{jump_list}\n\n{full_text}", "plan")
     return full_text
 
@@ -130,9 +132,9 @@ REGISTRY_PARTS = [
 ]
 
 
-def write_registry(index):
-    pages = {entry["page"]: resolved_body(entry) for entry in index
-             if entry["kind"] == "registry" and not entry["toc"]}
+def write_registry(index, executor):
+    reg_entries = [entry for entry in index if entry["kind"] == "registry" and not entry["toc"]]
+    pages = dict(zip((entry["page"] for entry in reg_entries), executor.map(resolved_body, reg_entries)))
     pages[3], marker, corporation_start = pages[3].partition("### （１）法人ベース・レジストリ")
     if not marker:
         raise ValueError("Missing opening subsection of the corporation registry")
@@ -141,13 +143,14 @@ def write_registry(index):
     if not marker:
         raise ValueError("Missing opening subsection of the other registries")
     pages[20] = marker + other_start + "\n\n" + pages[20]
-    sections, links = [], []
+    sections, links, tasks = [], [], []
     for id_, title, start, stop in REGISTRY_PARTS:
         body = "\n\n".join(pages[number] for number in range(start, stop + 1))
         stem = f"registry-{id_}"
-        write_retrievable(stem, title, body, "registry")
+        tasks.append((stem, title, body, "registry"))
         links.append(f"- [{title}]({stem}.md)")
         sections.append({"id": id_, "title": title, "url": stem + ".html", "markdown": body})
+    list(executor.map(lambda args: write_retrievable(*args), tasks))
     (WORK / "content/registry.md").write_text(document(
         "公的基礎情報データベース整備改善計画", "\n".join(links), source_for("registry")))
     participants = [
@@ -160,15 +163,15 @@ def write_registry(index):
     return sections, participants
 
 
-def write_policies(policies):
+def write_policies(policies, executor):
     parts = []
     for number, label in enumerate(PILLARS, 1):
         rows = [item for item in policies if item["pillar"] == number]
         parts.extend([f"## {label}", "", *(
             f'- [{item["id"]} {escape(item["title"])}](policy-{item["id"]}.md)' for item in rows), ""])
-    for item in policies:
-        id_ = item["id"]
-        write_retrievable(f"policy-{id_}", f'{id_} {item["title"]}', policy_body(item), "policies")
+    tasks = [(f'policy-{item["id"]}', f'{item["id"]} {item["title"]}', policy_body(item), "policies")
+             for item in policies]
+    list(executor.map(lambda args: write_retrievable(*args), tasks))
     intro = ("[施策を絞り込んで見る](data.md) · [施策データ（JSON）](media/data/policies.json)\n\n")
     (WORK / "content/policies.md").write_text(document(
         "重点政策一覧", intro + "\n".join(parts), source_for("policies")))
@@ -320,6 +323,7 @@ def emit_security_txt(dist):
 
 def inject_local_sri(dist):
     dist_resolved = dist.resolve()
+    sri_cache = {}
 
     def get_attr(attrs, name):
         m = re.search(rf"""(?:^|\s){name}\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""", attrs, re.I)
@@ -345,8 +349,12 @@ def inject_local_sri(dist):
             return None
         if not resolved.is_file():
             return None
-        digest = base64.b64encode(hashlib.sha384(resolved.read_bytes()).digest()).decode("ascii")
-        return f"sha384-{digest}"
+        cached = sri_cache.get(resolved)
+        if cached is None:
+            digest = base64.b64encode(hashlib.sha384(resolved.read_bytes()).digest()).decode("ascii")
+            cached = f"sha384-{digest}"
+            sri_cache[resolved] = cached
+        return cached
 
     for page in dist.rglob("*.html"):
         original = page.read_text()
@@ -512,9 +520,10 @@ def main():
     copy_fonts(MEDIA)
     index = json.loads((MANUSCRIPT / "index.json").read_text())
     policies = load_policies()
-    write_policies(policies)
-    plan = write_plan_reader(index, policies)
-    registry, participants = write_registry(index)
+    with ThreadPoolExecutor(max_workers=MARK_WORKERS) as executor:
+        write_policies(policies, executor)
+        plan = write_plan_reader(index, policies, executor)
+        registry, participants = write_registry(index, executor)
     data = MEDIA / "data"
     dump_json(data / "policies.json", {"schema_version": 1, "edition": EDITION,
                                      "source": source_for("policies"),

@@ -1,27 +1,12 @@
 import { registerTool } from "../assets/webmcp.mjs";
-
-let dataset;
-function loadPolicies() {
-  dataset ??= fetch(new URL("./data/policies.json", import.meta.url))
-    .then(response => {
-      if (!response.ok) throw new Error("施策データを取得できませんでした");
-      return response.json();
-    })
-    .catch(error => {
-      dataset = undefined;
-      throw error;
-    });
-  return dataset;
-}
-
-function normalize(text) {
-  return String(text ?? "").normalize("NFKC").toLowerCase()
-    .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
-}
-
-function compact(text) {
-  return normalize(text).replace(/[\s・･‐‑–—()（）「」『』【】\[\].,、。:：;；/／]+/g, "");
-}
+import {
+  compact,
+  loadPolicyData,
+  matchesAgencyTerm,
+  matchesQuery,
+  normalize,
+  parseQuery,
+} from "./policy-data.mjs";
 
 const annotations = { readOnlyHint: true, untrustedContentHint: true };
 
@@ -44,8 +29,8 @@ const read = registerTool({
     if (!/^[1-8]-[1-9][0-9]*$/.test(targetId)) {
       return { error: "Invalid policy ID format (expected e.g. 1-14)" };
     }
-    const { edition, source, policies } = await loadPolicies();
-    const item = policies.find(policy => policy.id === targetId);
+    const { edition, source, byId } = await loadPolicyData();
+    const item = byId.get(targetId);
     return item ? { edition, source, ...item, url: new URL(item.url, document.baseURI).href }
       : { error: "該当する施策IDがありません" };
   },
@@ -69,52 +54,28 @@ const list = registerTool({
     additionalProperties: false,
   },
   async execute({ query, pillar, agency, role = "any", year, offset = 0, limit = 25 } = {}) {
-    const { edition, policies } = await loadPolicies();
+    const { edition, records } = await loadPolicyData();
     const agencyNorm = agency ? normalize(agency) : "";
     const agencyCompact = agency ? compact(agency) : "";
-    const qTerms = query ? normalize(query).split(/[\s、。・，．:：;；()（）「」『』]+/).filter(Boolean) : [];
-    const qCompact = query ? compact(query) : "";
+    const parsedQuery = parseQuery(query);
 
-    const matchesAgency = (list) => list.some(name => {
-      const n = normalize(name);
-      const c = compact(name);
-      return n.includes(agencyNorm) || (agencyCompact.length >= 2 && c.includes(agencyCompact));
-    });
-
-    const matching = policies.filter(item => {
+    const matching = records.filter((record) => {
+      const { item } = record;
       if (pillar !== undefined && item.pillar !== pillar) return false;
       if (agencyNorm) {
-        const inLead = matchesAgency(item.lead_agencies);
-        const inRelated = matchesAgency(item.related_agencies);
+        const inLead = matchesAgencyTerm(record.leadAgencies, agencyNorm, agencyCompact);
+        const inRelated = matchesAgencyTerm(record.relatedAgencies, agencyNorm, agencyCompact);
         if (role === "lead" && !inLead) return false;
         if (role === "related" && !inRelated) return false;
         if (role === "any" && !inLead && !inRelated) return false;
       }
-      if (year !== undefined && !item.goals.some(goal => goal.time_expressions.some(period => period.year === year))) {
-        return false;
-      }
-      if (qTerms.length > 0) {
-        const hayRaw = [
-          item.id, item.title,
-          ...(Array.isArray(item.overview) ? item.overview : [item.overview]),
-          ...(Array.isArray(item.notes) ? item.notes : [item.notes]),
-          ...item.lead_agencies, ...item.related_agencies,
-          ...item.goals.map(g => g.text),
-        ].join(" ");
-        const hayNorm = normalize(hayRaw);
-        const hayCompact = compact(hayRaw);
-        const allTermsMatch = qTerms.every(term => {
-          const tc = compact(term);
-          return hayNorm.includes(term) || (tc.length >= 2 && hayCompact.includes(tc));
-        });
-        const fullCompactMatch = qCompact.length >= 2 && hayCompact.includes(qCompact);
-        if (!allTermsMatch && !fullCompactMatch) return false;
-      }
+      if (year !== undefined && !record.years.has(year)) return false;
+      if (!matchesQuery(record, parsedQuery)) return false;
       return true;
     });
 
     const pageSize = Math.min(Math.max(1, limit), 50);
-    const results = matching.slice(offset, offset + pageSize).map(item => {
+    const results = matching.slice(offset, offset + pageSize).map(({ item }) => {
       const overview = (Array.isArray(item.overview) ? item.overview.join(" ") : String(item.overview || ""))
         .replace(/\s+/g, " ")
         .trim();

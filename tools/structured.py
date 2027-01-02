@@ -2,8 +2,13 @@
 import json
 import re
 import unicodedata
+from pathlib import Path
 
-from import_plan import ROOT, escape
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def escape(text):
+    return re.sub(r"([\\`*_[\]<>|])", r"\\\1", text)
 
 REIWA = re.compile(
     r"令和\s*(元|[0-9０-９]{1,2})\s*(年度|年)"
@@ -78,11 +83,11 @@ def load_policies():
 
 def dump_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def document(title, body, source):
-    metadata = {"type": "reference", "title": title, "lang": "ja",
+def document(title, body, source, **extra):
+    metadata = {"type": "reference", "title": title, "lang": "ja", **extra,
                 "sources": [source]}
     return "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in metadata.items()) + "---\n\n" + body.strip() + "\n"
 
